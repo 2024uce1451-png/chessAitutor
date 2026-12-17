@@ -8,7 +8,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   output: "export",
   reactStrictMode: true,
-  transpilePackages: ["@chessmind/core", "@chessmind/engine", "@chessmind/ui", "@chessmind/ai", "@chessmind/storage"],
+  transpilePackages: ["@chessmind/core", "@chessmind/engine", "@chessmind/ui", "@chessmind/ai", "@chessmind/storage", "@chessmind/analysis"],
   images: { unoptimized: true },
 };
 

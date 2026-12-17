@@ -16,7 +16,8 @@
   "dependencies": {
     "@chessmind/core": "workspace:*",
     "@chessmind/engine": "workspace:*",
-    "@chessmind/storage": "workspace:*"
+    "@chessmind/storage": "workspace:*",
+    "@chessmind/analysis": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0"
