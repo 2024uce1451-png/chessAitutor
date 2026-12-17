@@ -206,3 +206,14 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-
 .cm-critical { margin: 0; padding-left: 1.4em; }
 .cm-critical li { margin: 4px 0; }
 .cm-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: middle; margin: 0 2px 0 6px; }
+
+/* AI coach */
+.cm-tutor .cm-input { width: 100%; box-sizing: border-box; margin: 6px 0; }
+.cm-input { padding: 6px 8px; border: 1px solid var(--cm-border); border-radius: 6px; background: var(--cm-panel); color: var(--cm-text); font: inherit; font-size: 14px; }
+.cm-explanation ul { padding-left: 1.2em; margin: 6px 0; }
+.cm-explanation li { margin: 4px 0; }
+.cm-explanation.cm-stale { opacity: 0.6; }
+.cm-evidence { font-size: 11px; color: var(--cm-muted, #777); cursor: help; white-space: nowrap; }
+.cm-facts { font-size: 12px; padding-left: 1.4em; margin: 4px 0; }
+.cm-facts li { margin: 2px 0; }
+.cm-facts code { font-size: 11px; color: var(--cm-muted, #777); }

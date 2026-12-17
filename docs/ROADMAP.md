@@ -79,16 +79,25 @@ think about the position.*
 - [x] Reviews saved per library game; "Open annotated in analysis" writes
       ?!/?/??/□ NAGs and engine comments into the PGN
 
-## M4: AI explanation layer
+## M4: AI explanation layer (done)
 
-- `ExplanationProvider` implementations: Ollama (Qwen, DeepSeek) local-first;
-  optional online providers (opt-in)
-- Grounding pipeline: engine lines + rules-derived facts → model → claim
-  verification (every claim must cite evidence; unverifiable claims are
-  dropped and counted)
-- Explanations by audience: beginner → master; candidate moves, threats,
-  motifs, plans, trade-offs, endgames
-- Evaluation harness for explanation accuracy across models
+- [x] Fact sheet built by code (`packages/ai/src/facts.ts`): engine lines in
+      SAN with depth, score and expected score; rules facts from chess.js:
+      material, loose pieces, absolute pins, mate and capture threats (null
+      move), checks/captures/double attacks of each line's first move,
+      material after a line plays out (never mid-exchange), the played move's
+      rank and cost, the opponent's best reply
+- [x] Providers: built-in (no model, always available), Ollama (Qwen,
+      DeepSeek...), any OpenAI-compatible server, Anthropic (user's key,
+      server-side fallback on refusal)
+- [x] Claim verification (`verify.ts`): every claim cites fact ids; moves,
+      decimal numbers and percentages must appear in the cited facts; squares
+      must be in the facts or occupied; evaluation words need an engine fact.
+      Failing claims are dropped and shown as "removed", never rewritten
+- [x] Levels beginner → master, 8 languages for model output, read aloud
+      (Web Speech API), optional free-text question
+- [ ] Evaluation harness comparing models on a fixed position set (needs a
+      labelled set; the verifier's rejection rate is the first metric)
 
 ## M5: Training
 

@@ -3,6 +3,7 @@ import { EngineSettingsPanel } from "../EngineSettingsPanel";
 import { BOARD_THEMES, type BoardPrefs } from "../boardPrefs";
 import { useWorkbench } from "../workbench";
 import { BenchmarkPanel } from "./BenchmarkPanel";
+import { AiSettingsPanel } from "./AiSettingsPanel";
 
 /** All settings in one place: engine, board and platform extras. */
 export function SettingsView({ platformSettings, children }: { platformSettings?: ReactNode; children?: ReactNode }) {
@@ -38,6 +39,7 @@ export function SettingsView({ platformSettings, children }: { platformSettings?
         />
       </section>
       {platformSettings}
+      <AiSettingsPanel />
       <BenchmarkPanel />
       <section className="cm-panel">
         <h2>Board</h2>

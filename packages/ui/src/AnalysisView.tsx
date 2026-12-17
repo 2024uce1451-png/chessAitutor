@@ -47,6 +47,7 @@ import { AnnotationPanel } from "./AnnotationPanel";
 import { EvalGraph, graphLine } from "./EvalGraph";
 import { useLinePass } from "./useLinePass";
 import { useEngineAnalysis } from "./useEngineAnalysis";
+import { TutorPanel } from "./TutorPanel";
 
 const ARROW_COLORS = ["#15781b", "#1d6bd6", "#8a4baf", "#b56a00", "#6b6b6b"];
 
@@ -80,6 +81,7 @@ export function AnalysisView() {
   const [importText, setImportText] = useState("");
   const [passDepth, setPassDepth] = useState(16);
   const pass = useLinePass(engine, storeEval);
+  const [coachBusy, setCoachBusy] = useState(false);
   const active = wb.view === "analyse";
 
   const fen = fenAtNode(tree, nodeId);
@@ -90,7 +92,7 @@ export function AnalysisView() {
     [tree.initialFen, pathMoves],
   );
   const { snapshot, error } = useEngineAnalysis(engine, fen, history, {
-    enabled: active && enabled && !status.isGameOver && !pass.running,
+    enabled: active && enabled && !status.isGameOver && !pass.running && !coachBusy,
     multiPv: settings.multiPv,
     limits: limitsFor(settings.limit),
     restartKey,
@@ -345,6 +347,18 @@ export function AnalysisView() {
             ) : (
               <p className="cm-muted">Analysis paused.</p>
             )}
+          </div>
+
+          <div className="cm-panel">
+            <h2>Coach</h2>
+            <TutorPanel
+              engine={engine}
+              fen={fen}
+              history={history}
+              lastMove={lastMove ? { uci: lastMove.uci, san: lastMove.san, fenBefore: lastMove.fenBefore } : null}
+              gameOver={status.isGameOver}
+              onBusy={setCoachBusy}
+            />
           </div>
 
           <div className="cm-panel">
