@@ -132,4 +132,35 @@ describe("game imports", () => {
     });
     expect(games.map((g) => g.sourceId)).toEqual(["chesscom:u1", "chesscom:u3"]);
   });
+
+  // Contract tests: response shapes and status codes as the live APIs returned them on 2026-12-17.
+  const fx = (h: (url: string) => Response | Promise<Response>) => (async (url: string) => h(url)) as unknown as typeof fetch;
+
+  it("explains failures in plain words", async () => {
+    const offline = fx(() => Promise.reject(new TypeError("Failed to fetch")));
+    await expect(importFromLichess("alice", { max: 1, fetch: offline })).rejects.toThrow(/Could not reach Lichess/);
+    await expect(importFromChessCom("alice", { max: 1, fetch: offline })).rejects.toThrow(/Could not reach Chess.com/);
+    await expect(importFromLichess("alice", { max: 1, fetch: fx(() => new Response("", { status: 429 })) })).rejects.toThrow(/rate limiting/);
+    await expect(importFromLichess("alice", { max: 1, fetch: fx(() => new Response("", { status: 503 })) })).rejects.toThrow(/having trouble/);
+    // Chess.com's real 404 body.
+    const notFound = fx(() => new Response(JSON.stringify({ code: 0, message: 'User "zzqq" not found.' }), { status: 404 }));
+    await expect(importFromChessCom("zzqq_nobody", { max: 1, fetch: notFound })).rejects.toThrow(/has no user "zzqq_nobody"/);
+    await expect(importFromLichess("alice", { max: 1, fetch: fx(() => new Response("")) })).rejects.toThrow(/no public standard chess games/);
+    await expect(importFromChessCom("alice", { max: 1, fetch: fx(() => new Response(JSON.stringify({ archives: [] }))) })).rejects.toThrow(/no public standard chess games/);
+  });
+
+  it("keeps Chess.com games already fetched when a later month fails", async () => {
+    const base = "https://api.chess.com/pub/player/alice/games/";
+    const games = await importFromChessCom("alice", {
+      max: 5,
+      fetch: fx((url) =>
+        url.endsWith("archives")
+          ? new Response(JSON.stringify({ archives: [`${base}2026/10`, `${base}2026/11`] }))
+          : url.endsWith("2026/11")
+            ? new Response(JSON.stringify({ games: [{ pgn: G1, uuid: "u1", rules: "chess", end_time: 2 }] }))
+            : new Response("", { status: 500 }),
+      ),
+    });
+    expect(games.map((g) => g.sourceId)).toEqual(["chesscom:u1"]);
+  });
 });

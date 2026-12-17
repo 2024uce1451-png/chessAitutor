@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AUDIENCES, buildFacts, builtinExplanation, builtinSpeaks, createProvider, explainWithModel, localizeExplanation, type Explanation, type ExplanationAudience, type FactLine } from "@chessmind/ai";
+import { AUDIENCES, ProviderError, buildFacts, builtinExplanation, builtinSpeaks, createProvider, explainWithModel, localizeExplanation, type Explanation, type ExplanationAudience, type FactLine } from "@chessmind/ai";
 import { searchToDepth, type AnalysisLine, type EngineProvider } from "@chessmind/engine";
 import { coachLanguage, providerConfig } from "./aiPrefs";
 import { tKey, tk } from "./i18n";
@@ -94,8 +94,9 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
       } catch (e) {
         if (!ctl.signal.aborted) {
           const msg = e instanceof Error ? e.message : String(e);
+          // Providers turn failures into plain words (ProviderError); the common Ollama one is shown translated.
           setError(
-            /Failed to fetch|NetworkError|Load failed/i.test(msg) && ai.provider === "ollama"
+            e instanceof ProviderError && e.kind === "unreachable" && ai.provider === "ollama"
               ? t("Could not reach Ollama at {url}. Is it running, and does OLLAMA_ORIGINS allow this site? See Settings → AI coach.", { url: ai.ollamaUrl })
               : msg,
           );

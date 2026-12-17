@@ -13,6 +13,27 @@ describe("tablebase client", () => {
     expect(r.moves[0]!.san).toBe("Qd4+");
     expect(describeTb(r, "White")).toBe("White to move wins (mate in 10 with best play).");
   });
+  it("reads the live API's full answer for the rook mate (captured 2026-12-17)", async () => {
+    // Trimmed copy of https://tablebase.lichess.ovh/standard?fen=8/8/8/4k3/8/8/8/R3K3_w_-_-_0_1
+    const live = {
+      checkmate: false, stalemate: false, variant_win: false, variant_loss: false, insufficient_material: false,
+      dtz: 27, precise_dtz: 27, dtm: 27, dtw: null, dtc: null, category: "win",
+      moves: [
+        { uci: "a1a5", san: "Ra5+", zeroing: false, conversion: false, checkmate: false, stalemate: false, dtz: -26, precise_dtz: -26, dtm: -26, dtw: null, dtc: null, category: "loss" },
+        { uci: "a1c1", san: "Rc1", zeroing: false, conversion: false, checkmate: false, stalemate: false, dtz: -30, precise_dtz: -30, dtm: -30, dtw: null, dtc: null, category: "loss" },
+      ],
+    };
+    const r = await probeTablebase("8/8/8/4k3/8/8/8/R3K3 w - - 0 1", { fetch: (async () => new Response(JSON.stringify(live))) as unknown as typeof fetch });
+    expect(r.moves[0]).toEqual({ uci: "a1a5", san: "Ra5+", category: "loss", dtz: -26, dtm: -26 });
+    expect(describeTb(r, "White")).toBe("White to move wins (mate in 14 with best play).");
+    expect(describeTb({ ...r, category: "syzygy-win", dtm: null }, "White")).toBe("White to move wins.");
+  });
+  it("explains failures in plain words", async () => {
+    const kqk = "8/8/8/4k3/8/8/8/3QK3 w - - 0 1";
+    const offline = (async () => { throw new TypeError("Failed to fetch"); }) as unknown as typeof fetch;
+    await expect(probeTablebase(kqk, { fetch: offline })).rejects.toThrow(/Could not reach the Lichess tablebase/);
+    await expect(probeTablebase(kqk, { fetch: (async () => new Response("", { status: 429 })) as unknown as typeof fetch })).rejects.toThrow(/busy/);
+  });
   it("refuses more than 7 pieces", async () => {
     await expect(probeTablebase("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")).rejects.toThrow(/7 pieces/);
   });

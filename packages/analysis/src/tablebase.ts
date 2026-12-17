@@ -5,7 +5,7 @@
  */
 export const TABLEBASE_URL = "https://tablebase.lichess.ovh/standard";
 
-export type TbCategory = "win" | "loss" | "draw" | "cursed-win" | "blessed-loss" | "maybe-win" | "maybe-loss" | "unknown";
+export type TbCategory = "win" | "loss" | "draw" | "cursed-win" | "blessed-loss" | "maybe-win" | "maybe-loss" | "syzygy-win" | "syzygy-loss" | "unknown";
 
 export interface TbMove {
   uci: string;
@@ -34,8 +34,16 @@ export function pieceCount(fen: string): number {
 export async function probeTablebase(fen: string, o: { fetch?: typeof fetch; signal?: AbortSignal } = {}): Promise<TbResult> {
   if (pieceCount(fen) > 7) throw new Error("Tablebases cover positions with up to 7 pieces.");
   const f = o.fetch ?? fetch;
-  const r = await f(`${TABLEBASE_URL}?fen=${encodeURIComponent(fen.replace(/ /g, "_"))}`, { signal: o.signal });
-  if (!r.ok) throw new Error(`Tablebase answered ${r.status}`);
+  let r: Response;
+  try {
+    r = await f(`${TABLEBASE_URL}?fen=${encodeURIComponent(fen.replace(/ /g, "_"))}`, { signal: o.signal });
+  } catch (e) {
+    if (e instanceof Error && e.name === "AbortError") throw e;
+    throw new Error("Could not reach the Lichess tablebase. Check your internet connection; the trainer will use the engine meanwhile.");
+  }
+  if (r.status === 429) throw new Error("The Lichess tablebase is busy (too many requests). Wait a moment and try again.");
+  if (r.status === 400) throw new Error("The tablebase cannot read this position (it may be illegal).");
+  if (!r.ok) throw new Error(`The Lichess tablebase answered ${r.status}. Try again in a moment.`);
   const j = (await r.json()) as Record<string, unknown>;
   const num = (v: unknown) => (typeof v === "number" ? v : null);
   const cat = (v: unknown): TbCategory => (typeof v === "string" ? (v as TbCategory) : "unknown");
@@ -55,8 +63,12 @@ export function describeTb(r: TbResult, side: string): string {
   if (r.stalemate) return "Stalemate: draw.";
   const dtm = r.dtm !== null ? ` (mate in ${Math.ceil(Math.abs(r.dtm) / 2)} with best play)` : "";
   switch (r.category) {
-    case "win": return `${side} to move wins${dtm}.`;
-    case "loss": return `${side} to move loses${dtm}.`;
+    case "win":
+    case "syzygy-win": return `${side} to move wins${dtm}.`;
+    case "loss":
+    case "syzygy-loss": return `${side} to move loses${dtm}.`;
+    case "maybe-win": return `${side} to move probably wins (the 50-move rule may interfere).`;
+    case "maybe-loss": return `${side} to move probably loses (the 50-move rule may interfere).`;
     case "draw": return "Draw with best play.";
     case "cursed-win": return `${side} wins, but only after the 50-move rule would allow a draw.`;
     case "blessed-loss": return `${side} loses, but the 50-move rule saves them.`;
