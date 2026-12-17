@@ -117,14 +117,26 @@ think about the position.*
 - [x] Opponent prep from public Lichess / Chess.com games: opening tree by
       colour with frequency and the opponent's score; optional save to library
 
-## M6: Coaching and platform
+## M6: Coaching and platform (done, with the limits below)
 
-- Adaptive coaching plans, progress analytics
-- Clock simulation, voice explanations (Web Speech API, local TTS on desktop)
-- Multilingual UI (i18n) and explanations
-- Optional end-to-end-encrypted cloud sync
-- Windows installer signing, auto-update
-
+- [x] Coach screen: a training plan built by fixed, visible rules from the
+      weakness report (each task says why), with checkboxes saved locally;
+      progress table (accuracy overall and last 5 vs previous 5 games,
+      blunders per game, puzzle success rate)
+- [x] Play screen: games against Stockfish at UCI_Elo 1320–2700 or full
+      strength, on its own engine instance; chess clock with increment
+      (bullet to classical), flag fall (draw if the opponent cannot mate),
+      resign, draw offers (accepted only when level after move 20), save
+      and review
+- [x] Voice: AI coach explanations read aloud with the Web Speech API
+- [x] Languages: AI coach explanations in 8 languages; interface menus in
+      the same 8 languages (screens themselves still English)
+- [ ] Full interface translation (needs string extraction across all views)
+- [ ] Optional end-to-end-encrypted cloud sync (needs a server and accounts;
+      everything is local today, export PGN to move data)
+- [ ] Desktop: API keys in the OS keychain (`safeStorage`), local TTS voices,
+      signed Windows installer (needs a code-signing certificate)
+- [ ] Evaluation harness for AI explanation quality across models
 ## Ongoing
 
 - Accessibility audits (screen readers, keyboard-only, contrast)

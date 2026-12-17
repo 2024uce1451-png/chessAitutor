@@ -5,6 +5,9 @@ import { AboutView } from "./views/AboutView";
 import { LibraryView } from "./views/LibraryView";
 import { ReviewView } from "./views/ReviewView";
 import { TrainView } from "./views/TrainView";
+import { PlayView } from "./views/PlayView";
+import { CoachView } from "./views/CoachView";
+import { t } from "./i18n";
 import { SettingsView } from "./views/SettingsView";
 import { WorkbenchProvider, useWorkbench, type EngineChoice, type ViewId } from "./workbench";
 
@@ -19,7 +22,7 @@ export interface ChessMindAppProps {
   platformSettings?: ReactNode;
 }
 
-const KEEP_MOUNTED = new Set<ViewId>(["analyse", "review"]);
+const KEEP_MOUNTED = new Set<ViewId>(["analyse", "review", "play"]);
 
 interface ViewDef {
   id: ViewId;
@@ -39,14 +42,19 @@ export function ChessMindApp({ engines, platformLabel, hashCapMb, platformSettin
 function Shell({ platformSettings }: { platformSettings?: ReactNode }) {
   const wb = useWorkbench();
   const views: ViewDef[] = [
-    { id: "analyse", label: "Analyse", render: () => <AnalysisView /> },
-    { id: "review", label: "Review", render: () => <ReviewView /> },
-    { id: "train", label: "Train", render: () => <TrainView /> },
-    { id: "library", label: "Library", render: () => <LibraryView /> },
-    { id: "settings", label: "Settings", render: () => <SettingsView platformSettings={platformSettings} /> },
-    { id: "about", label: "About", render: () => <AboutView /> },
+    { id: "analyse", label: t(wb.uiLang, "analyse"), render: () => <AnalysisView /> },
+    { id: "review", label: t(wb.uiLang, "review"), render: () => <ReviewView /> },
+    { id: "play", label: t(wb.uiLang, "play"), render: () => <PlayView /> },
+    { id: "train", label: t(wb.uiLang, "train"), render: () => <TrainView /> },
+    { id: "coach", label: t(wb.uiLang, "coach"), render: () => <CoachView /> },
+    { id: "library", label: t(wb.uiLang, "library"), render: () => <LibraryView /> },
+    { id: "settings", label: t(wb.uiLang, "settings"), render: () => <SettingsView platformSettings={platformSettings} /> },
+    { id: "about", label: t(wb.uiLang, "about"), render: () => <AboutView /> },
   ];
   const current = views.find((v) => v.id === wb.view) ?? views[0]!;
+  useEffect(() => {
+    document.documentElement.lang = wb.uiLang;
+  }, [wb.uiLang]);
   useEffect(() => {
     document.title = current.id === "analyse" ? "ChessMind AI" : `${current.label} · ChessMind AI`;
   }, [current]);
@@ -79,6 +87,9 @@ function Shell({ platformSettings }: { platformSettings?: ReactNode }) {
         </div>
         <div hidden={current.id !== "review"}>
           <ReviewView />
+        </div>
+        <div hidden={current.id !== "play"}>
+          <PlayView />
         </div>
         {!KEEP_MOUNTED.has(current.id) && current.render()}
       </main>
