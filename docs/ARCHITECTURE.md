@@ -23,7 +23,7 @@
             └──────┬───────┘
                    │
             ┌──────▼───────┐
-            │ @chessmind/ui │  Board, EvalBar, EngineLines, MoveList, AnalysisApp
+            │ @chessmind/ui │  Board, EvalBar, EngineLines, MoveTree, AnnotationPanel, AnalysisApp
             └──┬────────┬──┘
                │        │
    ┌───────────▼──┐  ┌──▼──────────────┐   ┌────────────────┐

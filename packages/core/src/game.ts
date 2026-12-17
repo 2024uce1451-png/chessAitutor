@@ -3,8 +3,8 @@ import { START_FEN, applyMove, gameStatus, validateFen } from "./position";
 import type { GameStatus, MoveInput, PlayedMove } from "./types";
 
 /**
- * A linear game record (mainline only). Variations/annotations are planned
- * (see docs/ROADMAP.md) and will extend this into a tree.
+ * A linear game record (mainline only). The app uses the game tree in
+ * `tree.ts` (variations, comments, NAGs); this stays as a simple helper.
  */
 export interface GameRecord {
   initialFen: string;
