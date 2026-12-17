@@ -4,6 +4,7 @@ import { AnalysisView } from "./AnalysisView";
 import { AboutView } from "./views/AboutView";
 import { LibraryView } from "./views/LibraryView";
 import { ReviewView } from "./views/ReviewView";
+import { TrainView } from "./views/TrainView";
 import { SettingsView } from "./views/SettingsView";
 import { WorkbenchProvider, useWorkbench, type EngineChoice, type ViewId } from "./workbench";
 
@@ -40,6 +41,7 @@ function Shell({ platformSettings }: { platformSettings?: ReactNode }) {
   const views: ViewDef[] = [
     { id: "analyse", label: "Analyse", render: () => <AnalysisView /> },
     { id: "review", label: "Review", render: () => <ReviewView /> },
+    { id: "train", label: "Train", render: () => <TrainView /> },
     { id: "library", label: "Library", render: () => <LibraryView /> },
     { id: "settings", label: "Settings", render: () => <SettingsView platformSettings={platformSettings} /> },
     { id: "about", label: "About", render: () => <AboutView /> },
