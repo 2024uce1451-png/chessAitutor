@@ -22,12 +22,14 @@ import {
   type GameTree,
   type MoveInput,
 } from "@chessmind/core";
-import type { EngineProvider } from "@chessmind/engine";
+import { evalFromSnapshot, recordEval, type EngineProvider, type EvalStore, type StoredEval } from "@chessmind/engine";
 import { Board, type BoardArrow } from "./Board";
 import { EvalBar } from "./EvalBar";
 import { EngineLines } from "./EngineLines";
 import { MoveTree } from "./MoveTree";
 import { AnnotationPanel } from "./AnnotationPanel";
+import { EvalGraph, graphLine } from "./EvalGraph";
+import { useLinePass } from "./useLinePass";
 import { useEngineAnalysis } from "./useEngineAnalysis";
 
 export interface AnalysisAppProps {
@@ -62,6 +64,11 @@ export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
   const [showArrows, setShowArrows] = useState(true);
   const [importText, setImportText] = useState("");
   const [message, setMessage] = useState<string>("");
+  // Engine results for positions seen so far (live analysis and "Analyse line"). Kept for this session only.
+  const [evals, setEvals] = useState<EvalStore>({});
+  const [passDepth, setPassDepth] = useState(16);
+  const storeEval = useCallback((ev: StoredEval) => setEvals((s) => recordEval(s, ev)), []);
+  const pass = useLinePass(engine, storeEval);
 
   useEffect(() => {
     let e: EngineProvider;
@@ -95,12 +102,19 @@ export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
     [tree.initialFen, pathMoves],
   );
   const { snapshot, error } = useEngineAnalysis(engine, fen, history, {
-    enabled: enabled && !status.isGameOver,
+    enabled: enabled && !status.isGameOver && !pass.running,
     multiPv,
     ...(depth ? { depth } : {}),
   });
 
   const lastMove = tree.nodes[nodeId]?.move;
+
+  // Live analysis results are stored as they deepen, so the graph fills in as you browse.
+  useEffect(() => {
+    if (!snapshot || snapshot.fen !== fen) return;
+    const ev = evalFromSnapshot(snapshot);
+    if (ev) storeEval(ev);
+  }, [snapshot, fen, storeEval]);
 
   const arrows: BoardArrow[] = useMemo(() => {
     if (!showArrows || !snapshot || snapshot.fen !== fen) return [];
@@ -306,6 +320,40 @@ export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
             ) : (
               <p className="cm-muted">Analysis paused.</p>
             )}
+          </div>
+
+          <div className="cm-panel">
+            <div className="cm-panel-head">
+              <h2>Evaluation graph</h2>
+              {pass.progress ? (
+                <>
+                  <span className="cm-muted">
+                    Analysing {pass.progress.done}/{pass.progress.total} at depth {pass.progress.depth}…
+                  </span>
+                  <button type="button" onClick={pass.cancel}>Stop</button>
+                </>
+              ) : (
+                <>
+                  <label>
+                    <select value={passDepth} onChange={(e) => setPassDepth(Number(e.target.value))} aria-label="Depth for analysing the line">
+                      {[12, 16, 20, 24].map((d) => (
+                        <option key={d} value={d}>Depth {d}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <button
+                    type="button"
+                    disabled={!engine}
+                    onClick={() => void pass.start(tree, graphLine(tree, nodeId), passDepth, evals)}
+                    title="Run the engine on every position of this line that has no result at this depth yet"
+                  >
+                    Analyse line
+                  </button>
+                </>
+              )}
+            </div>
+            {pass.error && <p className="cm-warn">{pass.error}</p>}
+            <EvalGraph tree={tree} nodeId={nodeId} store={evals} onSelect={select} />
           </div>
 
           <div className="cm-panel">

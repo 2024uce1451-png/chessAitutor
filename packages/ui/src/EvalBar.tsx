@@ -1,4 +1,4 @@
-import { formatScore, type AnalysisLine } from "@chessmind/engine";
+import { expectedScoreWhite, formatScore, type AnalysisLine } from "@chessmind/engine";
 import type { Color } from "@chessmind/core";
 
 /**
@@ -13,15 +13,11 @@ export function EvalBar({ line, orientation = "w" }: { line?: AnalysisLine; orie
   if (line) {
     const s = line.scoreWhite;
     text = formatScore(s);
+    whiteShare = expectedScoreWhite(s, line.wdlWhite).value;
     if (line.wdlWhite) {
       const { win, draw, loss } = line.wdlWhite;
-      whiteShare = (win + draw / 2) / (win + draw + loss);
       title = `Engine: ${text} · W/D/L ${(win / 10).toFixed(1)}% / ${(draw / 10).toFixed(1)}% / ${(loss / 10).toFixed(1)}% (White) · depth ${line.depth}`;
-    } else if (s.kind === "mate") {
-      whiteShare = s.value > 0 ? 1 : s.value < 0 ? 0 : 0.5;
-      title = `Engine: ${text} · depth ${line.depth}`;
     } else {
-      whiteShare = 1 / (1 + Math.exp(-s.value / 250));
       title = `Engine: ${text} · depth ${line.depth}`;
     }
   }

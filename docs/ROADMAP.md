@@ -32,7 +32,8 @@ think about the position.*
 
 - [x] Game tree: variations, comments, NAGs; PGN with variations (import,
       export, promote / make main line / delete, undo)
-- [ ] Evaluation graph across the game (from stored engine snapshots only)
+- [x] Evaluation graph across the game (from stored engine snapshots only;
+      "Analyse line" fills it at a fixed depth)
 - [ ] Engine settings panel: threads, hash, MultiPV, depth/time, engine choice
 - [ ] Full-strength web engine option (multi-threaded with COOP/COEP; large-net download with progress)
 - [ ] Native Stockfish manager for desktop: detect CPU features, download the official build, verify checksum
