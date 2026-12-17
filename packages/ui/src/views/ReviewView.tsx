@@ -12,7 +12,8 @@ import {
   type GameReview,
   type MoveClass,
 } from "@chessmind/analysis";
-import { buildFacts, builtinExplanation, type Explanation, type ExplanationAudience } from "@chessmind/ai";
+import { coachLanguage } from "../aiPrefs";
+import { buildFacts, builtinExplanation, localizeExplanation, type Explanation, type ExplanationAudience } from "@chessmind/ai";
 import { Board, type BoardArrow } from "../Board";
 import { tKey } from "../i18n";
 import { EvalGraph } from "../EvalGraph";
@@ -70,7 +71,7 @@ function heatOverlay(fen: string, heat: Heat, t: TFunc): Partial<Record<Square, 
  * new search): the facts are built from the stored lines before and after the
  * move, and the built-in explainer words them for the chosen audience.
  */
-export function moveLesson(review: GameReview, ply: number, audience: ExplanationAudience): Explanation | null {
+export function moveLesson(review: GameReview, ply: number, audience: ExplanationAudience, lang = "en"): Explanation | null {
   const m = review.moves[ply - 1];
   const before = review.positions[ply - 1];
   const after = review.positions[ply];
@@ -84,7 +85,7 @@ export function moveLesson(review: GameReview, ply: number, audience: Explanatio
       move: m.uci,
       ...(after && !after.terminal && after.lines.length ? { afterLines: toLines(after) } : {}),
     });
-    return builtinExplanation({ sheet, audience, language: "en", focus: "move" });
+    return localizeExplanation(builtinExplanation({ sheet, audience, language: "en", focus: "move" }), lang);
   } catch {
     return null;
   }
@@ -154,7 +155,7 @@ export function ReviewView() {
   const store = useMemo(() => (review ? storeFrom(review) : {}), [review]);
   const beginner = wb.level === "beginner";
   const lang = wb.uiLang;
-  const lesson = useMemo(() => (review && ply > 0 ? moveLesson(review, ply, beginner ? "beginner" : wb.ai.audience) : null), [review, ply, beginner, wb.ai.audience]);
+  const lesson = useMemo(() => (review && ply > 0 ? moveLesson(review, ply, beginner ? "beginner" : wb.ai.audience, coachLanguage(wb.ai, wb.uiLang)) : null), [review, ply, beginner, wb.ai.audience, wb.ai.language, wb.uiLang]);
 
   const start = useCallback(async () => {
     if (!engine || !source) return;

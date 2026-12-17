@@ -151,6 +151,7 @@ export function AiSettingsPanel() {
         <label className="cm-setting">
           <span className="cm-setting-label">{t("Explanation language")}</span>
           <select value={ai.language} onChange={(e) => set({ language: e.target.value })}>
+            <option value="auto">{t("Same as the interface")}</option>
             {LANGUAGES.map((l) => (
               <option key={l.id} value={l.id}>{l.label}</option>
             ))}

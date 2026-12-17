@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AUDIENCES, buildFacts, builtinExplanation, createProvider, explainWithModel, type Explanation, type ExplanationAudience, type FactLine } from "@chessmind/ai";
+import { AUDIENCES, buildFacts, builtinExplanation, builtinSpeaks, createProvider, explainWithModel, localizeExplanation, type Explanation, type ExplanationAudience, type FactLine } from "@chessmind/ai";
 import { searchToDepth, type AnalysisLine, type EngineProvider } from "@chessmind/engine";
-import { providerConfig } from "./aiPrefs";
+import { coachLanguage, providerConfig } from "./aiPrefs";
 import { tKey, tk } from "./i18n";
 import { useT, useWorkbench } from "./workbench";
 
@@ -44,6 +44,7 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
   const wb = useWorkbench();
   const t = useT();
   const ai = wb.ai;
+  const lang = coachLanguage(ai, wb.uiLang);
   const [busy, setBusy] = useState<string | null>(null);
   const [result, setResult] = useState<(Explanation & { fen: string; focus: "position" | "move" }) | null>(null);
   const [error, setError] = useState("");
@@ -77,7 +78,7 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
           after = toFactLines(s2.lines);
         }
         const sheet = buildFacts({ fen: baseFen, engineName: snap.engineName, lines: toFactLines(snap.lines), ...(focus === "move" && lastMove ? { move: lastMove.uci } : {}), ...(after ? { afterLines: after } : {}) });
-        const req = { sheet, audience: ai.audience, language: ai.language, focus, question };
+        const req = { sheet, audience: ai.audience, language: lang, focus, question };
         const cfg = providerConfig(ai);
         let exp: Explanation;
         if (!cfg) exp = builtinExplanation(req);
@@ -87,8 +88,9 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
           exp = await explainWithModel(provider, req, ctl.signal);
         }
         if (ctl.signal.aborted) return;
+        exp = localizeExplanation(exp, lang);
         setResult({ ...exp, fen, focus });
-        if (ai.speak) speak([exp.summary, ...exp.claims.map((c) => c.text)].join(" "), ai.language);
+        if (ai.speak) speak([exp.summary, ...exp.claims.map((c) => c.text)].join(" "), lang);
       } catch (e) {
         if (!ctl.signal.aborted) {
           const msg = e instanceof Error ? e.message : String(e);
@@ -105,7 +107,7 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
         }
       }
     },
-    [engine, fen, history, lastMove, gameOver, ai, question, onBusy, t],
+    [engine, fen, history, lastMove, gameOver, ai, lang, question, onBusy, t],
   );
 
   const cancel = () => {
@@ -165,15 +167,15 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
             ))}
           </ul>
           <p className="cm-muted cm-small">
-            {result.provider}
+            {result.locality === "builtin" ? t("built-in (no AI model)") : result.provider}
             {result.locality !== "builtin" ? ` (${result.model}, ${result.locality === "local" ? t("on this device") : t("online")})` : ""}.{" "}
             {t("Every statement cites the numbered facts below; statements whose moves, numbers or squares are not in the facts are removed.")}
             {result.rejected.length > 0 && ` ${t.n(result.rejected.length, "{n} unverifiable statement was removed.", "{n} unverifiable statements were removed.")}`}
             {result.summaryReplaced && ` ${t("The model's summary could not be verified and was replaced by the engine's own.")}`}
-            {result.locality === "builtin" && ai.language !== "en" && ` ${t("The built-in coach writes in English only; choose an AI model for other languages.")}`}
+            {result.locality === "builtin" && !builtinSpeaks(lang) && ` ${t("The built-in coach does not write in this language yet, so this is in English; choose an AI model for other languages.")}`}
           </p>
           {typeof speechSynthesis !== "undefined" && (
-            <button type="button" className="cm-linkish" onClick={() => speak([result.summary, ...result.claims.map((c) => c.text)].join(" "), ai.language)}>🔊 {t("Read aloud")}</button>
+            <button type="button" className="cm-linkish" onClick={() => speak([result.summary, ...result.claims.map((c) => c.text)].join(" "), lang)}>🔊 {t("Read aloud")}</button>
           )}
           <details>
             <summary className="cm-small">{t("Facts given to the coach ({n})", { n: result.sheet.facts.length })}</summary>
