@@ -22,7 +22,22 @@ import {
   type GameTree,
   type MoveInput,
 } from "@chessmind/core";
-import { evalFromSnapshot, recordEval, type EngineProvider, type EvalStore, type StoredEval } from "@chessmind/engine";
+import {
+  DEFAULT_ENGINE_SETTINGS,
+  describeLimit,
+  evalFromSnapshot,
+  hashChoices,
+  limitsFor,
+  nearestChoice,
+  parseEngineSettings,
+  recordEval,
+  threadChoices,
+  type EngineProvider,
+  type EngineSettings,
+  type EvalStore,
+  type StoredEval,
+} from "@chessmind/engine";
+import { EngineSettingsPanel } from "./EngineSettingsPanel";
 import { Board, type BoardArrow } from "./Board";
 import { EvalBar } from "./EvalBar";
 import { EngineLines } from "./EngineLines";
@@ -36,17 +51,23 @@ export interface AnalysisAppProps {
   /** Creates the engine for this platform (WASM worker on web, native via IPC on desktop). */
   createEngine: () => EngineProvider;
   platformLabel: string;
+  /** Largest hash (MB) to offer: WASM memory is limited, native engines can use more. Default 256. */
+  hashCapMb?: number;
+}
+
+const SETTINGS_KEY = "chessmind.engineSettings.v1";
+
+function loadSettings(): EngineSettings {
+  try {
+    return parseEngineSettings(globalThis.localStorage?.getItem(SETTINGS_KEY) ?? null);
+  } catch {
+    return DEFAULT_ENGINE_SETTINGS;
+  }
 }
 
 const ARROW_COLORS = ["#15781b", "#1d6bd6", "#8a4baf", "#b56a00", "#6b6b6b"];
-const DEPTH_CHOICES = [
-  { label: "Infinite", value: 0 },
-  { label: "Depth 16", value: 16 },
-  { label: "Depth 22", value: 22 },
-  { label: "Depth 30", value: 30 },
-];
 
-export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
+export function AnalysisApp({ createEngine, platformLabel, hashCapMb = 256 }: AnalysisAppProps) {
   // The tree and the selected node change together, so they live in one state value.
   // `past` is the undo history for edits to the tree (not for navigation).
   const [state, setState] = useState<{ tree: GameTree; nodeId: string; past: GameTree[] }>(() => ({
@@ -59,8 +80,12 @@ export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
   const [engine, setEngine] = useState<EngineProvider | null>(null);
   const [engineStatus, setEngineStatus] = useState<string>("Loading engine…");
   const [enabled, setEnabled] = useState(true);
-  const [multiPv, setMultiPv] = useState(3);
-  const [depth, setDepth] = useState(0);
+  const [settings, setSettings] = useState<EngineSettings>(loadSettings);
+  const [showSettings, setShowSettings] = useState(false);
+  // What the running engine was actually given (after clamping to its declared options).
+  const [applied, setApplied] = useState<{ threads?: number; hashMb?: number }>({});
+  const [restartKey, setRestartKey] = useState(0);
+  const hardwareThreads = typeof navigator !== "undefined" ? navigator.hardwareConcurrency || 1 : 1;
   const [showArrows, setShowArrows] = useState(true);
   const [importText, setImportText] = useState("");
   const [message, setMessage] = useState<string>("");
@@ -91,6 +116,7 @@ export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
       alive = false;
       e.dispose();
       setEngine(null);
+      setApplied({});
     };
   }, [createEngine]);
 
@@ -103,11 +129,64 @@ export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
   );
   const { snapshot, error } = useEngineAnalysis(engine, fen, history, {
     enabled: enabled && !status.isGameOver && !pass.running,
-    multiPv,
-    ...(depth ? { depth } : {}),
+    multiPv: settings.multiPv,
+    limits: limitsFor(settings.limit),
+    restartKey,
   });
 
   const lastMove = tree.nodes[nodeId]?.move;
+
+  const threadOpts = useMemo(() => threadChoices(engine?.options.get("Threads"), hardwareThreads), [engine, hardwareThreads]);
+  const hashOpts = useMemo(() => hashChoices(engine?.options.get("Hash"), hashCapMb), [engine, hashCapMb]);
+
+  useEffect(() => {
+    try {
+      globalThis.localStorage?.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    } catch {
+      /* storage unavailable (private mode): settings last for this session */
+    }
+  }, [settings]);
+
+  // Apply threads and hash to the engine, clamped to what it declares. Setting an
+  // option stops the current search, so the analysis is restarted afterwards.
+  useEffect(() => {
+    if (!engine) return;
+    let alive = true;
+    const threads = nearestChoice(threadOpts, settings.threads);
+    const hashMb = nearestChoice(hashOpts, settings.hashMb);
+    (async () => {
+      let changed = false;
+      if (threads !== undefined && threads !== applied.threads) {
+        await engine.setOption("Threads", threads);
+        changed = true;
+      }
+      if (hashMb !== undefined && hashMb !== applied.hashMb) {
+        await engine.setOption("Hash", hashMb);
+        changed = true;
+      }
+      if (!alive) return;
+      if (changed) {
+        setApplied({ threads, hashMb });
+        setRestartKey((k) => k + 1);
+      }
+    })().catch((e: unknown) => alive && setMessage(`Engine setting failed: ${e instanceof Error ? e.message : String(e)}`));
+    return () => {
+      alive = false;
+    };
+    // `applied` is deliberately not a dependency: it is the result of this effect.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [engine, threadOpts, hashOpts, settings.threads, settings.hashMb]);
+
+  const clearHash = useCallback(() => {
+    if (!engine?.options.has("Clear Hash")) return;
+    engine.setOption("Clear Hash", true).then(
+      () => {
+        setRestartKey((k) => k + 1);
+        setMessage("Engine hash cleared.");
+      },
+      (e: unknown) => setMessage(`Could not clear hash: ${e instanceof Error ? e.message : String(e)}`),
+    );
+  }, [engine]);
 
   // Live analysis results are stored as they deepen, so the graph fills in as you browse.
   useEffect(() => {
@@ -295,23 +374,37 @@ export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
               </label>
               <label>
                 Lines{" "}
-                <select value={multiPv} onChange={(e) => setMultiPv(Number(e.target.value))}>
+                <select value={settings.multiPv} onChange={(e) => setSettings((s) => ({ ...s, multiPv: Number(e.target.value) }))}>
                   {[1, 2, 3, 4, 5].map((n) => (
                     <option key={n} value={n}>{n}</option>
                   ))}
                 </select>
               </label>
               <label>
-                <select value={depth} onChange={(e) => setDepth(Number(e.target.value))} aria-label="Search limit">
-                  {DEPTH_CHOICES.map((d) => (
-                    <option key={d.value} value={d.value}>{d.label}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
                 <input type="checkbox" checked={showArrows} onChange={(e) => setShowArrows(e.target.checked)} /> Arrows
               </label>
+              <button type="button" aria-expanded={showSettings} onClick={() => setShowSettings((v) => !v)}>
+                {showSettings ? "Hide settings" : "Settings"}
+              </button>
             </div>
+            <p className="cm-muted cm-small cm-engine-summary">
+              Search: {describeLimit(settings.limit)}
+              {applied.threads !== undefined && ` · ${applied.threads} ${applied.threads === 1 ? "thread" : "threads"}`}
+              {applied.hashMb !== undefined && ` · ${applied.hashMb} MB hash`}
+            </p>
+            {showSettings && (
+              <EngineSettingsPanel
+                settings={settings}
+                onChange={setSettings}
+                engineName={engine?.identity?.name ?? null}
+                engineKind={engine?.kind ?? null}
+                threadOptions={threadOpts}
+                hashOptions={hashOpts}
+                applied={applied}
+                hardwareThreads={hardwareThreads}
+                {...(engine?.options.has("Clear Hash") ? { onClearHash: clearHash } : {})}
+              />
+            )}
             {error && <p className="cm-warn">{error}</p>}
             {status.isGameOver ? (
               <p className="cm-muted">Game over. Nothing to analyse.</p>

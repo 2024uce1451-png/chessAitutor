@@ -14,6 +14,14 @@ export function platformLabel(): string {
 }
 
 /**
+ * Largest hash to offer. The single-threaded WASM build shares the tab's
+ * memory, so it is kept modest; the desktop engine runs as its own process.
+ */
+export function hashCapMb(): number {
+  return typeof window !== "undefined" && window.chessmindDesktop ? 4096 : 256;
+}
+
+/**
  * Picks the engine for the current platform:
  *  - Desktop (Electron): a Stockfish process owned by the main process (native
  *    binary if available, else the WASM build under Node; see engine-resolver),
