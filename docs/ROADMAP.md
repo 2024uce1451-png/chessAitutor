@@ -50,11 +50,18 @@ think about the position.*
 - [x] Board settings: themes, coordinates, legal-move dots, move animation,
       high-contrast mode. One piece set (cburnett) for licence reasons.
 
-## M2: Local library
+## M2: Local library ✅
 
-- SQLite storage: desktop (`better-sqlite3`), web (SQLite WASM + OPFS)
-- Game library with search and tags; position cache for engine results
-- Lichess and Chess.com imports of the user's own games, via official APIs where permitted
+- [x] SQLite storage: SQLite WASM in a worker with the OPFS SAH-pool VFS (web
+      and the desktop renderer alike; this replaced the planned
+      `better-sqlite3`, so there is one storage code path). Falls back to an
+      in-memory database, and says so, if OPFS is unavailable.
+- [x] Game library: search (players, event, opening), result/tag/source
+      filters, tags, open in analysis, save annotated games back, PGN file
+      import (many games), export
+- [x] Position cache: engine results persist across visits
+- [x] Lichess and Chess.com imports of a user's public games via the official
+      public APIs (no tokens), de-duplicated
 
 ## M3: Game review
 

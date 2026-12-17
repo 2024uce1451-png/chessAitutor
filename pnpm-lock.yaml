@@ -51,9 +51,15 @@ importers:
       '@chessmind/engine':
         specifier: workspace:*
         version: link:../../packages/engine
+      '@chessmind/storage':
+        specifier: workspace:*
+        version: link:../../packages/storage
       '@chessmind/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@sqlite.org/sqlite-wasm':
+        specifier: 3.55.0-build1
+        version: 3.55.0-build1
       next:
         specifier: 16.5.3
         version: 16.5.3(@types/node@22.20.8)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
@@ -92,6 +98,16 @@ importers:
         specifier: 19.0.2
         version: 19.0.2
 
+  packages/storage:
+    dependencies:
+      '@chessmind/core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      '@sqlite.org/sqlite-wasm':
+        specifier: 3.55.0-build1
+        version: 3.55.0-build1
+
   packages/ui:
     dependencies:
       '@chessmind/core':
@@ -100,6 +116,9 @@ importers:
       '@chessmind/engine':
         specifier: workspace:*
         version: link:../engine
+      '@chessmind/storage':
+        specifier: workspace:*
+        version: link:../storage
     devDependencies:
       '@types/react':
         specifier: ^19.0.0
@@ -717,6 +736,10 @@ packages:
   '@sindresorhus/is@4.6.0':
     resolution: {integrity: sha512-t09vSN3MdfsyCHoFcTRCH/iUtG7OJ0CsjzB8cjAmKc/va/kIgeDI/TxsigdncE/4be734m0cvIYwNaV4i2XqAw==}
     engines: {node: '>=10'}
+
+  '@sqlite.org/sqlite-wasm@3.55.0-build1':
+    resolution: {integrity: sha512-2ajHNbyUy2uYQRSRJzHOV/AofeV2Cf0EuXg/3oCvlvJa7QXurx2BEn5YiDsCpnUcilXbtc178Tf5um1ZpYZ5BA==}
+    engines: {node: '>=22'}
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -2520,6 +2543,8 @@ snapshots:
   '@rolldown/pluginutils@1.1.2': {}
 
   '@sindresorhus/is@4.6.0': {}
+
+  '@sqlite.org/sqlite-wasm@3.55.0-build1': {}
 
   '@standard-schema/spec@1.1.0': {}
 

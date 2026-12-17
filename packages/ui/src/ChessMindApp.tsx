@@ -1,11 +1,15 @@
 import { useEffect, type ReactNode } from "react";
+import type { ChessMindDb } from "@chessmind/storage";
 import { AnalysisView } from "./AnalysisView";
 import { AboutView } from "./views/AboutView";
+import { LibraryView } from "./views/LibraryView";
 import { SettingsView } from "./views/SettingsView";
 import { WorkbenchProvider, useWorkbench, type EngineChoice, type ViewId } from "./workbench";
 
 export interface ChessMindAppProps {
   engines: EngineChoice[];
+  /** Opens the local SQLite library. */
+  openDb?: () => Promise<ChessMindDb>;
   platformLabel: string;
   /** Largest hash (MB) to offer: WASM memory is limited, native engines can use more. */
   hashCapMb?: number;
@@ -20,9 +24,9 @@ interface ViewDef {
 }
 
 /** The whole app: navigation plus views that share one engine and one analysis game. */
-export function ChessMindApp({ engines, platformLabel, hashCapMb, platformSettings }: ChessMindAppProps) {
+export function ChessMindApp({ engines, platformLabel, hashCapMb, platformSettings, openDb }: ChessMindAppProps) {
   return (
-    <WorkbenchProvider engines={engines} platformLabel={platformLabel} hashCapMb={hashCapMb}>
+    <WorkbenchProvider engines={engines} platformLabel={platformLabel} hashCapMb={hashCapMb} openDb={openDb}>
       <Shell platformSettings={platformSettings} />
     </WorkbenchProvider>
   );
@@ -32,6 +36,7 @@ function Shell({ platformSettings }: { platformSettings?: ReactNode }) {
   const wb = useWorkbench();
   const views: ViewDef[] = [
     { id: "analyse", label: "Analyse", render: () => <AnalysisView /> },
+    { id: "library", label: "Library", render: () => <LibraryView /> },
     { id: "settings", label: "Settings", render: () => <SettingsView platformSettings={platformSettings} /> },
     { id: "about", label: "About", render: () => <AboutView /> },
   ];

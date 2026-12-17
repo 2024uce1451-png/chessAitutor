@@ -10,3 +10,4 @@ apps/desktop/release/
 !.env.example
 coverage/
 *.tsbuildinfo
+apps/web/public/sqlite/

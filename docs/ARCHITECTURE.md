@@ -79,3 +79,19 @@ allowlisted UCI commands.
 | Game tree with variations/annotations | `packages/core` | M1 |
 | Engine benchmarking harness | `packages/engine` (`EngineRegistry`) | M1 |
 | Training (puzzles, endgames, repertoire) | `packages/training` | M5 |
+
+
+## Storage (`@chessmind/storage`)
+
+`ChessMindDb` (schema + migrations via `PRAGMA user_version`) runs over a
+small async `SqlDriver`. In the app the driver is `WorkerDriver`, talking to
+`public/sqlite/chessmind-db-worker.mjs` (SQLite WASM + OPFS SAH pool); tests
+use `Oo1Driver` on SQLite WASM under Node with an in-memory database. Tables:
+games, tags, evals (position cache), reviews, puzzles, repertoire, kv.
+
+## App shell
+
+`ChessMindApp` → `WorkbenchProvider` (engine, engine settings, stored
+evaluations, the analysis game, board preferences, database) → views
+(Analyse, Library, Review, Train, Play, Coach, Settings, About). Platforms pass
+in their engines (`EngineChoice[]`), a database opener and extra settings.

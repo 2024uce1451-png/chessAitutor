@@ -174,12 +174,13 @@ app.whenReady().then(() => {
   });
 
   // Strict CSP: no remote code; wasm allowed for the engine; workers from self.
+  // Network only to the services the user's features call (imports, tablebase, local Ollama, opt-in AI providers).
   session.defaultSession.webRequest.onHeadersReceived((details, cb) => {
     cb({
       responseHeaders: {
         ...details.responseHeaders,
         "Content-Security-Policy": [
-          "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+          "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://lichess.org https://api.chess.com https://tablebase.lichess.ovh https://explorer.lichess.ovh http://localhost:11434 http://127.0.0.1:11434 https://api.anthropic.com https://api.openai.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
         ],
       },
     });

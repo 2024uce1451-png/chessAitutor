@@ -173,3 +173,17 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-
 .cm-check-row { display: flex; gap: 8px; align-items: center; font-size: 14px; }
 .cm-panel a { color: var(--cm-focus); }
 .cm-panel input[type="text"], .cm-panel input[type="number"], .cm-panel input[type="password"], .cm-panel input[type="url"] { font: inherit; font-size: 14px; background: var(--cm-panel); color: var(--cm-text); border: 1px solid var(--cm-border); border-radius: 6px; padding: 5px 8px; }
+
+/* Library */
+.cm-wide { display: flex; flex-direction: column; gap: 12px; }
+.cm-h3 { font-size: 14px; margin: 0 0 6px; }
+.cm-import-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .cm-import-grid { grid-template-columns: 1fr; } }
+.cm-filebtn { display: inline-block; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--cm-border); cursor: pointer; font-size: 14px; }
+.cm-filebtn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.cm-filebtn:focus-within { outline: 3px solid var(--cm-focus); }
+.cm-table-wrap { overflow-x: auto; }
+.cm-me { font-weight: 700; }
+.cm-actions { white-space: nowrap; }
+.cm-actions button { padding: 3px 8px !important; font-size: 13px !important; margin-right: 4px; }
+.cm-panel-head input[type="text"] { min-width: 200px; }

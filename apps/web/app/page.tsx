@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ChessMindApp, type EngineChoice } from "@chessmind/ui";
 import { hashCapMb, platformEngines, platformLabel } from "../src/engine";
 import { DesktopEnginePanel } from "../src/DesktopEnginePanel";
+import { openLocalDb } from "../src/db";
 
 export default function Page() {
   // The engines only exist in the browser; render after mount to avoid SSR/export mismatch.
@@ -16,6 +17,7 @@ export default function Page() {
       engines={env.engines}
       platformLabel={env.label}
       hashCapMb={env.hashCap}
+      openDb={openLocalDb}
       platformSettings={sf ? <DesktopEnginePanel api={sf} /> : undefined}
     />
   );
