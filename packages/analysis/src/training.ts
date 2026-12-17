@@ -122,6 +122,8 @@ export interface Weakness {
   score: number;
   /** Suggested training: "puzzles", "endgames", "openings", "review". */
   train: "puzzles" | "endgames" | "openings" | "review";
+  /** The numbers behind `title` and `detail`, so the interface can word them in any language. */
+  params: Record<string, string | number>;
 }
 
 export interface WeaknessReport {
@@ -210,9 +212,9 @@ export function weaknessReport(games: ReviewedGame[]): WeaknessReport {
   if (moves > 0) {
     const big = counts.mistake + counts.blunder;
     if (missedTactics > 0)
-      weaknesses.push({ id: "tactics", title: "Missed tactics", detail: `${missedTactics} of your ${big} mistakes and blunders came where the engine's best move was a check, capture or promotion.`, score: missedTactics / Math.max(1, used), train: "puzzles" });
+      weaknesses.push({ id: "tactics", title: "Missed tactics", detail: `${missedTactics} of your ${big} mistakes and blunders came where the engine's best move was a check, capture or promotion.`, score: missedTactics / Math.max(1, used), train: "puzzles", params: { n: missedTactics, big } });
     if (hungPieces > 0)
-      weaknesses.push({ id: "hanging", title: "Leaving pieces undefended", detail: `${hungPieces} time${hungPieces === 1 ? "" : "s"} a move of yours left a piece that the engine's best reply then captured for free.`, score: (hungPieces * 1.2) / Math.max(1, used), train: "puzzles" });
+      weaknesses.push({ id: "hanging", title: "Leaving pieces undefended", detail: `${hungPieces} time${hungPieces === 1 ? "" : "s"} a move of yours left a piece that the engine's best reply then captured for free.`, score: (hungPieces * 1.2) / Math.max(1, used), train: "puzzles", params: { n: hungPieces } });
     for (const p of phases) {
       if (p.moves < 10 || p.accuracy === null || overall === null) continue;
       if (p.accuracy < overall - 3)
@@ -222,11 +224,12 @@ export function weaknessReport(games: ReviewedGame[]): WeaknessReport {
           detail: `Accuracy ${p.accuracy.toFixed(1)} in the ${p.phase} over ${p.moves} moves, against ${overall.toFixed(1)} overall; ${p.errors} inaccuracies or worse.`,
           score: (overall - p.accuracy) / 10,
           train: p.phase === "endgame" ? "endgames" : p.phase === "opening" ? "openings" : "puzzles",
+          params: { phase: p.phase, accuracy: p.accuracy.toFixed(1), moves: p.moves, overall: overall.toFixed(1), errors: p.errors },
         });
     }
     const worst = openings.filter((o) => o.games >= 2 && o.accuracy !== null && overall !== null && o.accuracy < overall - 5).sort((a, b) => a.accuracy! - b.accuracy!)[0];
-    if (worst) weaknesses.push({ id: "opening-line", title: `Trouble in ${worst.name}`, detail: `Opening accuracy ${worst.accuracy!.toFixed(1)} over ${worst.games} games, against ${overall!.toFixed(1)} overall.`, score: (overall! - worst.accuracy!) / 15, train: "openings" });
-    if (counts.blunder > 0) weaknesses.push({ id: "blunders", title: "Blunders", detail: `${counts.blunder} blunders in ${used} game${used === 1 ? "" : "s"} (${(counts.blunder / used).toFixed(1)} per game).`, score: counts.blunder / used / 2, train: "review" });
+    if (worst) weaknesses.push({ id: "opening-line", title: `Trouble in ${worst.name}`, detail: `Opening accuracy ${worst.accuracy!.toFixed(1)} over ${worst.games} games, against ${overall!.toFixed(1)} overall.`, score: (overall! - worst.accuracy!) / 15, train: "openings", params: { name: worst.name, accuracy: worst.accuracy!.toFixed(1), games: worst.games, overall: overall!.toFixed(1) } });
+    if (counts.blunder > 0) weaknesses.push({ id: "blunders", title: "Blunders", detail: `${counts.blunder} blunders in ${used} game${used === 1 ? "" : "s"} (${(counts.blunder / used).toFixed(1)} per game).`, score: counts.blunder / used / 2, train: "review", params: { n: counts.blunder, games: used, perGame: (counts.blunder / used).toFixed(1) } });
   }
   weaknesses.sort((a, b) => b.score - a.score);
   return { games: used, moves, bothSides, accuracy: overall, counts, phases, missedTactics, hungPieces, openings, weaknesses, trend };

@@ -2,8 +2,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AUDIENCES, buildFacts, builtinExplanation, createProvider, explainWithModel, type Explanation, type ExplanationAudience, type FactLine } from "@chessmind/ai";
 import { searchToDepth, type AnalysisLine, type EngineProvider } from "@chessmind/engine";
 import { providerConfig } from "./aiPrefs";
-import { useWorkbench } from "./workbench";
-import { t } from "./i18n";
+import { tKey, tk } from "./i18n";
+import { useT, useWorkbench } from "./workbench";
+
+const AUDIENCE_LABEL: Record<ExplanationAudience, string> = { beginner: tk("Beginner"), club: tk("Club player"), advanced: tk("Advanced"), master: tk("Master") };
 
 export interface TutorPanelProps {
   engine: EngineProvider | null;
@@ -40,6 +42,7 @@ function speak(text: string, lang: string) {
  */
 export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }: TutorPanelProps) {
   const wb = useWorkbench();
+  const t = useT();
   const ai = wb.ai;
   const [busy, setBusy] = useState<string | null>(null);
   const [result, setResult] = useState<(Explanation & { fen: string; focus: "position" | "move" }) | null>(null);
@@ -61,14 +64,14 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
       setError("");
       onBusy(true);
       try {
-        setBusy(`Engine: analysing to depth ${ai.depth}…`);
+        setBusy(t("Engine: analysing to depth {depth}…", { depth: ai.depth }));
         const baseFen = focus === "move" && lastMove ? lastMove.fenBefore : fen;
         const baseHistory = focus === "move" && lastMove ? { startFen: history.startFen, moves: history.moves.slice(0, -1) } : history;
         const snap = await searchToDepth(engine, { fen: baseFen, history: baseHistory, multiPv: 3, limits: { depth: ai.depth } }, () => ctl.signal.aborted);
         if (ctl.signal.aborted) return;
         let after: FactLine[] | undefined;
         if (focus === "move" && lastMove && !gameOver) {
-          setBusy(`Engine: checking the reply to ${lastMove.san}…`);
+          setBusy(t("Engine: checking the reply to {move}…", { move: lastMove.san }));
           const s2 = await searchToDepth(engine, { fen, history, multiPv: 1, limits: { depth: ai.depth } }, () => ctl.signal.aborted);
           if (ctl.signal.aborted) return;
           after = toFactLines(s2.lines);
@@ -80,7 +83,7 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
         if (!cfg) exp = builtinExplanation(req);
         else {
           const provider = createProvider(cfg);
-          setBusy(`${provider.label}: ${provider.model} is writing…`);
+          setBusy(t("{provider}: {model} is writing…", { provider: provider.label, model: provider.model }));
           exp = await explainWithModel(provider, req, ctl.signal);
         }
         if (ctl.signal.aborted) return;
@@ -91,7 +94,7 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
           const msg = e instanceof Error ? e.message : String(e);
           setError(
             /Failed to fetch|NetworkError|Load failed/i.test(msg) && ai.provider === "ollama"
-              ? `Could not reach Ollama at ${ai.ollamaUrl}. Is it running, and does OLLAMA_ORIGINS allow this site? See Settings → AI coach.`
+              ? t("Could not reach Ollama at {url}. Is it running, and does OLLAMA_ORIGINS allow this site? See Settings → AI coach.", { url: ai.ollamaUrl })
               : msg,
           );
         }
@@ -102,7 +105,7 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
         }
       }
     },
-    [engine, fen, history, lastMove, gameOver, ai, question, onBusy],
+    [engine, fen, history, lastMove, gameOver, ai, question, onBusy, t],
   );
 
   const cancel = () => {
@@ -112,39 +115,40 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
     onBusy(false);
   };
 
-  const providerName = ai.provider === "builtin" ? "built-in (no AI model)" : ai.provider === "ollama" ? `Ollama · ${ai.ollamaModel || "no model chosen"}` : ai.provider === "openai" ? `OpenAI-compatible · ${ai.openaiModel || "no model chosen"}` : `Anthropic · ${ai.anthropicModel}`;
+  const noModel = t("no model chosen");
+  const providerName = ai.provider === "builtin" ? t("built-in (no AI model)") : ai.provider === "ollama" ? `Ollama · ${ai.ollamaModel || noModel}` : ai.provider === "openai" ? `${t("OpenAI-compatible")} · ${ai.openaiModel || noModel}` : `Anthropic · ${ai.anthropicModel}`;
 
   return (
     <div className="cm-tutor">
       <div className="cm-toolbar">
-        <button type="button" disabled={!engine || !!busy || gameOver} onClick={() => void run("position")}>Explain position</button>
+        <button type="button" disabled={!engine || !!busy || gameOver} onClick={() => void run("position")}>{t("Explain position")}</button>
         <button type="button" disabled={!engine || !!busy || !lastMove} onClick={() => void run("move")}>
-          Explain {lastMove ? lastMove.san : "move"}
+          {lastMove ? t("Explain {move}", { move: lastMove.san }) : t("Explain move")}
         </button>
-        <select aria-label="Explanation level" value={ai.audience} onChange={(e) => wb.setAi({ ...ai, audience: e.target.value as ExplanationAudience })}>
+        <select aria-label={t("Explanation level")} value={ai.audience} onChange={(e) => wb.setAi({ ...ai, audience: e.target.value as ExplanationAudience })}>
           {AUDIENCES.map((a) => (
-            <option key={a.id} value={a.id}>{a.label}</option>
+            <option key={a.id} value={a.id}>{t(AUDIENCE_LABEL[a.id])}</option>
           ))}
         </select>
       </div>
       {ai.provider !== "builtin" && (
-        <input className="cm-input" type="text" placeholder="Optional question, e.g. why not take the pawn?" aria-label="Question for the coach" value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={500} />
+        <input className="cm-input" type="text" placeholder={t("Optional question, e.g. why not take the pawn?")} aria-label={t("Question for the coach")} value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={500} />
       )}
       <p className="cm-muted cm-small">
-        Coach: {providerName}.{" "}
-        <button type="button" className="cm-linkish" onClick={() => wb.setView("settings")}>Change</button>
+        {t("Coach: {name}.", { name: providerName })}{" "}
+        <button type="button" className="cm-linkish" onClick={() => wb.setView("settings")}>{t("Change")}</button>
       </p>
       {busy && (
         <p className="cm-small" role="status">
-          {busy} <button type="button" className="cm-linkish" onClick={cancel}>Stop</button>
+          {busy} <button type="button" className="cm-linkish" onClick={cancel}>{t("Stop")}</button>
         </p>
       )}
       {error && <p className="cm-warn">{error}</p>}
       {result && (
         <div className={`cm-explanation${stale ? " cm-stale" : ""}`} aria-live="polite">
-          {stale && <p className="cm-muted cm-small">This explanation is for an earlier position.</p>}
+          {stale && <p className="cm-muted cm-small">{t("This explanation is for an earlier position.")}</p>}
           <p className="cm-habit">
-            <strong>{t(wb.uiLang, "simple.habit")}</strong>
+            <strong>{tKey(wb.uiLang, "simple.habit")}</strong>
             {result.habit.text}
           </p>
           <p><strong>{result.summary}</strong></p>
@@ -162,16 +166,17 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
           </ul>
           <p className="cm-muted cm-small">
             {result.provider}
-            {result.locality !== "builtin" ? ` (${result.model}, ${result.locality === "local" ? "on this device" : "online"})` : ""}. Every statement cites the numbered facts below; statements whose moves, numbers or squares are not in the facts are removed.
-            {result.rejected.length > 0 && ` ${result.rejected.length} unverifiable statement${result.rejected.length > 1 ? "s were" : " was"} removed.`}
-            {result.summaryReplaced && " The model's summary could not be verified and was replaced by the engine's own."}
-            {result.locality === "builtin" && ai.language !== "en" && " The built-in coach writes in English only; choose an AI model for other languages."}
+            {result.locality !== "builtin" ? ` (${result.model}, ${result.locality === "local" ? t("on this device") : t("online")})` : ""}.{" "}
+            {t("Every statement cites the numbered facts below; statements whose moves, numbers or squares are not in the facts are removed.")}
+            {result.rejected.length > 0 && ` ${t.n(result.rejected.length, "{n} unverifiable statement was removed.", "{n} unverifiable statements were removed.")}`}
+            {result.summaryReplaced && ` ${t("The model's summary could not be verified and was replaced by the engine's own.")}`}
+            {result.locality === "builtin" && ai.language !== "en" && ` ${t("The built-in coach writes in English only; choose an AI model for other languages.")}`}
           </p>
           {typeof speechSynthesis !== "undefined" && (
-            <button type="button" className="cm-linkish" onClick={() => speak([result.summary, ...result.claims.map((c) => c.text)].join(" "), ai.language)}>🔊 Read aloud</button>
+            <button type="button" className="cm-linkish" onClick={() => speak([result.summary, ...result.claims.map((c) => c.text)].join(" "), ai.language)}>🔊 {t("Read aloud")}</button>
           )}
           <details>
-            <summary className="cm-small">Facts given to the coach ({result.sheet.facts.length})</summary>
+            <summary className="cm-small">{t("Facts given to the coach ({n})", { n: result.sheet.facts.length })}</summary>
             <ol className="cm-facts">
               {result.sheet.facts.map((f) => (
                 <li key={f.id} value={undefined}>
@@ -182,7 +187,7 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
           </details>
           {result.rejected.length > 0 && (
             <details>
-              <summary className="cm-small">Removed statements ({result.rejected.length})</summary>
+              <summary className="cm-small">{t("Removed statements ({n})", { n: result.rejected.length })}</summary>
               <ul className="cm-small">
                 {result.rejected.map((r, i) => (
                   <li key={i}>

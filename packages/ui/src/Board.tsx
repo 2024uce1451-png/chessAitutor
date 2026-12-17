@@ -9,7 +9,15 @@ import {
   type PromotionPiece,
   type Square,
 } from "@chessmind/core";
-import { PIECE_NAMES, pieceUrl } from "./pieces";
+import { pieceUrl } from "./pieces";
+import { tk } from "./i18n";
+import { useT } from "./workbench";
+
+const PIECE_LABEL: Record<string, string> = {
+  wk: tk("white king"), wq: tk("white queen"), wr: tk("white rook"), wb: tk("white bishop"), wn: tk("white knight"), wp: tk("white pawn"),
+  bk: tk("black king"), bq: tk("black queen"), br: tk("black rook"), bb: tk("black bishop"), bn: tk("black knight"), bp: tk("black pawn"),
+};
+const PROMO_LABEL: Record<string, string> = { q: tk("Promote to queen"), r: tk("Promote to rook"), b: tk("Promote to bishop"), n: tk("Promote to knight") };
 
 export interface BoardArrow {
   from: Square;
@@ -72,12 +80,13 @@ export function Board({
   arrows = [],
   showCoordinates = true,
   onMove,
-  label = "Chess board",
+  label,
   showLegalHints = true,
   animate = true,
   theme = "brown",
   overlay,
 }: BoardProps) {
+  const t = useT();
   const board = useMemo(() => boardFromFen(fen), [fen]);
   const turn = sideToMove(fen);
   const status = useMemo(() => gameStatus(fen), [fen]);
@@ -269,7 +278,7 @@ export function Board({
       ]
         .filter(Boolean)
         .join(" ");
-      const desc = piece ? `${piece.color === "w" ? "white" : "black"} ${PIECE_NAMES[piece.type]}` : "empty";
+      const desc = piece ? t(PIECE_LABEL[piece.color + piece.type]!) : t("empty");
       const ov = overlay?.[sq];
       squares.push(
         <button
@@ -281,7 +290,7 @@ export function Board({
           }}
           className={classes}
           role="gridcell"
-          aria-label={`${sq}, ${desc}${isTarget ? ", legal destination" : ""}${selected === sq ? ", selected" : ""}${ov?.label ? `, ${ov.label}` : ""}`}
+          aria-label={[sq, desc, isTarget && t("legal destination"), selected === sq && t("selected"), ov?.label].filter(Boolean).join(", ")}
           aria-selected={selected === sq}
           tabIndex={focusSq === sq ? 0 : -1}
           onFocus={() => setFocusSq(sq)}
@@ -314,7 +323,7 @@ export function Board({
         ref={boardRef}
         className="cm-board"
         role="grid"
-        aria-label={`${label}. ${turn === "w" ? "White" : "Black"} to move.`}
+        aria-label={`${label ?? t("Chess board")}. ${turn === "w" ? t("White to move.") : t("Black to move.")}`}
       >
         {Array.from({ length: 8 }, (_, r) => (
           <div role="row" key={r} className="cm-row">
@@ -363,18 +372,19 @@ function PromotionPicker({
   onPick: (p: PromotionPiece) => void;
   onCancel: () => void;
 }) {
+  const t = useT();
   const first = useRef<HTMLButtonElement>(null);
   useEffect(() => first.current?.focus(), []);
   return (
-    <div className="cm-promo" role="dialog" aria-modal="true" aria-label="Choose promotion piece" onKeyDown={(e) => e.key === "Escape" && onCancel()}>
+    <div className="cm-promo" role="dialog" aria-modal="true" aria-label={t("Choose promotion piece")} onKeyDown={(e) => e.key === "Escape" && onCancel()}>
       <div className="cm-promo-inner">
         {(["q", "r", "b", "n"] as const).map((p, i) => (
-          <button key={p} ref={i === 0 ? first : undefined} type="button" onClick={() => onPick(p)} aria-label={`Promote to ${PIECE_NAMES[p]}`}>
+          <button key={p} ref={i === 0 ? first : undefined} type="button" onClick={() => onPick(p)} aria-label={t(PROMO_LABEL[p]!)}>
             <img src={pieceUrl(color + p)} alt="" />
           </button>
         ))}
         <button type="button" className="cm-promo-cancel" onClick={onCancel}>
-          Cancel
+          {t("Cancel")}
         </button>
       </div>
     </div>

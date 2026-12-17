@@ -1,6 +1,7 @@
 import { evalVerdict, expectedScoreWhite, formatScore, type AnalysisLine } from "@chessmind/engine";
 import { verdictLabel } from "./i18n";
 import type { Color } from "@chessmind/core";
+import { useT } from "./workbench";
 
 /**
  * Vertical evaluation bar. It only visualises what the engine reported:
@@ -9,18 +10,25 @@ import type { Color } from "@chessmind/core";
  */
 /** With `simple`, the number on the bar is hidden and its label is the verdict in words. */
 export function EvalBar({ line, orientation = "w", simple = false, lang = "en" }: { line?: AnalysisLine; orientation?: Color; simple?: boolean; lang?: string }) {
+  const t = useT();
   let whiteShare = 0.5;
   let text = "—";
-  let title = "No engine evaluation yet";
+  let title = t("No engine evaluation yet");
   if (line) {
     const s = line.scoreWhite;
     text = formatScore(s);
     whiteShare = expectedScoreWhite(s, line.wdlWhite).value;
     if (line.wdlWhite) {
       const { win, draw, loss } = line.wdlWhite;
-      title = `Engine: ${text} · W/D/L ${(win / 10).toFixed(1)}% / ${(draw / 10).toFixed(1)}% / ${(loss / 10).toFixed(1)}% (White) · depth ${line.depth}`;
+      title = t("Engine: {score} · W/D/L {win}% / {draw}% / {loss}% (White) · depth {depth}", {
+        score: text,
+        win: (win / 10).toFixed(1),
+        draw: (draw / 10).toFixed(1),
+        loss: (loss / 10).toFixed(1),
+        depth: line.depth,
+      });
     } else {
-      title = `Engine: ${text} · depth ${line.depth}`;
+      title = t("Engine: {score} · depth {depth}", { score: text, depth: line.depth });
     }
     if (simple) {
       title = verdictLabel(lang, evalVerdict(s, line.wdlWhite));

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ROOT_ID, moveNumberLabel, nagName, nagSymbol, type GameTree, type TreeNode } from "@chessmind/core";
+import { useT } from "./workbench";
 
 export interface MoveTreeProps {
   tree: GameTree;
@@ -13,9 +14,10 @@ export interface MoveTreeProps {
  * variations appear inline in parentheses (the usual book/PGN layout).
  */
 export function MoveTree({ tree, currentId, onSelect }: MoveTreeProps) {
+  const t = useT();
   const root = tree.nodes[ROOT_ID]!;
   if (!root.children.length && !root.comment) {
-    return <p className="cm-muted">No moves yet. Drag, click or use the keyboard to move.</p>;
+    return <p className="cm-muted">{t("No moves yet. Drag, click or use the keyboard to move.")}</p>;
   }
 
   const move = (node: TreeNode, forceNumber: boolean): ReactNode[] => {
@@ -33,7 +35,7 @@ export function MoveTree({ tree, currentId, onSelect }: MoveTreeProps) {
         aria-current={current ? "step" : undefined}
         data-node={node.id}
         onClick={() => onSelect(node.id)}
-        title={node.nags.length ? node.nags.map(nagName).join(", ") : undefined}
+        title={node.nags.length ? node.nags.map((c) => t(nagName(c))).join(", ") : undefined}
       >
         {label && <span className="cm-tnum">{label}</span>}
         {m.san}
@@ -94,7 +96,7 @@ export function MoveTree({ tree, currentId, onSelect }: MoveTreeProps) {
   if (run.length) blocks.push(<div key="run-end" className="cm-mainrun">{run}</div>);
 
   return (
-    <div className="cm-movetree" aria-label="Moves and variations">
+    <div className="cm-movetree" aria-label={t("Moves and variations")}>
       {blocks}
     </div>
   );

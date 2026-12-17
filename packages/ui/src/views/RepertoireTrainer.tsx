@@ -3,11 +3,12 @@ import { exportPgnTree, fenAtNode, importPgnTree, mainline, ROOT_ID, type GameTr
 import { drillStep, matchRepertoireMove, pickReply, repertoireSize } from "@chessmind/analysis";
 import type { RepertoireRow } from "@chessmind/storage";
 import { Board } from "../Board";
-import { useWorkbench } from "../workbench";
+import { useT, useWorkbench } from "../workbench";
 
 /** Repertoires: save the analysis board as an opening repertoire, then drill it. */
 export function RepertoireTrainer() {
   const wb = useWorkbench();
+  const t = useT();
   const db = wb.db!;
   const [list, setList] = useState<RepertoireRow[]>([]);
   const [name, setName] = useState("");
@@ -23,53 +24,53 @@ export function RepertoireTrainer() {
 
   const saveFromBoard = async (id?: number, existing?: RepertoireRow) => {
     const tree = wb.game.tree;
-    if (!mainline(tree).length) return setMsg("The analysis board has no moves. Enter your lines there first (variations included).");
+    if (!mainline(tree).length) return setMsg(t("The analysis board has no moves. Enter your lines there first (variations included)."));
     const n = existing?.name ?? name.trim();
-    if (!n) return setMsg("Give the repertoire a name.");
+    if (!n) return setMsg(t("Give the repertoire a name."));
     await db.saveRepertoire({ ...(id ? { id } : {}), name: n, color: existing?.color ?? color, pgn: exportPgnTree(tree) });
-    setMsg(`Saved "${n}".`);
+    setMsg(t("Saved \"{name}\".", { name: n }));
     setName("");
     await reload();
   };
 
   const open = (r: RepertoireRow) => {
-    const t = importPgnTree(r.pgn);
-    if (t.ok) wb.openInAnalysis(t.tree);
+    const parsed = importPgnTree(r.pgn);
+    if (parsed.ok) wb.openInAnalysis(parsed.tree);
   };
 
   if (drill) return <Drill rep={drill.rep} tree={drill.tree} onClose={() => setDrill(null)} />;
 
   return (
     <section className="cm-panel">
-      <h2>Opening repertoire</h2>
-      <p className="cm-small">Build your lines on the analysis board (add the replies you expect as variations), then save them here. The drill plays the stored replies and asks for your moves.</p>
+      <h2>{t("Opening repertoire")}</h2>
+      <p className="cm-small">{t("Build your lines on the analysis board (add the replies you expect as variations), then save them here. The drill plays the stored replies and asks for your moves.")}</p>
       <div className="cm-toolbar">
-        <input className="cm-input" placeholder="Name, e.g. Italian as White" value={name} onChange={(e) => setName(e.target.value)} aria-label="Repertoire name" />
-        <select value={color} onChange={(e) => setColor(e.target.value as "w" | "b")} aria-label="Your colour">
-          <option value="w">I play White</option>
-          <option value="b">I play Black</option>
+        <input className="cm-input" placeholder={t("Name, e.g. Italian as White")} value={name} onChange={(e) => setName(e.target.value)} aria-label={t("Repertoire name")} />
+        <select value={color} onChange={(e) => setColor(e.target.value as "w" | "b")} aria-label={t("Your colour")}>
+          <option value="w">{t("I play White")}</option>
+          <option value="b">{t("I play Black")}</option>
         </select>
-        <button type="button" onClick={() => void saveFromBoard()}>Save analysis board as repertoire</button>
+        <button type="button" onClick={() => void saveFromBoard()}>{t("Save analysis board as repertoire")}</button>
       </div>
       {msg && <p className="cm-small" role="status">{msg}</p>}
       {list.length === 0 ? (
-        <p className="cm-muted">No repertoires yet.</p>
+        <p className="cm-muted">{t("No repertoires yet.")}</p>
       ) : (
         <table className="cm-table">
-          <thead><tr><th scope="col">Name</th><th scope="col">Side</th><th scope="col">Your decisions</th><th scope="col"><span className="cm-sr-only">Actions</span></th></tr></thead>
+          <thead><tr><th scope="col">{t("Name")}</th><th scope="col">{t("Side")}</th><th scope="col">{t("Your decisions")}</th><th scope="col"><span className="cm-sr-only">{t("Actions")}</span></th></tr></thead>
           <tbody>
             {list.map((r) => {
-              const t = importPgnTree(r.pgn);
+              const parsed = importPgnTree(r.pgn);
               return (
                 <tr key={r.id}>
                   <td>{r.name}</td>
-                  <td>{r.color === "w" ? "White" : "Black"}</td>
-                  <td>{t.ok ? repertoireSize(t.tree, r.color) : "invalid"}</td>
+                  <td>{r.color === "w" ? t("White") : t("Black")}</td>
+                  <td>{parsed.ok ? repertoireSize(parsed.tree, r.color) : t("invalid")}</td>
                   <td className="cm-actions">
-                    <button type="button" disabled={!t.ok} onClick={() => t.ok && setDrill({ rep: r, tree: t.tree })}>Drill</button>
-                    <button type="button" onClick={() => open(r)}>Edit on board</button>
-                    <button type="button" onClick={() => void saveFromBoard(r.id, r)} title="Replace with the game on the analysis board">Update from board</button>
-                    <button type="button" onClick={() => void db.deleteRepertoire(r.id).then(reload)}>Delete</button>
+                    <button type="button" disabled={!parsed.ok} onClick={() => parsed.ok && setDrill({ rep: r, tree: parsed.tree })}>{t("Drill")}</button>
+                    <button type="button" onClick={() => open(r)}>{t("Edit on board")}</button>
+                    <button type="button" onClick={() => void saveFromBoard(r.id, r)} title={t("Replace with the game on the analysis board")}>{t("Update from board")}</button>
+                    <button type="button" onClick={() => void db.deleteRepertoire(r.id).then(reload)}>{t("Delete")}</button>
                   </td>
                 </tr>
               );
@@ -83,6 +84,7 @@ export function RepertoireTrainer() {
 
 function Drill({ rep, tree, onClose }: { rep: RepertoireRow; tree: GameTree; onClose: () => void }) {
   const wb = useWorkbench();
+  const t = useT();
   const [node, setNode] = useState(ROOT_ID);
   const [score, setScore] = useState({ right: 0, wrong: 0, lines: 0 });
   const [note, setNote] = useState("");
@@ -93,11 +95,11 @@ function Drill({ rep, tree, onClose }: { rep: RepertoireRow; tree: GameTree; onC
   // Opponent's turn: play one of the stored replies.
   useEffect(() => {
     if (done || step.turn === rep.color) return;
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       const next = pickReply(tree, node, Math.random());
       if (next) setNode(next);
     }, 450);
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
   }, [node, done, step.turn, rep.color, tree]);
 
   useEffect(() => {
@@ -112,7 +114,7 @@ function Drill({ rep, tree, onClose }: { rep: RepertoireRow; tree: GameTree; onC
       setNode(id);
     } else {
       setScore((s) => ({ ...s, wrong: s.wrong + 1 }));
-      setNote(`Not in your repertoire. Here you play ${step.options.map((o) => tree.nodes[o]!.move!.san).join(" or ")}.`);
+      setNote(t("Not in your repertoire. Here you play {moves}.", { moves: step.options.map((o) => tree.nodes[o]!.move!.san).join(" / ") }));
     }
     return false;
   };
@@ -120,22 +122,22 @@ function Drill({ rep, tree, onClose }: { rep: RepertoireRow; tree: GameTree; onC
   const last = tree.nodes[node]?.move;
   return (
     <div className="cm-main">
-      <section className="cm-board-col" aria-label="Drill board">
-        <Board fen={fen} orientation={rep.color} movable={!done && step.turn === rep.color ? rep.color : "none"} onMove={onMove} lastMove={last ? { from: last.from, to: last.to } : null} theme={wb.board.theme} showCoordinates={wb.board.coordinates} showLegalHints={wb.board.legalHints} animate={wb.board.animate} label="Repertoire drill board" />
+      <section className="cm-board-col" aria-label={t("Drill board")}>
+        <Board fen={fen} orientation={rep.color} movable={!done && step.turn === rep.color ? rep.color : "none"} onMove={onMove} lastMove={last ? { from: last.from, to: last.to } : null} theme={wb.board.theme} showCoordinates={wb.board.coordinates} showLegalHints={wb.board.legalHints} animate={wb.board.animate} label={t("Repertoire drill board")} />
         <p className="cm-status" role="status" aria-live="polite">
-          {done ? "End of this line. " : step.turn === rep.color ? "Your move. " : "Opponent is choosing a reply… "}
+          {done ? t("End of this line.") : step.turn === rep.color ? t("Your move.") : t("Opponent is choosing a reply…")}{" "}
           {note}
         </p>
         <div className="cm-toolbar">
-          <button type="button" onClick={() => { setNode(ROOT_ID); setNote(""); }}>{done ? "Next line" : "Restart"}</button>
-          <button type="button" onClick={onClose}>Back to repertoires</button>
+          <button type="button" onClick={() => { setNode(ROOT_ID); setNote(""); }}>{done ? t("Next line") : t("Restart")}</button>
+          <button type="button" onClick={onClose}>{t("Back to repertoires")}</button>
         </div>
       </section>
       <section className="cm-side">
         <div className="cm-panel">
-          <h2>Drill: {rep.name}</h2>
-          <p className="cm-small">Correct moves {score.right}, mistakes {score.wrong}, lines finished {score.lines}.</p>
-          <p className="cm-muted cm-small">The trainer picks the opponent's replies at random from your stored variations, so repeated drills cover the whole tree.</p>
+          <h2>{t("Drill: {name}", { name: rep.name })}</h2>
+          <p className="cm-small">{t("Correct moves {right}, mistakes {wrong}, lines finished {lines}.", score)}</p>
+          <p className="cm-muted cm-small">{t("The trainer picks the opponent's replies at random from your stored variations, so repeated drills cover the whole tree.")}</p>
         </div>
       </section>
     </div>

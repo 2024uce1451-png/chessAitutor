@@ -6,6 +6,8 @@ import {
   type EngineSettings,
   type SearchLimit,
 } from "@chessmind/engine";
+import { tk, type TFunc } from "./i18n";
+import { useT } from "./workbench";
 
 export interface EngineSettingsPanelProps {
   settings: EngineSettings;
@@ -21,11 +23,25 @@ export interface EngineSettingsPanelProps {
 }
 
 const LIMIT_LABEL: Record<SearchLimit["kind"], string> = {
-  infinite: "Infinite (until you move on)",
-  depth: "Fixed depth",
-  time: "Fixed time per position",
-  nodes: "Fixed nodes per position",
+  infinite: tk("Infinite (until you move on)"),
+  depth: tk("Fixed depth"),
+  time: tk("Fixed time per position"),
+  nodes: tk("Fixed nodes per position"),
 };
+
+/** The search limit in words, in the interface language. */
+export function describeLimitT(limit: SearchLimit, t: TFunc): string {
+  switch (limit.kind) {
+    case "depth":
+      return t("depth {depth}", { depth: limit.depth });
+    case "time":
+      return t("{seconds} s per position", { seconds: limit.seconds });
+    case "nodes":
+      return t("{nodes} nodes per position", { nodes: limit.nodes.toLocaleString("en-US") });
+    default:
+      return t("infinite");
+  }
+}
 
 function defaultLimit(kind: SearchLimit["kind"]): SearchLimit {
   switch (kind) {
@@ -52,43 +68,44 @@ export function EngineSettingsPanel({
   hardwareThreads,
   onClearHash,
 }: EngineSettingsPanelProps) {
+  const t = useT();
   const set = (patch: Partial<EngineSettings>) => onChange({ ...settings, ...patch });
   const l = settings.limit;
   const singleThread = threadOptions.length <= 1;
 
   return (
-    <div className="cm-settings" role="group" aria-label="Engine settings">
+    <div className="cm-settings" role="group" aria-label={t("Engine settings")}>
       <div className="cm-setting">
-        <span className="cm-setting-label">Engine</span>
+        <span className="cm-setting-label">{t("Engine")}</span>
         <span>
-          {engineName ?? "Not loaded"}
+          {engineName ?? t("Not loaded")}
           {engineKind && <span className="cm-muted cm-small"> ({engineKind})</span>}
         </span>
       </div>
 
       <label className="cm-setting">
-        <span className="cm-setting-label">Search</span>
+        <span className="cm-setting-label">{t("Search")}</span>
         <select value={l.kind} onChange={(e) => set({ limit: defaultLimit(e.target.value as SearchLimit["kind"]) })}>
           {(Object.keys(LIMIT_LABEL) as SearchLimit["kind"][]).map((k) => (
-            <option key={k} value={k}>{LIMIT_LABEL[k]}</option>
+            <option key={k} value={k}>{t(LIMIT_LABEL[k])}</option>
           ))}
         </select>
         {l.kind === "depth" && (
-          <select aria-label="Depth" value={l.depth} onChange={(e) => set({ limit: { kind: "depth", depth: Number(e.target.value) } })}>
+          <select aria-label={t("Depth")} value={l.depth} onChange={(e) => set({ limit: { kind: "depth", depth: Number(e.target.value) } })}>
             {[...new Set([...DEPTH_CHOICES, l.depth])].sort((a, b) => a - b).map((d) => (
-              <option key={d} value={d}>Depth {d}</option>
+              <option key={d} value={d}>{t("Depth {depth}", { depth: d })}</option>
             ))}
           </select>
         )}
         {l.kind === "time" && (
-          <select aria-label="Seconds per position" value={l.seconds} onChange={(e) => set({ limit: { kind: "time", seconds: Number(e.target.value) } })}>
+          <select aria-label={t("Seconds per position")} value={l.seconds} onChange={(e) => set({ limit: { kind: "time", seconds: Number(e.target.value) } })}>
             {[...new Set([...TIME_CHOICES, l.seconds])].sort((a, b) => a - b).map((s) => (
-              <option key={s} value={s}>{s} s</option>
+              <option key={s} value={s}>{t("{seconds} s", { seconds: s })}</option>
             ))}
           </select>
         )}
         {l.kind === "nodes" && (
-          <select aria-label="Nodes per position" value={l.nodes} onChange={(e) => set({ limit: { kind: "nodes", nodes: Number(e.target.value) } })}>
+          <select aria-label={t("Nodes per position")} value={l.nodes} onChange={(e) => set({ limit: { kind: "nodes", nodes: Number(e.target.value) } })}>
             {[...new Set([...NODES_CHOICES, l.nodes])].sort((a, b) => a - b).map((n) => (
               <option key={n} value={n}>{n.toLocaleString("en-US")}</option>
             ))}
@@ -97,35 +114,35 @@ export function EngineSettingsPanel({
       </label>
 
       <label className="cm-setting">
-        <span className="cm-setting-label">Lines</span>
+        <span className="cm-setting-label">{t("Lines")}</span>
         <select value={settings.multiPv} onChange={(e) => set({ multiPv: Number(e.target.value) })}>
           {MULTIPV_CHOICES.map((n) => (
-            <option key={n} value={n}>{n} {n === 1 ? "line" : "lines"}</option>
+            <option key={n} value={n}>{t.n(n, "{n} line", "{n} lines")}</option>
           ))}
         </select>
-        <span className="cm-muted cm-small">More lines show alternatives but make each one slower.</span>
+        <span className="cm-muted cm-small">{t("More lines show alternatives but make each one slower.")}</span>
       </label>
 
       <label className="cm-setting">
-        <span className="cm-setting-label">Threads</span>
+        <span className="cm-setting-label">{t("Threads")}</span>
         {threadOptions.length ? (
           <select value={applied.threads ?? settings.threads} disabled={singleThread} onChange={(e) => set({ threads: Number(e.target.value) })}>
-            {threadOptions.map((t) => (
-              <option key={t} value={t}>{t}</option>
+            {threadOptions.map((n) => (
+              <option key={n} value={n}>{n}</option>
             ))}
           </select>
         ) : (
-          <span className="cm-muted">Not offered by this engine</span>
+          <span className="cm-muted">{t("Not offered by this engine")}</span>
         )}
         <span className="cm-muted cm-small">
           {singleThread
-            ? "This engine build runs on one thread. A multi-threaded web engine is planned."
-            : `This device reports ${hardwareThreads} logical cores.`}
+            ? t("This engine build runs on one thread. A multi-threaded web engine is planned.")
+            : t("This device reports {n} logical cores.", { n: hardwareThreads })}
         </span>
       </label>
 
       <label className="cm-setting">
-        <span className="cm-setting-label">Hash</span>
+        <span className="cm-setting-label">{t("Hash")}</span>
         {hashOptions.length ? (
           <select value={applied.hashMb ?? settings.hashMb} onChange={(e) => set({ hashMb: Number(e.target.value) })}>
             {hashOptions.map((h) => (
@@ -133,14 +150,14 @@ export function EngineSettingsPanel({
             ))}
           </select>
         ) : (
-          <span className="cm-muted">Not offered by this engine</span>
+          <span className="cm-muted">{t("Not offered by this engine")}</span>
         )}
         {onClearHash && (
-          <button type="button" onClick={onClearHash}>Clear hash</button>
+          <button type="button" onClick={onClearHash}>{t("Clear hash")}</button>
         )}
-        <span className="cm-muted cm-small">Memory for remembering positions it has searched.</span>
+        <span className="cm-muted cm-small">{t("Memory for remembering positions it has searched.")}</span>
       </label>
-      <p className="cm-muted cm-small">Settings are saved in this browser and applied whenever the engine starts.</p>
+      <p className="cm-muted cm-small">{t("Settings are saved in this browser and applied whenever the engine starts.")}</p>
     </div>
   );
 }

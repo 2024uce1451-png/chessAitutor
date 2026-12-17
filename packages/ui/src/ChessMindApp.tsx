@@ -7,10 +7,10 @@ import { ReviewView } from "./views/ReviewView";
 import { TrainView } from "./views/TrainView";
 import { PlayView } from "./views/PlayView";
 import { CoachView } from "./views/CoachView";
-import { t } from "./i18n";
+import { tk } from "./i18n";
 import { SettingsView } from "./views/SettingsView";
 import { GuidedTour } from "./GuidedTour";
-import { WorkbenchProvider, useWorkbench, type EngineChoice, type ViewId } from "./workbench";
+import { WorkbenchProvider, useT, useWorkbench, type EngineChoice, type ViewId } from "./workbench";
 
 export interface ChessMindAppProps {
   engines: EngineChoice[];
@@ -22,6 +22,17 @@ export interface ChessMindAppProps {
   /** Extra settings sections supplied by the platform (e.g. the desktop Stockfish manager). */
   platformSettings?: ReactNode;
 }
+
+const MENU = {
+  analyse: tk("Analyse"),
+  review: tk("Review"),
+  play: tk("Play"),
+  train: tk("Train"),
+  coach: tk("Coach"),
+  library: tk("Library"),
+  settings: tk("Settings"),
+  about: tk("About"),
+};
 
 const KEEP_MOUNTED = new Set<ViewId>(["analyse", "review", "play"]);
 
@@ -42,15 +53,16 @@ export function ChessMindApp({ engines, platformLabel, hashCapMb, platformSettin
 
 function Shell({ platformSettings }: { platformSettings?: ReactNode }) {
   const wb = useWorkbench();
+  const t = useT();
   const views: ViewDef[] = [
-    { id: "analyse", label: t(wb.uiLang, "analyse"), render: () => <AnalysisView /> },
-    { id: "review", label: t(wb.uiLang, "review"), render: () => <ReviewView /> },
-    { id: "play", label: t(wb.uiLang, "play"), render: () => <PlayView /> },
-    { id: "train", label: t(wb.uiLang, "train"), render: () => <TrainView /> },
-    { id: "coach", label: t(wb.uiLang, "coach"), render: () => <CoachView /> },
-    { id: "library", label: t(wb.uiLang, "library"), render: () => <LibraryView /> },
-    { id: "settings", label: t(wb.uiLang, "settings"), render: () => <SettingsView platformSettings={platformSettings} /> },
-    { id: "about", label: t(wb.uiLang, "about"), render: () => <AboutView /> },
+    { id: "analyse", label: t(MENU.analyse), render: () => <AnalysisView /> },
+    { id: "review", label: t(MENU.review), render: () => <ReviewView /> },
+    { id: "play", label: t(MENU.play), render: () => <PlayView /> },
+    { id: "train", label: t(MENU.train), render: () => <TrainView /> },
+    { id: "coach", label: t(MENU.coach), render: () => <CoachView /> },
+    { id: "library", label: t(MENU.library), render: () => <LibraryView /> },
+    { id: "settings", label: t(MENU.settings), render: () => <SettingsView platformSettings={platformSettings} /> },
+    { id: "about", label: t(MENU.about), render: () => <AboutView /> },
   ];
   const current = views.find((v) => v.id === wb.view) ?? views[0]!;
   useEffect(() => {
@@ -64,7 +76,7 @@ function Shell({ platformSettings }: { platformSettings?: ReactNode }) {
     <div className="cm-app">
       <header className="cm-header">
         <h1>ChessMind AI</h1>
-        <nav className="cm-nav" aria-label="Main">
+        <nav className="cm-nav" aria-label={t("Main menu")}>
           {views.map((v) => (
             <button
               key={v.id}
@@ -79,12 +91,12 @@ function Shell({ platformSettings }: { platformSettings?: ReactNode }) {
           ))}
         </nav>
         {!wb.tourOpen && (
-          <button type="button" className="cm-linkish cm-small" onClick={() => wb.setTourOpen(true)} title={t(wb.uiLang, "tour.restart")}>
-            {t(wb.uiLang, "tour.open")}
+          <button type="button" className="cm-linkish cm-small" onClick={() => wb.setTourOpen(true)} title={t("Restart the guided tour")}>
+            {t("Tour")}
           </button>
         )}
         <span className="cm-muted cm-small cm-engine-status">
-          {wb.platformLabel} · {wb.engineStatus}
+          {t(wb.platformLabel)} · {wb.engineStatus}
         </span>
       </header>
       <main>

@@ -3,7 +3,7 @@ import { importPgnTree } from "@chessmind/core";
 import { buildReview, type PositionEval } from "@chessmind/analysis";
 import { evalVerdict } from "@chessmind/engine";
 import { moveLesson } from "../src/views/ReviewView";
-import { t, verdictLabel } from "../src/i18n";
+import { tKey as t, verdictLabel } from "../src/i18n";
 import { LEVEL_AUDIENCE, parseLevel, parseTourState } from "../src/level";
 import { TOUR_STEPS } from "../src/GuidedTour";
 

@@ -17,6 +17,7 @@ import type { ChessMindDb } from "@chessmind/storage";
 import { DEFAULT_BOARD_PREFS, parseBoardPrefs, type BoardPrefs } from "./boardPrefs";
 import { DEFAULT_AI_PREFS, parseAiPrefs, type AiPrefs } from "./aiPrefs";
 import { LEVEL_AUDIENCE, parseLevel, parseTourState, type SkillLevel } from "./level";
+import { makeT, tk, translate, type Params, type TFunc } from "./i18n";
 
 /** An engine the user can pick. Platforms register the ones they can run. */
 export interface EngineChoice {
@@ -97,6 +98,16 @@ export function useWorkbench(): Workbench {
   return wb;
 }
 
+/** The translate function for the current interface language (see i18n.ts). */
+export function useT(): TFunc {
+  // Works outside the provider too (English), so shared components stay usable on their own.
+  const lang = useContext(Ctx)?.uiLang ?? "en";
+  return useMemo(() => makeT(lang), [lang]);
+}
+
+type Status = [en: string, params?: Params];
+const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
 /** Reads a JSON value from localStorage; any failure gives `fallback`. */
 export function loadLocal<T>(key: string, parse: (raw: unknown) => T, fallback: T): T {
   try {
@@ -135,7 +146,7 @@ export interface WorkbenchProviderProps {
 /** Holds everything the views share: the engine, its settings, stored evaluations and the analysis game. */
 export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, openDb, children }: WorkbenchProviderProps) {
   const [db, setDb] = useState<ChessMindDb | null>(null);
-  const [dbStatus, setDbStatus] = useState(openDb ? "Opening the library…" : "No local library on this platform");
+  const [dbStatus, setDbStatus] = useState<Status>([openDb ? tk("Opening the library…") : tk("No local library on this platform")]);
   const [libraryVersion, setLibraryVersion] = useState(0);
   const libraryChanged = useCallback(() => setLibraryVersion((v) => v + 1), []);
   const [reviewGameId, setReviewGame] = useState<number | null>(null);
@@ -146,7 +157,7 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
   const [engine, setEngine] = useState<EngineProvider | null>(null);
   const [epoch, setEpoch] = useState(0);
   const reloadEngine = useCallback(() => setEpoch((n) => n + 1), []);
-  const [engineStatus, setEngineStatus] = useState("Loading engine…");
+  const [engineStatus, setEngineStatus] = useState<Status>([tk("Loading engine…")]);
   // First run: use all cores but one (the engine clamps this to what it supports).
   const [settings, setSettings] = useState<EngineSettings>(() =>
     loadLocal(SETTINGS_KEY, parseEngineSettings, {
@@ -166,6 +177,9 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
   const [tourOpen, setTourOpenState] = useState<boolean>(() => loadLocal(TOUR_KEY, parseTourState, "new") === "new");
   const [view, setView] = useState<ViewId>("analyse");
   const [message, setMessage] = useState("");
+  const langRef = useRef(uiLang);
+  langRef.current = uiLang;
+  const tr = (en: string, p?: Params) => translate(langRef.current, en, p);
   const hardwareThreads = typeof navigator !== "undefined" ? navigator.hardwareConcurrency || 1 : 1;
 
   const setEngineId = useCallback((id: string) => {
@@ -202,25 +216,25 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
   const choice = engines.find((e) => e.id === engineId) ?? engines[0];
   useEffect(() => {
     if (!choice) {
-      setEngineStatus("No engine available on this platform");
+      setEngineStatus([tk("No engine available on this platform")]);
       return;
     }
     let e: EngineProvider;
     try {
       e = choice.create();
     } catch (err) {
-      setEngineStatus(`Engine unavailable: ${err instanceof Error ? err.message : String(err)}`);
+      setEngineStatus([tk("Engine unavailable: {error}"), { error: errText(err) }]);
       return;
     }
     let alive = true;
-    setEngineStatus(`Loading ${choice.label}…`);
+    setEngineStatus([tk("Loading {engine}…"), { engine: choice.label }]);
     e.init().then(
       (id) => {
         if (!alive) return;
         setEngine(e);
-        setEngineStatus(`${id.name} (${e.kind})`);
+        setEngineStatus([`${id.name} (${e.kind})`]);
       },
-      (err: unknown) => alive && setEngineStatus(`Engine failed to start: ${err instanceof Error ? err.message : String(err)}`),
+      (err: unknown) => alive && setEngineStatus([tk("Engine failed to start: {error}"), { error: errText(err) }]),
     );
     return () => {
       alive = false;
@@ -254,11 +268,11 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
         setApplied({ threads, hashMb });
         setRestartKey((k) => k + 1);
       }
-    })().catch((e: unknown) => alive && setMessage(`Engine setting failed: ${e instanceof Error ? e.message : String(e)}`));
+    })().catch((e: unknown) => alive && setMessage(tr("Engine setting failed: {error}", { error: errText(e) })));
     return () => {
       alive = false;
     };
-    // `applied` is the result of this effect, not an input.
+    // `applied` is the result of this effect, not an input; `tr` only reads a ref.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [engine, threadOpts, hashOpts, settings.threads, settings.hashMb]);
 
@@ -268,9 +282,9 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
       engine.setOption("Clear Hash", true).then(
         () => {
           setRestartKey((k) => k + 1);
-          setMessage("Engine hash cleared.");
+          setMessage(tr("Engine hash cleared."));
         },
-        (e: unknown) => setMessage(`Could not clear hash: ${e instanceof Error ? e.message : String(e)}`),
+        (e: unknown) => setMessage(tr("Could not clear hash: {error}", { error: errText(e) })),
       );
   }, [engine]);
 
@@ -282,11 +296,14 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
       async (d) => {
         if (!alive) return;
         setDb(d);
-        setDbStatus(`Library stored in ${d.storage}`);
+        const mem = d.storage.match(/^memory only, lost when you close the tab \((.*)\)$/);
+        if (d.storage.startsWith("this browser's private storage")) setDbStatus([tk("Library stored in this browser's private storage (OPFS), kept between visits")]);
+        else if (mem) setDbStatus([tk("Library kept in memory only, lost when you close the tab ({reason})"), { reason: mem[1]! }]);
+        else setDbStatus([tk("Library stored in {place}"), { place: d.storage }]);
         const saved = (await d.loadEvals()) as StoredEval[];
         if (alive && saved.length) setEvals((cur) => saved.reduce((acc, ev) => recordEval(acc, ev), cur));
       },
-      (e: unknown) => alive && setDbStatus(`Library unavailable: ${e instanceof Error ? e.message : String(e)}`),
+      (e: unknown) => alive && setDbStatus([tk("Library unavailable: {error}"), { error: errText(e) }]),
     );
     return () => {
       alive = false;
@@ -325,7 +342,7 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
     setEngineId,
     reloadEngine,
     engine,
-    engineStatus,
+    engineStatus: translate(uiLang, ...engineStatus),
     settings,
     setSettings,
     applied,
@@ -340,7 +357,7 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
     setGame,
     openInAnalysis,
     db,
-    dbStatus,
+    dbStatus: translate(uiLang, ...dbStatus),
     libraryVersion,
     libraryChanged,
     reviewGameId,

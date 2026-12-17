@@ -1,6 +1,7 @@
 import { formatSanLine, pvToSan, applyMove } from "@chessmind/core";
 import { evalVerdict, formatScore, type AnalysisSnapshot } from "@chessmind/engine";
-import { t, verdictLabel } from "./i18n";
+import { verdictLabel } from "./i18n";
+import { useT } from "./workbench";
 
 export interface EngineLinesProps {
   snapshot: AnalysisSnapshot | null;
@@ -25,11 +26,12 @@ function formatNodes(n?: number): string {
 
 /** Engine output table. Every PV move is legality-checked before display. */
 export function EngineLines({ snapshot, onPlayMove, maxPlies = 14, simple = false, lang = "en" }: EngineLinesProps) {
+  const t = useT();
   if (!snapshot || snapshot.lines.length === 0) {
-    return <p className="cm-muted">{simple ? t(lang, "simple.thinking") : "Waiting for engine output…"}</p>;
+    return <p className="cm-muted">{simple ? t("The engine is thinking…") : t("Waiting for engine output…")}</p>;
   }
   const terminal = snapshot.lines[0]!.score.kind === "mate" && snapshot.lines[0]!.score.value === 0;
-  if (terminal) return <p className="cm-muted">No legal moves: the side to move is checkmated.</p>;
+  if (terminal) return <p className="cm-muted">{t("No legal moves: the side to move is checkmated.")}</p>;
   if (simple) {
     const top = snapshot.lines[0]!;
     const first = top.pv[0];
@@ -42,14 +44,14 @@ export function EngineLines({ snapshot, onPlayMove, maxPlies = 14, simple = fals
         {san && first && (
           <p>
             {onPlayMove ? (
-              <button type="button" className="cm-linkish" onClick={() => onPlayMove(first)}>{t(lang, "simple.bestMove", { move: san })}</button>
+              <button type="button" className="cm-linkish" onClick={() => onPlayMove(first)}>{t("Best move: {move}", { move: san })}</button>
             ) : (
-              t(lang, "simple.bestMove", { move: san })
+              t("Best move: {move}", { move: san })
             )}
           </p>
         )}
         <details>
-          <summary className="cm-small">{t(lang, "simple.details")}</summary>
+          <summary className="cm-small">{t("Engine details")}</summary>
           <EngineLines snapshot={snapshot} {...(onPlayMove ? { onPlayMove } : {})} maxPlies={maxPlies} />
         </details>
       </div>
@@ -59,10 +61,10 @@ export function EngineLines({ snapshot, onPlayMove, maxPlies = 14, simple = fals
     <div>
       <div className="cm-engine-stats" aria-live="off">
         <span>{snapshot.engineName}</span>
-        <span>depth {snapshot.depth}</span>
-        <span>{formatNodes(snapshot.nodes)} nodes</span>
+        <span>{t("depth {depth}", { depth: snapshot.depth })}</span>
+        <span>{t("{nodes} nodes", { nodes: formatNodes(snapshot.nodes) })}</span>
         <span>{formatNodes(snapshot.nps)}/s</span>
-        {snapshot.finished && <span className="cm-done">done</span>}
+        {snapshot.finished && <span className="cm-done">{t("done")}</span>}
       </div>
       <ol className="cm-lines">
         {snapshot.lines.map((l) => {
@@ -73,19 +75,19 @@ export function EngineLines({ snapshot, onPlayMove, maxPlies = 14, simple = fals
             <li key={l.multipv} className="cm-line">
               <span className={`cm-score ${l.scoreWhite.value >= 0 ? "cm-pos" : "cm-neg"}`}>{formatScore(l.scoreWhite)}</span>
               {l.wdlWhite && (
-                <span className="cm-wdl" title="Win / draw / loss for White, as reported by the engine">
+                <span className="cm-wdl" title={t("Win / draw / loss for White, as reported by the engine")}>
                   {(l.wdlWhite.win / 10).toFixed(0)}/{(l.wdlWhite.draw / 10).toFixed(0)}/{(l.wdlWhite.loss / 10).toFixed(0)}
                 </span>
               )}
               <span className="cm-pv">
                 {first && firstSan && onPlayMove ? (
-                  <button type="button" className="cm-linkish" onClick={() => onPlayMove(first)} title={`Play ${firstSan}`}>
+                  <button type="button" className="cm-linkish" onClick={() => onPlayMove(first)} title={t("Play {move}", { move: firstSan })}>
                     {formatSanLine(snapshot.fen, conv.san)}
                   </button>
                 ) : (
                   formatSanLine(snapshot.fen, conv.san)
                 )}
-                {conv.invalidAt !== undefined && <span className="cm-warn"> (engine line truncated: illegal move)</span>}
+                {conv.invalidAt !== undefined && <span className="cm-warn"> {t("(engine line truncated: illegal move)")}</span>}
               </span>
               <span className="cm-depth">d{l.depth}</span>
             </li>
