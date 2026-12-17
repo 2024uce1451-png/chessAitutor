@@ -38,6 +38,7 @@ import {
   type StoredEval,
 } from "@chessmind/engine";
 import { EngineSettingsPanel } from "./EngineSettingsPanel";
+import { useWorkbench, type GameState } from "./workbench";
 import { Board, type BoardArrow } from "./Board";
 import { EvalBar } from "./EvalBar";
 import { EngineLines } from "./EngineLines";
@@ -47,78 +48,39 @@ import { EvalGraph, graphLine } from "./EvalGraph";
 import { useLinePass } from "./useLinePass";
 import { useEngineAnalysis } from "./useEngineAnalysis";
 
-export interface AnalysisAppProps {
-  /** Creates the engine for this platform (WASM worker on web, native via IPC on desktop). */
-  createEngine: () => EngineProvider;
-  platformLabel: string;
-  /** Largest hash (MB) to offer: WASM memory is limited, native engines can use more. Default 256. */
-  hashCapMb?: number;
-}
-
-const SETTINGS_KEY = "chessmind.engineSettings.v1";
-
-function loadSettings(): EngineSettings {
-  try {
-    return parseEngineSettings(globalThis.localStorage?.getItem(SETTINGS_KEY) ?? null);
-  } catch {
-    return DEFAULT_ENGINE_SETTINGS;
-  }
-}
-
 const ARROW_COLORS = ["#15781b", "#1d6bd6", "#8a4baf", "#b56a00", "#6b6b6b"];
 
-export function AnalysisApp({ createEngine, platformLabel, hashCapMb = 256 }: AnalysisAppProps) {
-  // The tree and the selected node change together, so they live in one state value.
-  // `past` is the undo history for edits to the tree (not for navigation).
-  const [state, setState] = useState<{ tree: GameTree; nodeId: string; past: GameTree[] }>(() => ({
-    tree: newTree(),
-    nodeId: ROOT_ID,
-    past: [],
-  }));
-  const { tree, nodeId, past } = state;
+/** The analysis board: game tree, engine lines, evaluation graph, annotations and PGN/FEN. */
+export function AnalysisView() {
+  const wb = useWorkbench();
+  const {
+    engine,
+    settings,
+    setSettings,
+    applied,
+    restartKey,
+    threadOpts,
+    hashOpts,
+    hardwareThreads,
+    clearHash,
+    evals,
+    storeEval,
+    board,
+    setBoard,
+    message,
+    setMessage,
+  } = wb;
+  const { tree, nodeId, past } = wb.game;
+  const setState = wb.setGame;
+  const showArrows = board.arrows;
+  const setShowArrows = (v: boolean) => setBoard({ ...board, arrows: v });
   const [orientation, setOrientation] = useState<Color>("w");
-  const [engine, setEngine] = useState<EngineProvider | null>(null);
-  const [engineStatus, setEngineStatus] = useState<string>("Loading engine…");
   const [enabled, setEnabled] = useState(true);
-  const [settings, setSettings] = useState<EngineSettings>(loadSettings);
   const [showSettings, setShowSettings] = useState(false);
-  // What the running engine was actually given (after clamping to its declared options).
-  const [applied, setApplied] = useState<{ threads?: number; hashMb?: number }>({});
-  const [restartKey, setRestartKey] = useState(0);
-  const hardwareThreads = typeof navigator !== "undefined" ? navigator.hardwareConcurrency || 1 : 1;
-  const [showArrows, setShowArrows] = useState(true);
   const [importText, setImportText] = useState("");
-  const [message, setMessage] = useState<string>("");
-  // Engine results for positions seen so far (live analysis and "Analyse line"). Kept for this session only.
-  const [evals, setEvals] = useState<EvalStore>({});
   const [passDepth, setPassDepth] = useState(16);
-  const storeEval = useCallback((ev: StoredEval) => setEvals((s) => recordEval(s, ev)), []);
   const pass = useLinePass(engine, storeEval);
-
-  useEffect(() => {
-    let e: EngineProvider;
-    try {
-      e = createEngine();
-    } catch (err) {
-      setEngineStatus(`Engine unavailable: ${err instanceof Error ? err.message : String(err)}`);
-      return;
-    }
-    let alive = true;
-    e.init().then(
-      (id) => {
-        if (!alive) return;
-        setEngine(e);
-        setEngineStatus(`${id.name} (${e.kind})`);
-      },
-      (err: unknown) => alive && setEngineStatus(`Engine failed to start: ${err instanceof Error ? err.message : String(err)}`),
-    );
-    return () => {
-      alive = false;
-      e.dispose();
-      setEngine(null);
-      setApplied({});
-    };
-  }, [createEngine]);
+  const active = wb.view === "analyse";
 
   const fen = fenAtNode(tree, nodeId);
   const status = useMemo(() => statusAtNode(tree, nodeId), [tree, nodeId]);
@@ -128,65 +90,13 @@ export function AnalysisApp({ createEngine, platformLabel, hashCapMb = 256 }: An
     [tree.initialFen, pathMoves],
   );
   const { snapshot, error } = useEngineAnalysis(engine, fen, history, {
-    enabled: enabled && !status.isGameOver && !pass.running,
+    enabled: active && enabled && !status.isGameOver && !pass.running,
     multiPv: settings.multiPv,
     limits: limitsFor(settings.limit),
     restartKey,
   });
 
   const lastMove = tree.nodes[nodeId]?.move;
-
-  const threadOpts = useMemo(() => threadChoices(engine?.options.get("Threads"), hardwareThreads), [engine, hardwareThreads]);
-  const hashOpts = useMemo(() => hashChoices(engine?.options.get("Hash"), hashCapMb), [engine, hashCapMb]);
-
-  useEffect(() => {
-    try {
-      globalThis.localStorage?.setItem(SETTINGS_KEY, JSON.stringify(settings));
-    } catch {
-      /* storage unavailable (private mode): settings last for this session */
-    }
-  }, [settings]);
-
-  // Apply threads and hash to the engine, clamped to what it declares. Setting an
-  // option stops the current search, so the analysis is restarted afterwards.
-  useEffect(() => {
-    if (!engine) return;
-    let alive = true;
-    const threads = nearestChoice(threadOpts, settings.threads);
-    const hashMb = nearestChoice(hashOpts, settings.hashMb);
-    (async () => {
-      let changed = false;
-      if (threads !== undefined && threads !== applied.threads) {
-        await engine.setOption("Threads", threads);
-        changed = true;
-      }
-      if (hashMb !== undefined && hashMb !== applied.hashMb) {
-        await engine.setOption("Hash", hashMb);
-        changed = true;
-      }
-      if (!alive) return;
-      if (changed) {
-        setApplied({ threads, hashMb });
-        setRestartKey((k) => k + 1);
-      }
-    })().catch((e: unknown) => alive && setMessage(`Engine setting failed: ${e instanceof Error ? e.message : String(e)}`));
-    return () => {
-      alive = false;
-    };
-    // `applied` is deliberately not a dependency: it is the result of this effect.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [engine, threadOpts, hashOpts, settings.threads, settings.hashMb]);
-
-  const clearHash = useCallback(() => {
-    if (!engine?.options.has("Clear Hash")) return;
-    engine.setOption("Clear Hash", true).then(
-      () => {
-        setRestartKey((k) => k + 1);
-        setMessage("Engine hash cleared.");
-      },
-      (e: unknown) => setMessage(`Could not clear hash: ${e instanceof Error ? e.message : String(e)}`),
-    );
-  }, [engine]);
 
   // Live analysis results are stored as they deepen, so the graph fills in as you browse.
   useEffect(() => {
@@ -205,7 +115,7 @@ export function AnalysisApp({ createEngine, platformLabel, hashCapMb = 256 }: An
 
   /** Applies an edit to the tree, remembering the old tree for undo. */
   const edit = useCallback((next: GameTree, nextNode: string) => {
-    setState((cur) => ({
+    setState((cur: GameState) => ({
       tree: next,
       nodeId: nextNode,
       past: next === cur.tree ? cur.past : [...cur.past.slice(-99), cur.tree],
@@ -227,7 +137,7 @@ export function AnalysisApp({ createEngine, platformLabel, hashCapMb = 256 }: An
     [tree, nodeId, edit],
   );
 
-  const select = useCallback((id: string) => setState((cur) => (cur.tree.nodes[id] ? { ...cur, nodeId: id } : cur)), []);
+  const select = useCallback((id: string) => setState((cur: GameState) => (cur.tree.nodes[id] ? { ...cur, nodeId: id } : cur)), []);
   const node = tree.nodes[nodeId]!;
   const parentId = node.parentId;
   const siblings = parentId ? tree.nodes[parentId]!.children : [nodeId];
@@ -235,7 +145,7 @@ export function AnalysisApp({ createEngine, platformLabel, hashCapMb = 256 }: An
   const lineEnd = useMemo(() => lineFrom(tree, nodeId).at(-1) ?? nodeId, [tree, nodeId]);
 
   const undo = useCallback(() => {
-    setState((cur) => {
+    setState((cur: GameState) => {
       const prev = cur.past[cur.past.length - 1];
       if (!prev) return cur;
       return { tree: prev, nodeId: prev.nodes[cur.nodeId] ? cur.nodeId : ROOT_ID, past: cur.past.slice(0, -1) };
@@ -245,6 +155,7 @@ export function AnalysisApp({ createEngine, platformLabel, hashCapMb = 256 }: An
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (!active) return;
       const t = e.target as HTMLElement | null;
       if (t && (t.closest(".cm-board") || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName))) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") undo();
@@ -261,7 +172,7 @@ export function AnalysisApp({ createEngine, platformLabel, hashCapMb = 256 }: An
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [select, undo, parentId, node, siblings, sibIdx, lineEnd]);
+  }, [active, select, undo, parentId, node, siblings, sibIdx, lineEnd]);
 
   // Keep the selected move visible in the move list.
   useEffect(() => {
@@ -326,12 +237,8 @@ export function AnalysisApp({ createEngine, platformLabel, hashCapMb = 256 }: An
             : `${status.turn === "w" ? "White" : "Black"} to move${status.inCheck ? ", in check" : ""}.`;
 
   return (
-    <div className="cm-app">
-      <header className="cm-header">
-        <h1>ChessMind AI</h1>
-        <span className="cm-muted">{platformLabel} · {engineStatus}</span>
-      </header>
-      <main className="cm-main">
+    <div className="cm-view">
+      <div className="cm-main">
         <section className="cm-board-col" aria-label="Board">
           <div className="cm-board-row">
             <EvalBar line={snapshot?.fen === fen ? snapshot.lines[0] : undefined} orientation={orientation} />
@@ -339,6 +246,10 @@ export function AnalysisApp({ createEngine, platformLabel, hashCapMb = 256 }: An
               fen={fen}
               orientation={orientation}
               lastMove={lastMove ? { from: lastMove.from, to: lastMove.to } : null}
+              theme={board.theme}
+              showCoordinates={board.coordinates}
+              showLegalHints={board.legalHints}
+              animate={board.animate}
               arrows={arrows}
               onMove={onMove}
             />
@@ -374,7 +285,7 @@ export function AnalysisApp({ createEngine, platformLabel, hashCapMb = 256 }: An
               </label>
               <label>
                 Lines{" "}
-                <select value={settings.multiPv} onChange={(e) => setSettings((s) => ({ ...s, multiPv: Number(e.target.value) }))}>
+                <select value={settings.multiPv} onChange={(e) => setSettings((s: EngineSettings) => ({ ...s, multiPv: Number(e.target.value) }))}>
                   {[1, 2, 3, 4, 5].map((n) => (
                     <option key={n} value={n}>{n}</option>
                   ))}
@@ -464,7 +375,7 @@ export function AnalysisApp({ createEngine, platformLabel, hashCapMb = 256 }: An
               nodeId={nodeId}
               onToggleNag={(code) => edit(toggleNag(tree, nodeId, code), nodeId)}
               onComment={(id, text) =>
-                setState((cur) =>
+                setState((cur: GameState) =>
                   cur.tree.nodes[id]
                     ? { ...cur, tree: setComment(cur.tree, id, text), past: [...cur.past.slice(-99), cur.tree] }
                     : cur,
@@ -504,7 +415,7 @@ export function AnalysisApp({ createEngine, platformLabel, hashCapMb = 256 }: An
             invent or adjust them.
           </p>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,73 @@
+import { useEffect, type ReactNode } from "react";
+import { AnalysisView } from "./AnalysisView";
+import { AboutView } from "./views/AboutView";
+import { SettingsView } from "./views/SettingsView";
+import { WorkbenchProvider, useWorkbench, type EngineChoice, type ViewId } from "./workbench";
+
+export interface ChessMindAppProps {
+  engines: EngineChoice[];
+  platformLabel: string;
+  /** Largest hash (MB) to offer: WASM memory is limited, native engines can use more. */
+  hashCapMb?: number;
+  /** Extra settings sections supplied by the platform (e.g. the desktop Stockfish manager). */
+  platformSettings?: ReactNode;
+}
+
+interface ViewDef {
+  id: ViewId;
+  label: string;
+  render: () => ReactNode;
+}
+
+/** The whole app: navigation plus views that share one engine and one analysis game. */
+export function ChessMindApp({ engines, platformLabel, hashCapMb, platformSettings }: ChessMindAppProps) {
+  return (
+    <WorkbenchProvider engines={engines} platformLabel={platformLabel} hashCapMb={hashCapMb}>
+      <Shell platformSettings={platformSettings} />
+    </WorkbenchProvider>
+  );
+}
+
+function Shell({ platformSettings }: { platformSettings?: ReactNode }) {
+  const wb = useWorkbench();
+  const views: ViewDef[] = [
+    { id: "analyse", label: "Analyse", render: () => <AnalysisView /> },
+    { id: "settings", label: "Settings", render: () => <SettingsView platformSettings={platformSettings} /> },
+    { id: "about", label: "About", render: () => <AboutView /> },
+  ];
+  const current = views.find((v) => v.id === wb.view) ?? views[0]!;
+  useEffect(() => {
+    document.title = current.id === "analyse" ? "ChessMind AI" : `${current.label} · ChessMind AI`;
+  }, [current]);
+
+  return (
+    <div className="cm-app">
+      <header className="cm-header">
+        <h1>ChessMind AI</h1>
+        <nav className="cm-nav" aria-label="Main">
+          {views.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              className={v.id === current.id ? "cm-on" : ""}
+              aria-current={v.id === current.id ? "page" : undefined}
+              onClick={() => wb.setView(v.id)}
+            >
+              {v.label}
+            </button>
+          ))}
+        </nav>
+        <span className="cm-muted cm-small cm-engine-status">
+          {wb.platformLabel} · {wb.engineStatus}
+        </span>
+      </header>
+      <main>
+        {/* The analysis view stays mounted so its game, scroll and undo survive switching views. */}
+        <div hidden={current.id !== "analyse"}>
+          <AnalysisView />
+        </div>
+        {current.id !== "analyse" && current.render()}
+      </main>
+    </div>
+  );
+}

@@ -41,3 +41,25 @@
 - No telemetry. (Disable Next.js build telemetry with
   `NEXT_TELEMETRY_DISABLED=1`; it only affects developers, not users.)
 - Cloud sync, when built, is opt-in and end-to-end encrypted where feasible.
+
+## Native Stockfish manager (desktop)
+
+- Runs in the main process only; the renderer can ask for status, install or
+  remove, never for a URL or a path.
+- Only `api.github.com/repos/official-stockfish/Stockfish/releases/latest` and
+  asset URLs under `github.com/official-stockfish/Stockfish/releases/download/`
+  are used.
+- The archive's SHA-256 must equal the digest GitHub publishes for the asset;
+  for known releases (sf_19) it must also equal the digest pinned in
+  `apps/desktop/src/stockfish-manager.ts`. No checksum, no install. Nothing is
+  executed before verification.
+- The binary lives in the user's data folder; the manifest is trusted only for
+  paths inside that folder.
+
+## Web headers
+
+`apps/web/vercel.json` sends `Cross-Origin-Opener-Policy: same-origin` and
+`Cross-Origin-Embedder-Policy: require-corp` (needed for the multi-threaded
+engine's `SharedArrayBuffer`), plus `X-Content-Type-Options: nosniff` and
+`Referrer-Policy: no-referrer`. Requests to other sites (Lichess, Chess.com,
+Ollama, AI providers) must be CORS requests, which these headers allow.

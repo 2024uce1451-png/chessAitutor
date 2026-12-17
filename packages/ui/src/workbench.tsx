@@ -1,0 +1,248 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { ROOT_ID, newTree, type GameTree } from "@chessmind/core";
+import {
+  DEFAULT_ENGINE_SETTINGS,
+  hashChoices,
+  nearestChoice,
+  parseEngineSettings,
+  recordEval,
+  threadChoices,
+  type EngineProvider,
+  type EngineSettings,
+  type EvalStore,
+  type StoredEval,
+} from "@chessmind/engine";
+import { DEFAULT_BOARD_PREFS, parseBoardPrefs, type BoardPrefs } from "./boardPrefs";
+
+/** An engine the user can pick. Platforms register the ones they can run. */
+export interface EngineChoice {
+  id: string;
+  label: string;
+  /** One line shown under the picker, e.g. strength and threading notes. Never a rating. */
+  notes?: string;
+  create: () => EngineProvider;
+}
+
+export type ViewId = "analyse" | "library" | "review" | "train" | "play" | "coach" | "settings" | "about";
+
+export interface GameState {
+  tree: GameTree;
+  nodeId: string;
+  past: GameTree[];
+}
+
+export interface Workbench {
+  platformLabel: string;
+  engines: EngineChoice[];
+  engineId: string;
+  setEngineId: (id: string) => void;
+  /** Stops and restarts the current engine, e.g. after a new binary was installed. */
+  reloadEngine: () => void;
+  engine: EngineProvider | null;
+  engineStatus: string;
+  settings: EngineSettings;
+  setSettings: (s: EngineSettings | ((s: EngineSettings) => EngineSettings)) => void;
+  applied: { threads?: number; hashMb?: number };
+  restartKey: number;
+  threadOpts: number[];
+  hashOpts: number[];
+  hardwareThreads: number;
+  clearHash: (() => void) | undefined;
+  evals: EvalStore;
+  storeEval: (ev: StoredEval) => void;
+  game: GameState;
+  setGame: (f: (g: GameState) => GameState) => void;
+  /** Loads a game into the analysis board and switches to it. */
+  openInAnalysis: (tree: GameTree, nodeId?: string) => void;
+  board: BoardPrefs;
+  setBoard: (p: BoardPrefs) => void;
+  view: ViewId;
+  setView: (v: ViewId) => void;
+  message: string;
+  setMessage: (m: string) => void;
+}
+
+const Ctx = createContext<Workbench | null>(null);
+
+export function useWorkbench(): Workbench {
+  const wb = useContext(Ctx);
+  if (!wb) throw new Error("useWorkbench must be used inside <WorkbenchProvider>");
+  return wb;
+}
+
+/** Reads a JSON value from localStorage; any failure gives `fallback`. */
+export function loadLocal<T>(key: string, parse: (raw: unknown) => T, fallback: T): T {
+  try {
+    const raw = globalThis.localStorage?.getItem(key);
+    return raw == null ? fallback : parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+
+export function saveLocal(key: string, value: unknown): void {
+  try {
+    globalThis.localStorage?.setItem(key, typeof value === "string" ? value : JSON.stringify(value));
+  } catch {
+    /* storage unavailable (private mode): the value lasts for this session */
+  }
+}
+
+const SETTINGS_KEY = "chessmind.engineSettings.v1";
+const ENGINE_KEY = "chessmind.engineId.v1";
+const BOARD_KEY = "chessmind.board.v1";
+
+export interface WorkbenchProviderProps {
+  engines: EngineChoice[];
+  platformLabel: string;
+  hashCapMb?: number;
+  children: ReactNode;
+}
+
+/** Holds everything the views share: the engine, its settings, stored evaluations and the analysis game. */
+export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, children }: WorkbenchProviderProps) {
+  const [engineId, setEngineIdState] = useState<string>(() => {
+    const saved = loadLocal(ENGINE_KEY, (r) => String(r), "");
+    return engines.some((e) => e.id === saved) ? saved : (engines[0]?.id ?? "");
+  });
+  const [engine, setEngine] = useState<EngineProvider | null>(null);
+  const [epoch, setEpoch] = useState(0);
+  const reloadEngine = useCallback(() => setEpoch((n) => n + 1), []);
+  const [engineStatus, setEngineStatus] = useState("Loading engine…");
+  // First run: use all cores but one (the engine clamps this to what it supports).
+  const [settings, setSettings] = useState<EngineSettings>(() =>
+    loadLocal(SETTINGS_KEY, parseEngineSettings, {
+      ...DEFAULT_ENGINE_SETTINGS,
+      threads: Math.max(1, (typeof navigator !== "undefined" ? navigator.hardwareConcurrency || 1 : 1) - 1),
+    }),
+  );
+  const [applied, setApplied] = useState<{ threads?: number; hashMb?: number }>({});
+  const [restartKey, setRestartKey] = useState(0);
+  const [evals, setEvals] = useState<EvalStore>({});
+  const [game, setGame] = useState<GameState>(() => ({ tree: newTree(), nodeId: ROOT_ID, past: [] }));
+  const [board, setBoardState] = useState<BoardPrefs>(() => loadLocal(BOARD_KEY, parseBoardPrefs, DEFAULT_BOARD_PREFS));
+  const [view, setView] = useState<ViewId>("analyse");
+  const [message, setMessage] = useState("");
+  const hardwareThreads = typeof navigator !== "undefined" ? navigator.hardwareConcurrency || 1 : 1;
+
+  const setEngineId = useCallback((id: string) => {
+    setEngineIdState(id);
+    saveLocal(ENGINE_KEY, id);
+  }, []);
+  const setBoard = useCallback((p: BoardPrefs) => {
+    setBoardState(p);
+    saveLocal(BOARD_KEY, p);
+  }, []);
+  useEffect(() => saveLocal(SETTINGS_KEY, settings), [settings]);
+
+  const choice = engines.find((e) => e.id === engineId) ?? engines[0];
+  useEffect(() => {
+    if (!choice) {
+      setEngineStatus("No engine available on this platform");
+      return;
+    }
+    let e: EngineProvider;
+    try {
+      e = choice.create();
+    } catch (err) {
+      setEngineStatus(`Engine unavailable: ${err instanceof Error ? err.message : String(err)}`);
+      return;
+    }
+    let alive = true;
+    setEngineStatus(`Loading ${choice.label}…`);
+    e.init().then(
+      (id) => {
+        if (!alive) return;
+        setEngine(e);
+        setEngineStatus(`${id.name} (${e.kind})`);
+      },
+      (err: unknown) => alive && setEngineStatus(`Engine failed to start: ${err instanceof Error ? err.message : String(err)}`),
+    );
+    return () => {
+      alive = false;
+      e.dispose();
+      setEngine(null);
+      setApplied({});
+    };
+  }, [choice, epoch]);
+
+  const threadOpts = useMemo(() => threadChoices(engine?.options.get("Threads"), hardwareThreads), [engine, hardwareThreads]);
+  const hashOpts = useMemo(() => hashChoices(engine?.options.get("Hash"), hashCapMb), [engine, hashCapMb]);
+
+  // Apply threads and hash, clamped to what the engine declares. Setting an
+  // option stops the current search, so searches restart afterwards.
+  useEffect(() => {
+    if (!engine) return;
+    let alive = true;
+    const threads = nearestChoice(threadOpts, settings.threads);
+    const hashMb = nearestChoice(hashOpts, settings.hashMb);
+    (async () => {
+      let changed = false;
+      if (threads !== undefined && threads !== applied.threads) {
+        await engine.setOption("Threads", threads);
+        changed = true;
+      }
+      if (hashMb !== undefined && hashMb !== applied.hashMb) {
+        await engine.setOption("Hash", hashMb);
+        changed = true;
+      }
+      if (alive && changed) {
+        setApplied({ threads, hashMb });
+        setRestartKey((k) => k + 1);
+      }
+    })().catch((e: unknown) => alive && setMessage(`Engine setting failed: ${e instanceof Error ? e.message : String(e)}`));
+    return () => {
+      alive = false;
+    };
+    // `applied` is the result of this effect, not an input.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [engine, threadOpts, hashOpts, settings.threads, settings.hashMb]);
+
+  const clearHash = useMemo(() => {
+    if (!engine?.options.has("Clear Hash")) return undefined;
+    return () =>
+      engine.setOption("Clear Hash", true).then(
+        () => {
+          setRestartKey((k) => k + 1);
+          setMessage("Engine hash cleared.");
+        },
+        (e: unknown) => setMessage(`Could not clear hash: ${e instanceof Error ? e.message : String(e)}`),
+      );
+  }, [engine]);
+
+  const storeEval = useCallback((ev: StoredEval) => setEvals((s) => recordEval(s, ev)), []);
+  const openInAnalysis = useCallback((tree: GameTree, nodeId: string = ROOT_ID) => {
+    setGame((g) => ({ tree, nodeId: tree.nodes[nodeId] ? nodeId : ROOT_ID, past: [...g.past.slice(-99), g.tree] }));
+    setView("analyse");
+  }, []);
+
+  const value: Workbench = {
+    platformLabel,
+    engines,
+    engineId: choice?.id ?? "",
+    setEngineId,
+    reloadEngine,
+    engine,
+    engineStatus,
+    settings,
+    setSettings,
+    applied,
+    restartKey,
+    threadOpts,
+    hashOpts,
+    hardwareThreads,
+    clearHash,
+    evals,
+    storeEval,
+    game,
+    setGame,
+    openInAnalysis,
+    board,
+    setBoard,
+    view,
+    setView,
+    message,
+    setMessage,
+  };
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}

@@ -1,40 +1,91 @@
-import { BridgeTransport, UciEngine, WorkerTransport, type EngineBridge, type EngineProvider } from "@chessmind/engine";
+import { BridgeTransport, UciEngine, WorkerTransport, type EngineBridge } from "@chessmind/engine";
+import type { EngineChoice } from "@chessmind/ui";
+
+export interface StockfishProgress {
+  phase: string;
+  received?: number;
+  total?: number;
+}
+
+export interface DesktopStockfishApi {
+  status(): Promise<{
+    installed: { tag: string; asset: string; sha256: string; path: string; installedAt: string } | null;
+    configured: string | null;
+    platform: string;
+    arch: string;
+    installing: boolean;
+  } | null>;
+  latest(): Promise<{ tag: string; asset: string; size: number } | { error: string }>;
+  install(): Promise<{ ok: true; installed: { tag: string; sha256: string } } | { ok: false; error: string }>;
+  remove(): Promise<{ ok: boolean }>;
+  onProgress(listener: (p: StockfishProgress) => void): () => void;
+}
 
 declare global {
   interface Window {
     /** Present only inside the Electron desktop app (see apps/desktop/src/preload.ts). */
-    chessmindDesktop?: { platform: string; engine: EngineBridge };
+    chessmindDesktop?: { platform: string; engine: EngineBridge; stockfish?: DesktopStockfishApi };
   }
 }
 
-export const STOCKFISH_WASM_URL = "./engines/stockfish-19-lite-single.js";
+const LITE_SINGLE = "./engines/stockfish-19-lite-single.js";
+const LITE_THREADED = "./engines/stockfish-19-lite.js";
+
+export function isDesktop(): boolean {
+  return typeof window !== "undefined" && !!window.chessmindDesktop;
+}
 
 export function platformLabel(): string {
-  return typeof window !== "undefined" && window.chessmindDesktop ? "Desktop" : "Web";
+  return isDesktop() ? "Desktop" : "Web";
 }
 
 /**
- * Largest hash to offer. The single-threaded WASM build shares the tab's
- * memory, so it is kept modest; the desktop engine runs as its own process.
+ * Largest hash to offer. The WASM builds share the tab's memory, so it is
+ * kept modest; the desktop engine runs as its own process.
  */
 export function hashCapMb(): number {
-  return typeof window !== "undefined" && window.chessmindDesktop ? 4096 : 256;
+  return isDesktop() ? 4096 : 256;
+}
+
+/** Multi-threaded WASM needs SharedArrayBuffer, which needs a cross-origin isolated page (COOP + COEP headers). */
+export function canUseThreads(): boolean {
+  return typeof window !== "undefined" && window.crossOriginIsolated === true && typeof SharedArrayBuffer !== "undefined";
 }
 
 /**
- * Picks the engine for the current platform:
- *  - Desktop (Electron): a Stockfish process owned by the main process (native
- *    binary if available, else the WASM build under Node; see engine-resolver),
- *    reached through a narrow IPC bridge.
- *  - Web: Stockfish 19 Lite WASM, single-threaded, in a Web Worker.
+ * Engines this platform can run, best first:
+ *  - Desktop: a Stockfish process owned by the main process (the native
+ *    binary installed by the Stockfish manager, a configured or bundled one,
+ *    else WASM under Node; see engine-resolver), reached over a narrow IPC bridge.
+ *  - Web: Stockfish 19 Lite WASM, multi-threaded when the page is
+ *    cross-origin isolated, otherwise single-threaded.
  */
-export function createPlatformEngine(): EngineProvider {
+export function platformEngines(): EngineChoice[] {
   const desktop = typeof window !== "undefined" ? window.chessmindDesktop : undefined;
   if (desktop) {
-    return new UciEngine(new BridgeTransport(desktop.engine), { kind: "desktop-ipc", initialOptions: { Hash: 128 } });
+    return [
+      {
+        id: "desktop",
+        label: "Stockfish (desktop)",
+        notes: "Runs as a separate process. Install the official native build under Settings for full strength on all your cores.",
+        create: () => new UciEngine(new BridgeTransport(desktop.engine), { kind: "desktop-ipc", initialOptions: { Hash: 128 } }),
+      },
+    ];
   }
-  return new UciEngine(new WorkerTransport(new URL(STOCKFISH_WASM_URL, window.location.href)), {
-    kind: "stockfish-wasm",
-    initialOptions: { Hash: 64 },
+  const out: EngineChoice[] = [];
+  if (canUseThreads()) {
+    out.push({
+      id: "sf19-lite-mt",
+      label: "Stockfish 19 Lite, multi-threaded (WASM)",
+      notes: "Uses several cores. Small neural network (about 1.6 MB), so weaker than full Stockfish on the desktop app.",
+      create: () => new UciEngine(new WorkerTransport(new URL(LITE_THREADED, window.location.href)), { kind: "stockfish-wasm-mt", initialOptions: { Hash: 64 } }),
+    });
+  }
+  out.push({
+    id: "sf19-lite",
+    label: "Stockfish 19 Lite, single thread (WASM)",
+    notes: "Works in every browser. Small neural network, one core.",
+    create: () => new UciEngine(new WorkerTransport(new URL(LITE_SINGLE, window.location.href)), { kind: "stockfish-wasm", initialOptions: { Hash: 64 } }),
   });
+  return out;
 }

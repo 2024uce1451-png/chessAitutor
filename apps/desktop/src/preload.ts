@@ -15,4 +15,15 @@ contextBridge.exposeInMainWorld("chessmindDesktop", {
     },
     stop: () => ipcRenderer.send("engine:stop"),
   },
+  stockfish: {
+    status: () => ipcRenderer.invoke("stockfish:status"),
+    latest: () => ipcRenderer.invoke("stockfish:latest"),
+    install: () => ipcRenderer.invoke("stockfish:install"),
+    remove: () => ipcRenderer.invoke("stockfish:remove"),
+    onProgress: (listener: (p: { phase: string; received?: number; total?: number }) => void) => {
+      const h = (_e: IpcRendererEvent, p: { phase: string; received?: number; total?: number }) => listener(p);
+      ipcRenderer.on("stockfish:progress", h);
+      return () => ipcRenderer.removeListener("stockfish:progress", h);
+    },
+  },
 });
