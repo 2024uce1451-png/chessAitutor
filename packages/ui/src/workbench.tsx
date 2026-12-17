@@ -72,6 +72,9 @@ export interface Workbench {
   setBoard: (p: BoardPrefs) => void;
   ai: AiPrefs;
   setAi: (p: AiPrefs) => void;
+  /** Interface language (menus); see i18n.ts. */
+  uiLang: string;
+  setUiLang: (l: string) => void;
   view: ViewId;
   setView: (v: ViewId) => void;
   message: string;
@@ -108,6 +111,7 @@ const SETTINGS_KEY = "chessmind.engineSettings.v1";
 const ENGINE_KEY = "chessmind.engineId.v1";
 const BOARD_KEY = "chessmind.board.v1";
 const AI_KEY = "chessmind.ai.v1";
+const LANG_KEY = "chessmind.lang.v1";
 
 export interface WorkbenchProviderProps {
   /** Opens the local database (platform-specific). */
@@ -146,6 +150,7 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
   const [game, setGame] = useState<GameState>(() => ({ tree: newTree(), nodeId: ROOT_ID, past: [] }));
   const [board, setBoardState] = useState<BoardPrefs>(() => loadLocal(BOARD_KEY, parseBoardPrefs, DEFAULT_BOARD_PREFS));
   const [ai, setAiState] = useState<AiPrefs>(() => loadLocal(AI_KEY, parseAiPrefs, DEFAULT_AI_PREFS));
+  const [uiLang, setUiLangState] = useState<string>(() => loadLocal(LANG_KEY, (v) => (typeof v === "string" && /^[a-z]{2}$/.test(v) ? v : "en"), "en"));
   const [view, setView] = useState<ViewId>("analyse");
   const [message, setMessage] = useState("");
   const hardwareThreads = typeof navigator !== "undefined" ? navigator.hardwareConcurrency || 1 : 1;
@@ -157,6 +162,10 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
   const setBoard = useCallback((p: BoardPrefs) => {
     setBoardState(p);
     saveLocal(BOARD_KEY, p);
+  }, []);
+  const setUiLang = useCallback((l: string) => {
+    setUiLangState(l);
+    saveLocal(LANG_KEY, l);
   }, []);
   const setAi = useCallback((p: AiPrefs) => {
     setAiState(p);
@@ -314,6 +323,8 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
     setBoard,
     ai,
     setAi,
+    uiLang,
+    setUiLang,
     view,
     setView,
     message,

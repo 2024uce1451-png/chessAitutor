@@ -2,13 +2,29 @@
 
 Local-first chess analysis and training for the web and Windows desktop, built
 on one shared TypeScript/React codebase. Stockfish does the calculating; a
-separate AI layer (planned) will explain the engine's findings and must never
+separate AI layer explains the engine's findings and is checked so it cannot
 make up evaluations.
 
-> Status: **M0, foundation.** A working analysis board with legal-move
-> enforcement, PGN/FEN import/export, and live Stockfish analysis (MultiPV,
-> WDL, arrows, eval bar) on web (WASM) and desktop (Electron). See
-> [docs/ROADMAP.md](docs/ROADMAP.md).
+> Status: **M0–M6 built.** See [docs/ROADMAP.md](docs/ROADMAP.md) for what is
+> done and what is still open (cloud sync, full interface translation,
+> signed installer).
+
+What's in the app:
+
+- **Analyse**: board with variations, comments and NAGs; live Stockfish
+  (multi-threaded WASM on the web, native on desktop) with MultiPV, WDL,
+  arrows, eval graph; engine settings and benchmark; **Coach** panel that
+  explains positions and moves from engine and rule facts (built-in, or Ollama
+  Qwen/DeepSeek, OpenAI-compatible, Anthropic), dropping any claim it cannot
+  verify.
+- **Review**: whole-game analysis, move classes with shown thresholds,
+  accuracy, critical moments, heatmaps, annotated PGN.
+- **Play**: games against Stockfish at a chosen Elo with a chess clock.
+- **Train**: weakness report, puzzles from your own mistakes (spaced
+  repetition), tablebase-judged endgames, repertoire drill, opponent prep.
+- **Coach**: a rule-based training plan and progress numbers.
+- **Library**: local SQLite (OPFS) game library, Lichess / Chess.com import,
+  tags, search, PGN export.
 
 ## Quick start
 
@@ -16,7 +32,7 @@ Requirements: Node 20+ and pnpm 10.
 
 ```bash
 pnpm install
-pnpm test               # 57 tests: legality, PGN, UCI parsing, engine sequencing, real Stockfish runs
+pnpm test               # 121 tests: legality, PGN, UCI, engine, storage, review, AI verification, training
 pnpm dev                # web app on http://localhost:3000
 pnpm build              # static export in apps/web/out (any static host works)
 pnpm desktop:build && pnpm --filter @chessmind/desktop exec electron .   # desktop app

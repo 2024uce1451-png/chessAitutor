@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { EngineSettingsPanel } from "../EngineSettingsPanel";
 import { BOARD_THEMES, type BoardPrefs } from "../boardPrefs";
+import { UI_LANGS } from "../i18n";
 import { useWorkbench } from "../workbench";
 import { BenchmarkPanel } from "./BenchmarkPanel";
 import { AiSettingsPanel } from "./AiSettingsPanel";
@@ -41,6 +42,20 @@ export function SettingsView({ platformSettings, children }: { platformSettings?
       {platformSettings}
       <AiSettingsPanel />
       <BenchmarkPanel />
+      <section className="cm-panel">
+        <h2>Language</h2>
+        <div className="cm-settings">
+          <label className="cm-setting">
+            <span className="cm-setting-label">Interface language</span>
+            <select value={wb.uiLang} onChange={(e) => wb.setUiLang(e.target.value)}>
+              {UI_LANGS.map((l) => (
+                <option key={l.id} value={l.id}>{l.label}</option>
+              ))}
+            </select>
+          </label>
+          <p className="cm-muted cm-small">Only the main menu is translated so far; screens are in English. The AI coach can explain in any of these languages (AI coach section above, needs an AI model).</p>
+        </div>
+      </section>
       <section className="cm-panel">
         <h2>Board</h2>
         <div className="cm-settings">

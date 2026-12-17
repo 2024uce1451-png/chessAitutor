@@ -232,3 +232,11 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-
 .cm-crosshair { stroke: var(--cm-muted, #999); stroke-width: 1; stroke-dasharray: 3 3; }
 .cm-actions { white-space: nowrap; }
 .cm-actions button { margin-right: 4px; }
+
+/* Play */
+.cm-clock { display: inline-block; margin: 6px 0; padding: 4px 12px; border-radius: 6px; border: 1px solid var(--cm-border); font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 600; background: var(--cm-panel); }
+.cm-clock-on { background: var(--cm-focus); color: #fff; border-color: var(--cm-focus); }
+.cm-clock-low.cm-clock-on { background: #c62828; border-color: #c62828; }
+.cm-pgn { font-family: ui-monospace, monospace; word-break: break-word; }
+.cm-plan { padding-left: 1.3em; }
+.cm-plan li { margin: 10px 0; }
