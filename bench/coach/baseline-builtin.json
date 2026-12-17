@@ -3,10 +3,10 @@
  "model": "rules + engine facts",
  "engine": "Stockfish 19 Lite WASM",
  "truthDepth": 18,
- "ranAt": "2026-12-17T13:56:52.324Z",
+ "ranAt": "2026-12-17T14:03:37.259Z",
  "summary": {
   "positions": 50,
-  "score": 83,
+  "score": 83.5,
   "grounding": 1,
   "modelHallucination": 0,
   "motifCoverage": 0.417,
@@ -27,11 +27,11 @@
   },
   "opening": {
    "positions": 10,
-   "score": 80.9,
+   "score": 82,
    "grounding": 1,
    "modelHallucination": 0,
    "motifCoverage": 0.35,
-   "evalConsistency": null,
+   "evalConsistency": 1,
    "keyMove": 1,
    "shownIssues": 0
   },
@@ -47,7 +47,7 @@
   },
   "endgame": {
    "positions": 12,
-   "score": 76,
+   "score": 77.1,
    "grounding": 1,
    "modelHallucination": 0,
    "motifCoverage": 0.181,
@@ -59,7 +59,7 @@
  "byLevel": {
   "beginner": {
    "positions": 20,
-   "score": 90.9,
+   "score": 92.1,
    "grounding": 1,
    "modelHallucination": 0,
    "motifCoverage": 0.683,
@@ -113,13 +113,27 @@
     "expectBest": "Qxf7#"
    },
    "explanation": {
-    "summary": "Engine's first choice: 4. Qxf7#.",
+    "summary": "White can force checkmate in 1 move. The engine's best move is Qxf7#.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The engine's first choice: 4. Qxf7#. White can force mate in 1.",
+      "text": "White to move.",
       "evidence": [
-       "pv:1"
+       "pos:turn"
+      ],
+      "facts": []
+     },
+     {
+      "text": "If it were Black's turn, Nxh5 would win material (captures a queen that is not defended).",
+      "evidence": [
+       "pos:threat1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "If it were Black's turn, Nxe4 would win material (captures a pawn that is not defended).",
+      "evidence": [
+       "pos:threat2"
       ],
       "facts": []
      },
@@ -138,23 +152,16 @@
       "facts": []
      },
      {
-      "text": "The black pawn on f7 is pinned to its king by the white queen on h5.",
+      "text": "What the best move does: Qxf7# captures a pawn, is checkmate.",
       "evidence": [
-       "pos:pin1"
+       "pv:1:first"
       ],
       "facts": []
      },
      {
-      "text": "If it were Black's turn, Nxh5 would win material (captures a queen that is not defended).",
+      "text": "Playing out the first 1 half-moves of engine line 1 changes the material from equal material to White is ahead by 1 point of material.",
       "evidence": [
-       "pos:threat1"
-      ],
-      "facts": []
-     },
-     {
-      "text": "If it were Black's turn, Nxe4 would win material (captures a pawn that is not defended).",
-      "evidence": [
-       "pos:threat2"
+       "pv:1:material"
       ],
       "facts": []
      }
@@ -165,7 +172,7 @@
     "id": "t01",
     "category": "tactics",
     "level": "beginner",
-    "statements": 7,
+    "statements": 8,
     "grounding": 1,
     "modelHallucination": 0,
     "motifCoverage": 1,
@@ -194,27 +201,20 @@
     "expectBest": "Rd8#"
    },
    "explanation": {
-    "summary": "Engine's first choice: 1. Rd8#.",
+    "summary": "White can force checkmate in 1 move. The engine's best move is Rd8#.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The engine's first choice: 1. Rd8#. White can force mate in 1.",
+      "text": "White to move.",
       "evidence": [
-       "pv:1"
+       "pos:turn"
       ],
       "facts": []
      },
      {
-      "text": "1. Rd8# (first move of engine line 1) is checkmate.",
+      "text": "What the best move does: Rd8# is checkmate.",
       "evidence": [
        "pv:1:first"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Playing out the first 9 half-moves of engine line 3 changes the material from White is ahead by 5 points of material to White is ahead by 6 points of material.",
-      "evidence": [
-       "pv:3:material"
       ],
       "facts": []
      }
@@ -225,7 +225,7 @@
     "id": "t02",
     "category": "tactics",
     "level": "beginner",
-    "statements": 4,
+    "statements": 3,
     "grounding": 1,
     "modelHallucination": 0,
     "motifCoverage": 0.5,
@@ -316,18 +316,18 @@
     "expectBest": "Nc7+"
    },
    "explanation": {
-    "summary": "Engine's first choice: 1. Nc7+ Kf7 2. Nxa8 Kf6 3. Kf2 Kg5 4. Kf3 h5 5. Nb6 h4.",
+    "summary": "White is winning. The engine's best move is Nc7+.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The engine's first choice: 1. Nc7+ Kf7 2. Nxa8 Kf6 3. Kf2 Kg5 4. Kf3 h5 5. Nb6 h4.",
+      "text": "White to move.",
       "evidence": [
-       "pv:1"
+       "pos:turn"
       ],
       "facts": []
      },
      {
-      "text": "1. Nc7+ (first move of engine line 1) gives check, after it the knight on c7 attacks the rook on a8 and the king on e8 at the same time (a double attack).",
+      "text": "What the best move does: Nc7+ gives check, after it the knight on c7 attacks the rook on a8 and the king on e8 at the same time (a double attack).",
       "evidence": [
        "pv:1:first"
       ],
@@ -339,13 +339,6 @@
        "pv:1:material"
       ],
       "facts": []
-     },
-     {
-      "text": "Playing out the first 8 half-moves of engine line 2 changes the material from Black is ahead by 1 point of material to equal material.",
-      "evidence": [
-       "pv:2:material"
-      ],
-      "facts": []
      }
     ],
     "rejected": []
@@ -354,7 +347,7 @@
     "id": "t04",
     "category": "tactics",
     "level": "beginner",
-    "statements": 5,
+    "statements": 4,
     "grounding": 1,
     "modelHallucination": 0,
     "motifCoverage": 1,
@@ -363,7 +356,7 @@
      "check"
     ],
     "motifsMissed": [],
-    "evalConsistency": null,
+    "evalConsistency": 1,
     "keyMove": true,
     "score": 100,
     "issues": []
@@ -384,18 +377,18 @@
     "expectBest": "Nf7+"
    },
    "explanation": {
-    "summary": "Engine's first choice: 1. Nf7+ Kg8 2. Nxd8 Kf8 3. Ne6+ Kf7 4. Nd4 Kg6 5. Kf2 Kf6.",
+    "summary": "White is winning. The engine's best move is Nf7+.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The engine's first choice: 1. Nf7+ Kg8 2. Nxd8 Kf8 3. Ne6+ Kf7 4. Nd4 Kg6 5. Kf2 Kf6.",
+      "text": "White to move.",
       "evidence": [
-       "pv:1"
+       "pos:turn"
       ],
       "facts": []
      },
      {
-      "text": "1. Nf7+ (first move of engine line 1) gives check, after it the knight on f7 attacks the queen on d8 and the king on h8 at the same time (a double attack).",
+      "text": "What the best move does: Nf7+ gives check, after it the knight on f7 attacks the queen on d8 and the king on h8 at the same time (a double attack).",
       "evidence": [
        "pv:1:first"
       ],
@@ -407,20 +400,6 @@
        "pv:1:material"
       ],
       "facts": []
-     },
-     {
-      "text": "1. Ng6+ (first move of engine line 3) gives check.",
-      "evidence": [
-       "pv:3:first"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Playing out the first 8 half-moves of engine line 3 changes the material from Black is ahead by 6 points of material to Black is ahead by 9 points of material.",
-      "evidence": [
-       "pv:3:material"
-      ],
-      "facts": []
      }
     ],
     "rejected": []
@@ -429,7 +408,7 @@
     "id": "t05",
     "category": "tactics",
     "level": "beginner",
-    "statements": 6,
+    "statements": 4,
     "grounding": 1,
     "modelHallucination": 0,
     "motifCoverage": 1,
@@ -438,7 +417,7 @@
      "check"
     ],
     "motifsMissed": [],
-    "evalConsistency": null,
+    "evalConsistency": 1,
     "keyMove": true,
     "score": 100,
     "issues": []
@@ -692,13 +671,13 @@
     "expectBest": "Rxd5"
    },
    "explanation": {
-    "summary": "Engine's first choice: 1. Rxd5 Ke7 2. Kf2 Ke6 3. Rd1 Kf6 4. Re1 Kf5 5. Kf3 Kg5.",
+    "summary": "White is winning. The engine's best move is Rxd5.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The engine's first choice: 1. Rxd5 Ke7 2. Kf2 Ke6 3. Rd1 Kf6 4. Re1 Kf5 5. Kf3 Kg5.",
+      "text": "White to move.",
       "evidence": [
-       "pv:1"
+       "pos:turn"
       ],
       "facts": []
      },
@@ -710,7 +689,7 @@
       "facts": []
      },
      {
-      "text": "1. Rxd5 (first move of engine line 1) captures a bishop.",
+      "text": "What the best move does: Rxd5 captures a bishop.",
       "evidence": [
        "pv:1:first"
       ],
@@ -739,7 +718,7 @@
      "material"
     ],
     "motifsMissed": [],
-    "evalConsistency": null,
+    "evalConsistency": 1,
     "keyMove": true,
     "score": 100,
     "issues": []
@@ -759,18 +738,18 @@
     "expectBest": "a8=Q"
    },
    "explanation": {
-    "summary": "Engine's first choice: 1. a8=Q+ Kb3 2. Qc6 Kb4 3. Kd2 Ka5 4. Kc2 Kb4 5. Qd5 Ka4.",
+    "summary": "White can force checkmate in 7 moves. The engine's best move is a8=Q+.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The engine's first choice: 1. a8=Q+ Kb3 2. Qc6 Kb4 3. Kd2 Ka5 4. Kc2 Kb4 5. Qd5 Ka4. White can force mate in 7.",
+      "text": "White to move.",
       "evidence": [
-       "pv:1"
+       "pos:turn"
       ],
       "facts": []
      },
      {
-      "text": "1. a8=Q+ (first move of engine line 1) promotes to a queen, gives check.",
+      "text": "What the best move does: a8=Q+ promotes to a queen, gives check.",
       "evidence": [
        "pv:1:first"
       ],
@@ -782,20 +761,6 @@
        "pv:1:material"
       ],
       "facts": []
-     },
-     {
-      "text": "Playing out the first 8 half-moves of engine line 2 changes the material from White is ahead by 1 point of material to White is ahead by 9 points of material.",
-      "evidence": [
-       "pv:2:material"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Playing out the first 8 half-moves of engine line 3 changes the material from White is ahead by 1 point of material to White is ahead by 9 points of material.",
-      "evidence": [
-       "pv:3:material"
-      ],
-      "facts": []
      }
     ],
     "rejected": []
@@ -804,7 +769,7 @@
     "id": "t10",
     "category": "tactics",
     "level": "beginner",
-    "statements": 6,
+    "statements": 4,
     "grounding": 1,
     "modelHallucination": 0,
     "motifCoverage": 1,
@@ -833,69 +798,36 @@
     ]
    },
    "explanation": {
-    "summary": "g4 is not among the engine's top 3 lines; its first choice was e3.",
+    "summary": "The engine preferred e3 to g4.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The move under discussion is 2. g4, played by White.",
-      "evidence": [
-       "move:played"
-      ],
-      "facts": []
-     },
-     {
-      "text": "g4 is not among the engine's top 3 lines; its first choice was e3.",
-      "evidence": [
-       "move:rank"
-      ],
-      "facts": []
-     },
-     {
-      "text": "By the engine's figures, g4 lowers White's expected score from 40% to 0% (40 points).",
+      "text": "By the engine's figures, g4 is a blunder: it gives away a lot.",
       "evidence": [
        "move:cost"
       ],
       "facts": []
      },
      {
-      "text": "The opponent's best reply, according to the engine: 2... Qh4#.",
+      "text": "After g4: Black can force checkmate in 1 move.",
       "evidence": [
-       "after:1"
+       "after:1:plain"
       ],
       "facts": []
      },
      {
-      "text": "The engine's first choice: 2. e3 d5 3. d4 Bd6 4. dxe5 Bxe5 5. f4 Bf6 6. Nf3 Ne7.",
+      "text": "With e3 instead: Black is slightly better.",
       "evidence": [
-       "pv:1"
+       "pv:1",
+       "pv:1:plain"
       ],
       "facts": []
      },
      {
-      "text": "Playing out the first 8 half-moves of engine line 2 changes the material from equal material to Black is ahead by 1 point of material.",
+      "text": "The opponent's best answer is Qh4#, which is checkmate.",
       "evidence": [
-       "pv:2:material"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Playing out the first 8 half-moves of engine line 3 changes the material from equal material to Black is ahead by 1 point of material.",
-      "evidence": [
-       "pv:3:material"
-      ],
-      "facts": []
-     },
-     {
-      "text": "2... Qh4# (first move of reply line after g4 1) is checkmate.",
-      "evidence": [
+       "after:1",
        "after:1:first"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Playing out the first 8 half-moves of reply line after g4 2 changes the material from equal material to White is ahead by 1 point of material.",
-      "evidence": [
-       "after:2:material"
       ],
       "facts": []
      }
@@ -906,7 +838,7 @@
     "id": "t11",
     "category": "tactics",
     "level": "beginner",
-    "statements": 10,
+    "statements": 5,
     "grounding": 1,
     "modelHallucination": 0,
     "motifCoverage": 1,
@@ -915,7 +847,7 @@
      "mate"
     ],
     "motifsMissed": [],
-    "evalConsistency": null,
+    "evalConsistency": 1,
     "keyMove": true,
     "score": 100,
     "issues": []
@@ -936,76 +868,50 @@
     ]
    },
    "explanation": {
-    "summary": "Qh4 is not among the engine's top 3 lines; its first choice was Nc6.",
+    "summary": "The engine preferred Nc6 to Qh4.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The move under discussion is 2... Qh4, played by Black.",
-      "evidence": [
-       "move:played"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Qh4 is not among the engine's top 3 lines; its first choice was Nc6.",
-      "evidence": [
-       "move:rank"
-      ],
-      "facts": []
-     },
-     {
-      "text": "By the engine's figures, Qh4 lowers Black's expected score from 48% to 0% (48 points).",
+      "text": "By the engine's figures, Qh4 is a blunder: it gives away a lot.",
       "evidence": [
        "move:cost"
       ],
       "facts": []
      },
      {
-      "text": "The opponent's best reply, according to the engine: 3. Nxh4 d5 4. exd5 Nf6 5. g3 c6 6. c3 Nxd5 7. Nf3 Nxc3.",
+      "text": "After Qh4: White is winning.",
       "evidence": [
-       "after:1"
+       "after:1:plain"
       ],
       "facts": []
      },
      {
-      "text": "The engine's first choice: 2... Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nxc6 dxc6 6. Qxd8+ Kxd8 7. f3.",
+      "text": "With Nc6 instead: The position is about equal.",
       "evidence": [
-       "pv:1"
+       "pv:1",
+       "pv:1:plain"
       ],
       "facts": []
      },
      {
-      "text": "The black pawn on e5 is attacked by 1 White piece and not defended.",
+      "text": "The opponent's best answer is Nxh4, which captures a queen.",
       "evidence": [
-       "pos:loose1"
-      ],
-      "facts": []
-     },
-     {
-      "text": "If it were White's turn, Nxe5 would win material (captures a pawn that is not defended).",
-      "evidence": [
-       "pos:threat1"
-      ],
-      "facts": []
-     },
-     {
-      "text": "3. Nxh4 (first move of reply line after Qh4 1) captures a queen.",
-      "evidence": [
+       "after:1",
        "after:1:first"
       ],
       "facts": []
      },
      {
-      "text": "Playing out the first 8 half-moves of reply line after Qh4 1 changes the material from equal material to White is ahead by 9 points of material.",
+      "text": "After Qh4: The black queen on h4 is attacked by 1 White piece and not defended.",
       "evidence": [
-       "after:1:material"
+       "move:loose2"
       ],
       "facts": []
      },
      {
-      "text": "Playing out the first 10 half-moves of reply line after Qh4 2 changes the material from equal material to White is ahead by 1 point of material.",
+      "text": "After Qh4: The black pawn on e5 is attacked by 1 White piece and not defended.",
       "evidence": [
-       "after:2:material"
+       "move:loose1"
       ],
       "facts": []
      }
@@ -1016,7 +922,7 @@
     "id": "t12",
     "category": "tactics",
     "level": "beginner",
-    "statements": 11,
+    "statements": 7,
     "grounding": 1,
     "modelHallucination": 0,
     "motifCoverage": 1,
@@ -1025,7 +931,7 @@
      "hanging"
     ],
     "motifsMissed": [],
-    "evalConsistency": null,
+    "evalConsistency": 1,
     "keyMove": true,
     "score": 100,
     "issues": []
@@ -1315,69 +1221,27 @@
     ]
    },
    "explanation": {
-    "summary": "Nc7+ is the engine's first choice (engine line 1).",
+    "summary": "Nc7+ was the engine's top choice.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The move under discussion is 1. Nc7+, played by White; it gives check, after it the knight on c7 attacks the rook on a8 and the king on e8 at the same time (a double attack).",
+      "text": "Nc7+ gives check, after it the knight on c7 attacks the rook on a8 and the king on e8 at the same time (a double attack).",
       "evidence": [
        "move:played"
       ],
       "facts": []
      },
      {
-      "text": "Nc7+ is the engine's first choice (engine line 1).",
+      "text": "After Nc7+: White is winning.",
       "evidence": [
-       "move:rank"
+       "after:1:plain"
       ],
       "facts": []
      },
      {
-      "text": "By the engine's figures, Nc7+ keeps White's expected score at about 100% (it gives away less than 2 points).",
-      "evidence": [
-       "move:cost"
-      ],
-      "facts": []
-     },
-     {
-      "text": "The opponent's best reply, according to the engine: 1... Kf7 2. Nxa8 Ke6 3. Ke2 Ke5 4. Kf3 Kd6 5. Kf4 Ke6 6. Nb6.",
+      "text": "The opponent's best answer is Kf7.",
       "evidence": [
        "after:1"
-      ],
-      "facts": []
-     },
-     {
-      "text": "The engine's first choice: 1. Nc7+ Ke7 2. Nxa8 h5 3. h4 Ke6 4. Kf2 Kf6 5. Nb6 Kf5.",
-      "evidence": [
-       "pv:1"
-      ],
-      "facts": []
-     },
-     {
-      "text": "1. Nc7+ (first move of engine line 1) gives check, after it the knight on c7 attacks the rook on a8 and the king on e8 at the same time (a double attack).",
-      "evidence": [
-       "pv:1:first"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from Black is ahead by 1 point of material to White is ahead by 4 points of material.",
-      "evidence": [
-       "pv:1:material"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Playing out the first 8 half-moves of reply line after Nc7+ 1 changes the material from Black is ahead by 1 point of material to White is ahead by 4 points of material.",
-      "evidence": [
-       "after:1:material"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Playing out the first 8 half-moves of reply line after Nc7+ 2 changes the material from Black is ahead by 1 point of material to White is ahead by 4 points of material.",
-      "evidence": [
-       "after:2:material"
       ],
       "facts": []
      }
@@ -1388,7 +1252,7 @@
     "id": "t16",
     "category": "tactics",
     "level": "beginner",
-    "statements": 10,
+    "statements": 4,
     "grounding": 1,
     "modelHallucination": 0,
     "motifCoverage": 1,
@@ -1397,7 +1261,7 @@
      "check"
     ],
     "motifsMissed": [],
-    "evalConsistency": null,
+    "evalConsistency": 1,
     "keyMove": true,
     "score": 100,
     "issues": []
@@ -1600,18 +1464,18 @@
     "expectBest": "d4"
    },
    "explanation": {
-    "summary": "Engine's first choice: 1. d4 Bd6 2. dxc5 Bxc5+ 3. Ke2 Ke7 4. Rd1 Kf7 5. Rd5 Bg1.",
+    "summary": "White is winning. The engine's best move is d4.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The engine's first choice: 1. d4 Bd6 2. dxc5 Bxc5+ 3. Ke2 Ke7 4. Rd1 Kf7 5. Rd5 Bg1.",
+      "text": "White to move.",
       "evidence": [
-       "pv:1"
+       "pos:turn"
       ],
       "facts": []
      },
      {
-      "text": "1. d4 (first move of engine line 1) after it the pawn on d4 attacks the knight on c5 and the bishop on e5 at the same time (a double attack).",
+      "text": "What the best move does: d4 after it the pawn on d4 attacks the knight on c5 and the bishop on e5 at the same time (a double attack).",
       "evidence": [
        "pv:1:first"
       ],
@@ -1639,7 +1503,7 @@
      "fork"
     ],
     "motifsMissed": [],
-    "evalConsistency": null,
+    "evalConsistency": 1,
     "keyMove": true,
     "score": 100,
     "issues": []
@@ -1659,13 +1523,13 @@
     ]
    },
    "explanation": {
-    "summary": "Engine's first choice: 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 exd4 7. Re1 d5.",
+    "summary": "The position is about equal. The engine's best move is Bb5.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The engine's first choice: 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 exd4 7. Re1 d5.",
+      "text": "White to move.",
       "evidence": [
-       "pv:1"
+       "pos:turn"
       ],
       "facts": []
      },
@@ -1692,9 +1556,9 @@
      "development",
      "center"
     ],
-    "evalConsistency": null,
+    "evalConsistency": 1,
     "keyMove": true,
-    "score": 70.6,
+    "score": 75,
     "issues": []
    }
   },
@@ -1906,48 +1770,35 @@
     ]
    },
    "explanation": {
-    "summary": "Qh5 is not among the engine's top 3 lines; its first choice was Nf3.",
+    "summary": "The engine preferred Nf3 to Qh5.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The move under discussion is 2. Qh5, played by White.",
-      "evidence": [
-       "move:played"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Qh5 is not among the engine's top 3 lines; its first choice was Nf3.",
-      "evidence": [
-       "move:rank"
-      ],
-      "facts": []
-     },
-     {
-      "text": "By the engine's figures, Qh5 lowers White's expected score from 54% to 47% (6 points).",
+      "text": "By the engine's figures, Qh5 is an inaccuracy: it gives away a little.",
       "evidence": [
        "move:cost"
       ],
       "facts": []
      },
      {
-      "text": "The opponent's best reply, according to the engine: 2... Nc6 3. Bc4 g6 4. Qf3 Nf6 5. Ne2 d6 6. Nbc3 Bg7 7. d3.",
+      "text": "After Qh5: The position is about equal.",
+      "evidence": [
+       "after:1:plain"
+      ],
+      "facts": []
+     },
+     {
+      "text": "With Nf3 instead: The position is about equal.",
+      "evidence": [
+       "pv:1",
+       "pv:1:plain"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The opponent's best answer is Nc6.",
       "evidence": [
        "after:1"
-      ],
-      "facts": []
-     },
-     {
-      "text": "The engine's first choice: 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5.",
-      "evidence": [
-       "pv:1"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Playing out the first 8 half-moves of engine line 3 changes the material from equal material to Black is ahead by 1 point of material.",
-      "evidence": [
-       "pv:3:material"
       ],
       "facts": []
      }
@@ -1958,7 +1809,7 @@
     "id": "o05",
     "category": "opening",
     "level": "beginner",
-    "statements": 7,
+    "statements": 5,
     "grounding": 1,
     "modelHallucination": 0,
     "motifCoverage": 0,
@@ -1966,9 +1817,9 @@
     "motifsMissed": [
      "development"
     ],
-    "evalConsistency": null,
+    "evalConsistency": 1,
     "keyMove": true,
-    "score": 70.6,
+    "score": 75,
     "issues": []
    }
   },
@@ -1987,54 +1838,35 @@
     ]
    },
    "explanation": {
-    "summary": "O-O is the engine's choice number 3 (engine line 3); its first choice was c3.",
+    "summary": "The engine preferred c3 to O-O.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The move under discussion is 5. O-O, played by White; it castles.",
+      "text": "O-O castles.",
       "evidence": [
        "move:played"
       ],
       "facts": []
      },
      {
-      "text": "O-O is the engine's choice number 3 (engine line 3); its first choice was c3.",
+      "text": "After O-O: The position is about equal.",
       "evidence": [
-       "move:rank"
+       "after:1:plain"
       ],
       "facts": []
      },
      {
-      "text": "By the engine's figures, O-O keeps White's expected score at about 51% (it gives away less than 2 points).",
+      "text": "With c3 instead: The position is about equal.",
       "evidence": [
-       "move:cost"
+       "pv:1",
+       "pv:1:plain"
       ],
       "facts": []
      },
      {
-      "text": "The opponent's best reply, according to the engine: 5... O-O 6. c3 d6 7. b4 Bb6 8. a4 a5 9. b5 Ne7 10. Nbd2.",
+      "text": "The opponent's best answer is O-O, which castles.",
       "evidence": [
-       "after:1"
-      ],
-      "facts": []
-     },
-     {
-      "text": "The engine's first choice: 5. c3 Bb6 6. O-O O-O 7. a4 a5 8. Re1 d6 9. Nbd2 Be6.",
-      "evidence": [
-       "pv:1"
-      ],
-      "facts": []
-     },
-     {
-      "text": "5. O-O (first move of engine line 3) castles.",
-      "evidence": [
-       "pv:3:first"
-      ],
-      "facts": []
-     },
-     {
-      "text": "5... O-O (first move of reply line after O-O 1) castles.",
-      "evidence": [
+       "after:1",
        "after:1:first"
       ],
       "facts": []
@@ -2046,7 +1878,7 @@
     "id": "o06",
     "category": "opening",
     "level": "beginner",
-    "statements": 8,
+    "statements": 5,
     "grounding": 1,
     "modelHallucination": 0,
     "motifCoverage": 0.5,
@@ -2056,9 +1888,9 @@
     "motifsMissed": [
      "king-safety"
     ],
-    "evalConsistency": null,
+    "evalConsistency": 1,
     "keyMove": true,
-    "score": 85.3,
+    "score": 87.5,
     "issues": []
    }
   },
@@ -2181,20 +2013,13 @@
     ]
    },
    "explanation": {
-    "summary": "Engine's first choice: 3... g6 4. Qd1 Bg7 5. Nc3 Nge7 6. Nge2 Nd4 7. Nxd4 exd4 8. Nd5.",
+    "summary": "The position is about equal. The engine's best move is g6.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The engine's first choice: 3... g6 4. Qd1 Bg7 5. Nc3 Nge7 6. Nge2 Nd4 7. Nxd4 exd4 8. Nd5.",
+      "text": "Black to move.",
       "evidence": [
-       "pv:1"
-      ],
-      "facts": []
-     },
-     {
-      "text": "The black pawn on f7 is pinned to its king by the white queen on h5.",
-      "evidence": [
-       "pos:pin1"
+       "pos:turn"
       ],
       "facts": []
      },
@@ -2202,6 +2027,13 @@
       "text": "If it were White's turn, Qxf7# would be checkmate: that is a threat to watch.",
       "evidence": [
        "pos:threat1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The black pawn on f7 is pinned to its king by the white queen on h5.",
+      "evidence": [
+       "pos:pin1"
       ],
       "facts": []
      }
@@ -2221,7 +2053,7 @@
      "threat"
     ],
     "motifsMissed": [],
-    "evalConsistency": null,
+    "evalConsistency": 1,
     "keyMove": true,
     "score": 100,
     "issues": []
@@ -2242,76 +2074,36 @@
     ]
    },
    "explanation": {
-    "summary": "Nf6 is not among the engine's top 3 lines; its first choice was g6.",
+    "summary": "The engine preferred g6 to Nf6.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The move under discussion is 3... Nf6, played by Black.",
-      "evidence": [
-       "move:played"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Nf6 is not among the engine's top 3 lines; its first choice was g6.",
-      "evidence": [
-       "move:rank"
-      ],
-      "facts": []
-     },
-     {
-      "text": "By the engine's figures, Nf6 lowers Black's expected score from 52% to 0% (52 points).",
+      "text": "By the engine's figures, Nf6 is a blunder: it gives away a lot.",
       "evidence": [
        "move:cost"
       ],
       "facts": []
      },
      {
-      "text": "The opponent's best reply, according to the engine: 4. Qxf7#.",
+      "text": "After Nf6: White can force checkmate in 1 move.",
       "evidence": [
-       "after:1"
+       "after:1:plain"
       ],
       "facts": []
      },
      {
-      "text": "The engine's first choice: 3... g6 4. Qd1 Nf6 5. Nc3 Na5 6. d3 d6 7. a4 Nxc4 8. dxc4.",
+      "text": "With g6 instead: The position is about equal.",
       "evidence": [
-       "pv:1"
+       "pv:1",
+       "pv:1:plain"
       ],
       "facts": []
      },
      {
-      "text": "The black pawn on f7 is pinned to its king by the white queen on h5.",
+      "text": "The opponent's best answer is Qxf7#, which captures a pawn, is checkmate.",
       "evidence": [
-       "pos:pin1"
-      ],
-      "facts": []
-     },
-     {
-      "text": "If it were White's turn, Qxf7# would be checkmate: that is a threat to watch.",
-      "evidence": [
-       "pos:threat1"
-      ],
-      "facts": []
-     },
-     {
-      "text": "4. Qxf7# (first move of reply line after Nf6 1) captures a pawn, is checkmate.",
-      "evidence": [
+       "after:1",
        "after:1:first"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Playing out the first 1 half-moves of reply line after Nf6 1 changes the material from equal material to White is ahead by 1 point of material.",
-      "evidence": [
-       "after:1:material"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Playing out the first 8 half-moves of reply line after Nf6 2 changes the material from equal material to Black is ahead by 1 point of material.",
-      "evidence": [
-       "after:2:material"
       ],
       "facts": []
      }
@@ -2322,7 +2114,7 @@
     "id": "o09",
     "category": "opening",
     "level": "beginner",
-    "statements": 11,
+    "statements": 5,
     "grounding": 1,
     "modelHallucination": 0,
     "motifCoverage": 1,
@@ -2331,7 +2123,7 @@
      "blunder"
     ],
     "motifsMissed": [],
-    "evalConsistency": null,
+    "evalConsistency": 1,
     "keyMove": true,
     "score": 100,
     "issues": []
@@ -2988,20 +2780,13 @@
     ]
    },
    "explanation": {
-    "summary": "Engine's first choice: 1. Kf6 Kd7 2. e6+ Ke8 3. e7 Kd7 4. Kf7 Kd6 5. e8=Q Kc5.",
+    "summary": "White is winning. The engine's best move is Kf6.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The engine's first choice: 1. Kf6 Kd7 2. e6+ Ke8 3. e7 Kd7 4. Kf7 Kd6 5. e8=Q Kc5.",
+      "text": "White to move.",
       "evidence": [
-       "pv:1"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Playing out the first 8 half-moves of engine line 3 changes the material from White is ahead by 1 point of material to equal material.",
-      "evidence": [
-       "pv:3:material"
+       "pos:turn"
       ],
       "facts": []
      }
@@ -3012,7 +2797,7 @@
     "id": "e01",
     "category": "endgame",
     "level": "beginner",
-    "statements": 3,
+    "statements": 2,
     "grounding": 1,
     "modelHallucination": 0,
     "motifCoverage": 0,
@@ -3021,9 +2806,9 @@
      "opposition",
      "promotion"
     ],
-    "evalConsistency": null,
+    "evalConsistency": 1,
     "keyMove": true,
-    "score": 70.6,
+    "score": 75,
     "issues": []
    }
   },
@@ -3230,13 +3015,13 @@
     ]
    },
    "explanation": {
-    "summary": "Engine's first choice: 1. Kd2 Kg2 2. Kc3 Kf3 3. Kb4 Ke4 4. Kxa4 Kd3 5. Kb3 Ke3.",
+    "summary": "The position is about equal. The engine's best move is Kd2.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The engine's first choice: 1. Kd2 Kg2 2. Kc3 Kf3 3. Kb4 Ke4 4. Kxa4 Kd3 5. Kb3 Ke3.",
+      "text": "White to move.",
       "evidence": [
-       "pv:1"
+       "pos:turn"
       ],
       "facts": []
      },
@@ -3244,13 +3029,6 @@
       "text": "Playing out the first 8 half-moves of engine line 1 changes the material from Black is ahead by 1 point of material to equal material.",
       "evidence": [
        "pv:1:material"
-      ],
-      "facts": []
-     },
-     {
-      "text": "Playing out the first 9 half-moves of engine line 2 changes the material from Black is ahead by 1 point of material to equal material.",
-      "evidence": [
-       "pv:2:material"
       ],
       "facts": []
      }
@@ -3261,7 +3039,7 @@
     "id": "e05",
     "category": "endgame",
     "level": "beginner",
-    "statements": 4,
+    "statements": 3,
     "grounding": 1,
     "modelHallucination": 0,
     "motifCoverage": 0,
@@ -3270,9 +3048,9 @@
      "square-rule",
      "draw"
     ],
-    "evalConsistency": null,
+    "evalConsistency": 1,
     "keyMove": true,
-    "score": 70.6,
+    "score": 75,
     "issues": []
    }
   },
@@ -3343,13 +3121,13 @@
     ]
    },
    "explanation": {
-    "summary": "Engine's first choice: 1. Kf2 Ke6 2. Ke3 Ke7 3. Ke4 Ke6 4. Qd8 Kf7 5. Kf5 Kg7.",
+    "summary": "White can force checkmate in 8 moves. The engine's best move is Kf2.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The engine's first choice: 1. Kf2 Ke6 2. Ke3 Ke7 3. Ke4 Ke6 4. Qd8 Kf7 5. Kf5 Kg7. White can force mate in 8.",
+      "text": "White to move.",
       "evidence": [
-       "pv:1"
+       "pos:turn"
       ],
       "facts": []
      }
@@ -3387,13 +3165,13 @@
     ]
    },
    "explanation": {
-    "summary": "Engine's first choice: 1. Ra4 Kc5 2. Kd2 Kb5 3. Ra8 Kc6 4. Kd3 Kd6 5. Kd4 Ke6.",
+    "summary": "White is winning. The engine's best move is Ra4.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The engine's first choice: 1. Ra4 Kc5 2. Kd2 Kb5 3. Ra8 Kc6 4. Kd3 Kd6 5. Kd4 Ke6.",
+      "text": "White to move.",
       "evidence": [
-       "pv:1"
+       "pos:turn"
       ],
       "facts": []
      }
@@ -3412,9 +3190,9 @@
     "motifsMissed": [
      "mate"
     ],
-    "evalConsistency": null,
+    "evalConsistency": 1,
     "keyMove": true,
-    "score": 70.6,
+    "score": 75,
     "issues": []
    }
   },
@@ -3434,20 +3212,21 @@
     ]
    },
    "explanation": {
-    "summary": "Qf7 is not among the engine's top 3 lines; its first choice was Qf8#.",
+    "summary": "The engine preferred Qf8# to Qf7.",
     "summaryReplaced": false,
     "claims": [
      {
-      "text": "The move under discussion is 1. Qf7, played by White.",
+      "text": "With Qf8# instead: White can force checkmate in 1 move.",
       "evidence": [
-       "move:played"
+       "pv:1",
+       "pv:1:plain"
       ],
       "facts": []
      },
      {
-      "text": "Qf7 is not among the engine's top 3 lines; its first choice was Qf8#.",
+      "text": "Why Qf8# is better: Qf8# is checkmate.",
       "evidence": [
-       "move:rank"
+       "pv:1:first"
       ],
       "facts": []
      },
@@ -3455,27 +3234,6 @@
       "text": "Qf7 stalemates: the game is drawn.",
       "evidence": [
        "move:result"
-      ],
-      "facts": []
-     },
-     {
-      "text": "The engine's first choice: 1. Qf8#. White can force mate in 1.",
-      "evidence": [
-       "pv:1"
-      ],
-      "facts": []
-     },
-     {
-      "text": "1. Qf8# (first move of engine line 1) is checkmate.",
-      "evidence": [
-       "pv:1:first"
-      ],
-      "facts": []
-     },
-     {
-      "text": "1. Qa1+ (first move of engine line 3) gives check.",
-      "evidence": [
-       "pv:3:first"
       ],
       "facts": []
      }
@@ -3486,7 +3244,7 @@
     "id": "e09",
     "category": "endgame",
     "level": "beginner",
-    "statements": 7,
+    "statements": 4,
     "grounding": 1,
     "modelHallucination": 0,
     "motifCoverage": 0.667,

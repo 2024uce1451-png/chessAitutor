@@ -25,6 +25,12 @@ What's in the app:
 - **Coach**: a rule-based training plan and progress numbers.
 - **Library**: local SQLite (OPFS) game library, Lichess / Chess.com import,
   tags, search, PGN export.
+- **Skill level and guided tour**: beginner / intermediate / advanced
+  (Settings). Beginner shows the engine's verdict in words instead of numbers,
+  explains each reviewed move ("Why?") from the review's own engine results,
+  and the coach gives one thinking habit to practise per position. The engine
+  and its results are identical at every level. A short tour opens on the
+  first visit (restart it from the header or Settings).
 
 ## Quick start
 

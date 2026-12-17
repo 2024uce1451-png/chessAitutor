@@ -14,3 +14,4 @@ export * from "./verify";
 export * from "./prompt";
 export * from "./providers";
 export * from "./explain";
+export * from "./habit";

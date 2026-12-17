@@ -10,3 +10,4 @@ export * from "./registry";
 export { WorkerTransport } from "./transports/worker";
 export { BridgeTransport, type EngineBridge, type EngineStartResult } from "./transports/bridge";
 export { MockTransport } from "./transports/mock";
+export * from "./verdict";

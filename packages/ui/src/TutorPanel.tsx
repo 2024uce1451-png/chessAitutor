@@ -3,6 +3,7 @@ import { AUDIENCES, buildFacts, builtinExplanation, createProvider, explainWithM
 import { searchToDepth, type AnalysisLine, type EngineProvider } from "@chessmind/engine";
 import { providerConfig } from "./aiPrefs";
 import { useWorkbench } from "./workbench";
+import { t } from "./i18n";
 
 export interface TutorPanelProps {
   engine: EngineProvider | null;
@@ -142,14 +143,20 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
       {result && (
         <div className={`cm-explanation${stale ? " cm-stale" : ""}`} aria-live="polite">
           {stale && <p className="cm-muted cm-small">This explanation is for an earlier position.</p>}
+          <p className="cm-habit">
+            <strong>{t(wb.uiLang, "simple.habit")}</strong>
+            {result.habit.text}
+          </p>
           <p><strong>{result.summary}</strong></p>
           <ul>
             {result.claims.map((c, i) => (
               <li key={i}>
                 {c.text}{" "}
-                <span className="cm-evidence" title={c.facts.map((f) => f.text).join("\n")}>
-                  [{c.evidence.join(", ")}]
-                </span>
+                {wb.level !== "beginner" && (
+                  <span className="cm-evidence" title={c.facts.map((f) => f.text).join("\n")}>
+                    [{c.evidence.join(", ")}]
+                  </span>
+                )}
               </li>
             ))}
           </ul>

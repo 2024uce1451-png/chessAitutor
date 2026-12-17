@@ -1,6 +1,6 @@
 import { Chess, type Move, type Square } from "chess.js";
 import { formatSanLine, pvToSan } from "@chessmind/core";
-import { expectedScoreWhite, type EngineScore, type Wdl } from "@chessmind/engine";
+import { evalVerdict, expectedScoreWhite, verdictText, type EngineScore, type Wdl } from "@chessmind/engine";
 
 /**
  * Grounding facts. Every fact is produced by code, from the rules (chess.js)
@@ -193,6 +193,8 @@ function lineFacts(prefix: string, label: string, inText: string, fen: string, l
     conv.san.forEach((s) => moves.add(s.replace(/[+#]$/, "")));
     const id = `${prefix}${i + 1}`;
     facts.push({ id, kind: "engine", text: `${label} ${i + 1} (${engineName}, depth ${l.depth}): ${formatSanLine(fen, conv.san)}. ${scoreText(l.scoreWhite, l.wdlWhite)}.` });
+    // The same evaluation in plain words (a coarser reading of the number above, for beginners).
+    if (i === 0) facts.push({ id: `${id}:plain`, kind: "engine", text: `In plain words, ${inText} 1 means: ${verdictText(evalVerdict(l.scoreWhite, l.wdlWhite))}.` });
     // Rules facts along the line: what the first move does, and the material after it plays out.
     const c = new Chess(fen);
     const start = material(c);
