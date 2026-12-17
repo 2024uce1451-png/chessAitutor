@@ -217,3 +217,18 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-
 .cm-facts { font-size: 12px; padding-left: 1.4em; margin: 4px 0; }
 .cm-facts li { margin: 2px 0; }
 .cm-facts code { font-size: 11px; color: var(--cm-muted, #777); }
+
+/* Training */
+.cm-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.cm-tabs button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cm-border); background: var(--cm-panel); color: var(--cm-text); cursor: pointer; font: inherit; font-size: 14px; }
+.cm-tabs button.cm-on { background: var(--cm-focus); border-color: var(--cm-focus); color: #fff; }
+.cm-weak { padding-left: 1.3em; margin: 6px 0; }
+.cm-weak li { margin: 6px 0; }
+.cm-trend svg { width: 100%; max-width: 720px; height: auto; display: block; }
+.cm-trend .cm-grid { stroke: var(--cm-border, #ddd); stroke-width: 1; }
+.cm-trend .cm-axis { font-size: 11px; fill: var(--cm-muted, #777); }
+.cm-trend-line { fill: none; stroke: #2f6fdb; stroke-width: 2; }
+.cm-trend-dot { fill: #2f6fdb; stroke: var(--cm-panel, #fff); stroke-width: 2; }
+.cm-crosshair { stroke: var(--cm-muted, #999); stroke-width: 1; stroke-dasharray: 3 3; }
+.cm-actions { white-space: nowrap; }
+.cm-actions button { margin-right: 4px; }

@@ -99,12 +99,23 @@ think about the position.*
 - [ ] Evaluation harness comparing models on a fixed position set (needs a
       labelled set; the verifier's rejection rate is the first metric)
 
-## M5: Training
+## M5: Training (done)
 
-- Puzzles generated from the user's own games (engine-verified unique solutions)
-- Weakness detection from reviewed games
-- Endgame practice vs engine (tablebase-backed where available)
-- Opening repertoire builder and drill; opening preparation for opponents
+- [x] Batch review of library games (Train → My weaknesses), then a weakness
+      report from the stored reviews: missed tactics, pieces left undefended,
+      blunders per game, accuracy by phase and by opening, accuracy over time
+      (`packages/analysis/src/training.ts`). Only your side counts when the
+      library knows it
+- [x] Puzzles from your own mistakes, kept only when the engine's best move is
+      at least 20 points of expected score better than its second choice;
+      spaced repetition 1/3/7/14/30 days; alternative mates accepted
+- [x] Endgame practice (7 exercises, all ≤ 7 pieces) against the Lichess
+      tablebase, judging each move exactly; engine fallback when offline.
+      Exercise goals checked with Stockfish in tests
+- [x] Repertoire: save the analysis board (with variations) as a repertoire,
+      drill it with random stored replies
+- [x] Opponent prep from public Lichess / Chess.com games: opening tree by
+      colour with frequency and the opponent's score; optional save to library
 
 ## M6: Coaching and platform
 
