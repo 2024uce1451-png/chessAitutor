@@ -126,3 +126,17 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-
 .cm-panel .cm-nagbtn.cm-on { background: var(--cm-focus); color: #fff; border-color: var(--cm-focus); }
 .cm-annot .cm-toolbar { margin-top: 2px; }
 .cm-panel button:disabled { opacity: .45; cursor: default; }
+
+/* Evaluation graph */
+.cm-graph-plot { position: relative; width: 100%; cursor: crosshair; border-radius: 6px; background: color-mix(in srgb, var(--cm-text) 4%, var(--cm-panel)); overflow: visible; }
+.cm-graph-plot svg { display: block; }
+.cm-graph-mid { stroke: var(--cm-border); stroke-width: 1; stroke-dasharray: 3 3; }
+.cm-graph-line { fill: none; stroke: var(--cm-focus); stroke-width: 2; stroke-linejoin: round; }
+.cm-graph-area { fill: var(--cm-focus); opacity: .14; }
+.cm-graph-dot { fill: var(--cm-focus); }
+.cm-graph-result { fill: var(--cm-text); stroke: var(--cm-panel); stroke-width: 2; }
+.cm-graph-cursor { stroke: var(--cm-text); stroke-width: 1.5; opacity: .7; }
+.cm-graph-hover { stroke: var(--cm-muted); stroke-width: 1; }
+.cm-graph-tip { position: absolute; top: 4px; transform: translateX(8px); background: var(--cm-panel); color: var(--cm-text); border: 1px solid var(--cm-border); border-radius: 6px; padding: 4px 8px; font-size: 12px; white-space: nowrap; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.15); z-index: 3; }
+.cm-graph-tip.cm-left { transform: translateX(calc(-100% - 8px)); }
+.cm-graph p { margin: 6px 0 0; }

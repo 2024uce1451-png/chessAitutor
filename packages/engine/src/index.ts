@@ -1,6 +1,7 @@
 export * from "./types";
 export * from "./uci-parser";
 export * from "./score";
+export * from "./eval-store";
 export * from "./uci-engine";
 export * from "./registry";
 export { WorkerTransport } from "./transports/worker";
