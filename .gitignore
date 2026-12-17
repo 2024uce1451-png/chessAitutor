@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+dist/
+apps/web/public/engines/
+apps/desktop/build/
+apps/desktop/release/
+*.log
+.env*
+!.env.example
+coverage/
+*.tsbuildinfo

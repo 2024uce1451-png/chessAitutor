@@ -1,0 +1,81 @@
+# Architecture
+
+## Principles
+
+1. **One codebase, two shells.** All chess logic and UI live in workspace
+   packages. `apps/web` (Next.js static export) and `apps/desktop` (Electron)
+   are thin shells that choose an engine transport.
+2. **Engines and AI providers are plugins.** The UI depends on the
+   `EngineProvider` interface, never on Stockfish directly. The same will hold
+   for `ExplanationProvider` in the AI layer.
+3. **Facts flow one way.** chess.js decides legality. The engine decides
+   evaluations. The (future) AI layer may only explain facts handed to it,
+   with citations; it can't create or change them.
+4. **Local-first.** No network calls are needed to analyse. The web build is
+   static files; the desktop app runs fully offline.
+
+## Package graph
+
+```
+            ┌──────────────┐
+            │  apps/web    │  Next.js static export
+            │  apps/desktop│  Electron (main + preload), loads the web export
+            └──────┬───────┘
+                   │
+            ┌──────▼───────┐
+            │ @chessmind/ui │  Board, EvalBar, EngineLines, MoveList, AnalysisApp
+            └──┬────────┬──┘
+               │        │
+   ┌───────────▼──┐  ┌──▼──────────────┐   ┌────────────────┐
+   │ @chessmind/  │  │ @chessmind/     │◄──┤ @chessmind/ai  │ (interfaces only)
+   │ core         │  │ engine          │   └────────────────┘
+   │ chess.js     │  │ UCI client      │
+   └──────────────┘  └─────────────────┘
+```
+
+Packages are consumed as TypeScript source (`transpilePackages` in Next.js,
+esbuild bundling for Electron main, Vitest for tests), so there is no
+per-package build step.
+
+## Engine pipeline
+
+```
+AnalysisApp ──useEngineAnalysis──► EngineProvider (UciEngine)
+                                     │  sequencing: stop → bestmove → position → go
+                                     │  aggregation: MultiPV info lines → AnalysisSnapshot
+                                     ▼
+                                UciTransport
+          ┌──────────────────────────┼─────────────────────────────┐
+   WorkerTransport             BridgeTransport                NodeProcessTransport
+   (web: WASM in Worker)       (desktop renderer → IPC)       (desktop main, tests)
+                                     │ allowlisted UCI only         ▲
+                                     └──────── Electron main ───────┘
+```
+
+- **Latest wins.** Starting a new analysis cancels any running or queued one.
+  Output arriving after `stop` is never attributed to the new position.
+- **Scores** are stored both as reported (side to move) and converted to
+  White's point of view. WDL is shown only if the engine reports it.
+- **PVs are re-validated.** `pvToSan` replays each PV move through chess.js and
+  stops at the first illegal move rather than guessing.
+
+## Desktop engine resolution
+
+`apps/desktop/src/engine-resolver.ts`, in order:
+
+1. `CHESSMIND_STOCKFISH_PATH` (user-chosen native binary)
+2. `resources/engines/stockfish(.exe)` shipped with the installer
+3. Stockfish WASM run under Electron's Node runtime (`ELECTRON_RUN_AS_NODE`)
+
+The renderer never chooses the executable; it can only start, stop, and send
+allowlisted UCI commands.
+
+## Planned modules (not built yet)
+
+| Module | Interface location | Milestone |
+| --- | --- | --- |
+| AI explanations (Ollama: Qwen, DeepSeek; optional online) | `packages/ai` | M4 |
+| Storage (SQLite on desktop, SQLite-WASM/OPFS on web) | `packages/storage` | M2 |
+| Game tree with variations/annotations | `packages/core` | M1 |
+| Engine benchmarking harness | `packages/engine` (`EngineRegistry`) | M1 |
+| Training (puzzles, endgames, repertoire) | `packages/training` | M5 |

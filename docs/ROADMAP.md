@@ -1,0 +1,86 @@
+# Roadmap
+
+We build one feature at a time. Each milestone ships working, tested software
+before the next one starts. The three things ChessMind should be best at:
+
+1. The strongest practical analysis on the user's own hardware.
+2. The most trustworthy, understandable explanation of every critical decision.
+3. Personalised training that actually improves a player's chess.
+
+Guiding principle: *don't just show players the best move. Teach them how to
+think about the position.*
+
+## M0: Foundation ✅ (this release)
+
+- [x] Monorepo: shared `core` / `engine` / `ui` / `ai` packages, Next.js web,
+      Electron desktop
+- [x] Interactive board: click, drag (mouse/touch), full keyboard control,
+      promotion picker, legal-move hints, last move/check highlights, arrows
+- [x] chess.js legality, verified with perft (start position, Kiwipete), plus
+      castling, en passant, promotion, pins, checkmate, stalemate, repetition
+- [x] PGN import/export (mainline), FEN load, copy/download
+- [x] UCI client: handshake, options, MultiPV, WDL, bounds, mate scores,
+      strict stop/bestmove sequencing, command sanitisation
+- [x] Stockfish 19 Lite WASM in a Web Worker (web)
+- [x] Desktop: native Stockfish via main process + IPC (configured path or
+      bundled binary), WASM fallback
+- [x] Eval bar (WDL-based when available), engine lines with SAN, play-from-line
+- [x] Tests: 57 (legality, PGN, parser incl. real Stockfish output, engine
+      sequencing, real Stockfish integration, desktop engine resolution)
+
+## M1: Analysis workbench
+
+- Game tree: variations, comments, NAGs; PGN with variations
+- Evaluation graph across the game (from stored engine snapshots only)
+- Engine settings panel: threads, hash, MultiPV, depth/time, engine choice
+- Full-strength web engine option (multi-threaded with COOP/COEP; large-net download with progress)
+- Native Stockfish manager for desktop: detect CPU features, download the official build, verify checksum
+- About/licences screen (see LICENSING.md)
+- Engine benchmark harness (fixed suite: nodes/s, time-to-depth, solve rate) using `EngineRegistry`
+- Board settings: themes, coordinates, animation, piece sets, high-contrast mode
+
+## M2: Local library
+
+- SQLite storage: desktop (`better-sqlite3`), web (SQLite WASM + OPFS)
+- Game library with search and tags; position cache for engine results
+- Lichess and Chess.com imports of the user's own games, via official APIs where permitted
+
+## M3: Game review
+
+- Batch analysis of a full game at a fixed budget; critical-moment detection
+- Move classification using documented thresholds on engine WDL/expected-score
+  change (no made-up labels), with the thresholds shown to the user
+- Accuracy metric, documented formula
+- Heatmaps (square control and activity) computed from rules, labelled as such
+
+## M4: AI explanation layer
+
+- `ExplanationProvider` implementations: Ollama (Qwen, DeepSeek) local-first;
+  optional online providers (opt-in)
+- Grounding pipeline: engine lines + rules-derived facts → model → claim
+  verification (every claim must cite evidence; unverifiable claims are
+  dropped and counted)
+- Explanations by audience: beginner → master; candidate moves, threats,
+  motifs, plans, trade-offs, endgames
+- Evaluation harness for explanation accuracy across models
+
+## M5: Training
+
+- Puzzles generated from the user's own games (engine-verified unique solutions)
+- Weakness detection from reviewed games
+- Endgame practice vs engine (tablebase-backed where available)
+- Opening repertoire builder and drill; opening preparation for opponents
+
+## M6: Coaching and platform
+
+- Adaptive coaching plans, progress analytics
+- Clock simulation, voice explanations (Web Speech API, local TTS on desktop)
+- Multilingual UI (i18n) and explanations
+- Optional end-to-end-encrypted cloud sync
+- Windows installer signing, auto-update
+
+## Ongoing
+
+- Accessibility audits (screen readers, keyboard-only, contrast)
+- Security reviews for local services; dependency updates
+- Performance budgets (engine start time, UI frame time)

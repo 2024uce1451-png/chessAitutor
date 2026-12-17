@@ -1,0 +1,29 @@
+{
+  "name": "@chessmind/web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "copy-engine": "node scripts/copy-engine.mjs",
+    "predev": "node scripts/copy-engine.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/copy-engine.mjs",
+    "build": "next build",
+    "start": "npx serve@14 out",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@chessmind/core": "workspace:*",
+    "@chessmind/engine": "workspace:*",
+    "@chessmind/ui": "workspace:*",
+    "next": "16.5.3",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "stockfish": "19.0.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0"
+  }
+}

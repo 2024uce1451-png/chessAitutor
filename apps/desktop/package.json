@@ -1,0 +1,39 @@
+{
+  "name": "@chessmind/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "description": "ChessMind AI desktop (Electron)",
+  "main": "build/main.cjs",
+  "scripts": {
+    "build:main": "node scripts/build.mjs",
+    "build:web": "pnpm --filter @chessmind/web build",
+    "build": "pnpm build:web && pnpm build:main",
+    "dev": "node scripts/build.mjs && cross-env CHESSMIND_DEV_URL=http://localhost:3000 electron .",
+    "start": "pnpm build && electron .",
+    "dist:win": "pnpm build && electron-builder --win nsis",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@chessmind/engine": "workspace:*",
+    "stockfish": "19.0.2"
+  },
+  "devDependencies": {
+    "cross-env": "^10.0.0",
+    "electron": "45.8.1",
+    "electron-builder": "^26.0.0",
+    "esbuild": "^0.28.0"
+  },
+  "build": {
+    "appId": "ai.chessmind.desktop",
+    "productName": "ChessMind AI",
+    "directories": { "output": "release" },
+    "files": ["build/**", "package.json"],
+    "extraResources": [
+      { "from": "../web/out", "to": "web" },
+      { "from": "resources/engines", "to": "engines" }
+    ],
+    "win": { "target": "nsis" },
+    "nsis": { "oneClick": false, "license": "../../LICENSE" }
+  }
+}
