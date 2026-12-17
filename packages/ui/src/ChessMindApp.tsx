@@ -3,6 +3,7 @@ import type { ChessMindDb } from "@chessmind/storage";
 import { AnalysisView } from "./AnalysisView";
 import { AboutView } from "./views/AboutView";
 import { LibraryView } from "./views/LibraryView";
+import { ReviewView } from "./views/ReviewView";
 import { SettingsView } from "./views/SettingsView";
 import { WorkbenchProvider, useWorkbench, type EngineChoice, type ViewId } from "./workbench";
 
@@ -16,6 +17,8 @@ export interface ChessMindAppProps {
   /** Extra settings sections supplied by the platform (e.g. the desktop Stockfish manager). */
   platformSettings?: ReactNode;
 }
+
+const KEEP_MOUNTED = new Set<ViewId>(["analyse", "review"]);
 
 interface ViewDef {
   id: ViewId;
@@ -36,6 +39,7 @@ function Shell({ platformSettings }: { platformSettings?: ReactNode }) {
   const wb = useWorkbench();
   const views: ViewDef[] = [
     { id: "analyse", label: "Analyse", render: () => <AnalysisView /> },
+    { id: "review", label: "Review", render: () => <ReviewView /> },
     { id: "library", label: "Library", render: () => <LibraryView /> },
     { id: "settings", label: "Settings", render: () => <SettingsView platformSettings={platformSettings} /> },
     { id: "about", label: "About", render: () => <AboutView /> },
@@ -67,11 +71,14 @@ function Shell({ platformSettings }: { platformSettings?: ReactNode }) {
         </span>
       </header>
       <main>
-        {/* The analysis view stays mounted so its game, scroll and undo survive switching views. */}
+        {/* Analysis and review stay mounted so their game, results and scroll survive switching views. */}
         <div hidden={current.id !== "analyse"}>
           <AnalysisView />
         </div>
-        {current.id !== "analyse" && current.render()}
+        <div hidden={current.id !== "review"}>
+          <ReviewView />
+        </div>
+        {!KEEP_MOUNTED.has(current.id) && current.render()}
       </main>
     </div>
   );

@@ -45,6 +45,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@chessmind/analysis':
+        specifier: workspace:*
+        version: link:../../packages/analysis
       '@chessmind/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -86,6 +89,22 @@ importers:
         specifier: workspace:*
         version: link:../engine
 
+  packages/analysis:
+    dependencies:
+      '@chessmind/core':
+        specifier: workspace:*
+        version: link:../core
+      '@chessmind/engine':
+        specifier: workspace:*
+        version: link:../engine
+      chess.js:
+        specifier: 1.4.0
+        version: 1.4.0
+    devDependencies:
+      stockfish:
+        specifier: 19.0.2
+        version: 19.0.2
+
   packages/core:
     dependencies:
       chess.js:
@@ -110,6 +129,9 @@ importers:
 
   packages/ui:
     dependencies:
+      '@chessmind/analysis':
+        specifier: workspace:*
+        version: link:../analysis
       '@chessmind/core':
         specifier: workspace:*
         version: link:../core

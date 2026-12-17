@@ -81,6 +81,17 @@ allowlisted UCI commands.
 | Training (puzzles, endgames, repertoire) | `packages/training` | M5 |
 
 
+## Analysis (`@chessmind/analysis`)
+
+Engine-driven features built on `core` + `engine`, with no UI code:
+
+- `review.ts`: `reviewGame(engine, tree, {depth})` analyses every main-line
+  position and `buildReview` turns the results into move classes, accuracy and
+  critical moments. Finished positions take their value from the rules, never
+  the engine. `annotateTree` writes the review into the game as PGN NAGs and
+  comments.
+- `heatmap.ts`: square control and mobility from chess.js, no engine.
+
 ## Storage (`@chessmind/storage`)
 
 `ChessMindDb` (schema + migrations via `PRAGMA user_version`) runs over a

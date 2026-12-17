@@ -63,13 +63,21 @@ think about the position.*
 - [x] Lichess and Chess.com imports of a user's public games via the official
       public APIs (no tokens), de-duplicated
 
-## M3: Game review
+## M3: Game review (done)
 
-- Batch analysis of a full game at a fixed budget; critical-moment detection
-- Move classification using documented thresholds on engine WDL/expected-score
-  change (no made-up labels), with the thresholds shown to the user
-- Accuracy metric, documented formula
-- Heatmaps (square control and activity) computed from rules, labelled as such
+- [x] Batch analysis of a full game (main line, MultiPV 2, fixed depth), with
+      progress and stop; results also fill the analysis eval graph
+- [x] Move classification from the loss of the mover's expected score (engine
+      WDL): best / only move / excellent <2 / good 2–5 / inaccuracy 5–10 /
+      mistake 10–20 / blunder 20+ points. Thresholds are shown in the UI
+      (`packages/analysis/src/review.ts`)
+- [x] Accuracy per move and per side: the published Lichess curve
+      103.1668·e^(−0.04354·loss) − 3.1669 applied to those losses
+- [x] Critical moments (largest swings), engine's preferred move as SAN and arrow
+- [x] Heatmaps from the rules only: square control (attackers per side, pins
+      ignored) and piece mobility, labelled as such
+- [x] Reviews saved per library game; "Open annotated in analysis" writes
+      ?!/?/??/□ NAGs and engine comments into the PGN
 
 ## M4: AI explanation layer
 

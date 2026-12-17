@@ -39,7 +39,7 @@
 .cm-check { background-image: var(--cm-check) !important; }
 .cm-target::after { content: ""; width: 28%; height: 28%; border-radius: 50%; background: var(--cm-target); }
 .cm-target-capture::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 5px var(--cm-target); }
-.cm-piece { width: 100%; height: 100%; pointer-events: none; }
+.cm-piece { position: relative; width: 100%; height: 100%; pointer-events: none; }
 .cm-drag { position: absolute; z-index: 10; pointer-events: none; transform: scale(1.08); filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
 .cm-coord { position: absolute; font-size: clamp(9px, 1.4vw, 12px); font-weight: 600; pointer-events: none; }
 .cm-rank { top: 2px; left: 3px; }
@@ -92,7 +92,7 @@ body { margin: 0; background: var(--cm-bg); color: var(--cm-text); font-family: 
 @media (max-width: 900px) { .cm-main { grid-template-columns: 1fr; } }
 .cm-board-row { display: flex; gap: 8px; }
 .cm-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.cm-toolbar button, .cm-panel button:not(.cm-move):not(.cm-tmove):not(.cm-linkish) { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--cm-border); background: var(--cm-panel); color: var(--cm-text); cursor: pointer; font: inherit; font-size: 14px; }
+.cm-toolbar button, .cm-panel button:not(.cm-move):not(.cm-tmove):not(.cm-linkish):not(.cm-rmove) { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--cm-border); background: var(--cm-panel); color: var(--cm-text); cursor: pointer; font: inherit; font-size: 14px; }
 .cm-toolbar button:disabled { opacity: .45; cursor: default; }
 button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--cm-focus); outline-offset: 1px; }
 .cm-status { min-height: 1.5em; font-size: 15px; }
@@ -187,3 +187,22 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-
 .cm-actions { white-space: nowrap; }
 .cm-actions button { padding: 3px 8px !important; font-size: 13px !important; margin-right: 4px; }
 .cm-panel-head input[type="text"] { min-width: 200px; }
+
+/* Game review */
+.cm-cls { display: inline-block; min-width: 1.2em; font-weight: 700; text-align: center; }
+.cm-cls-only, .cm-cls-best { color: #1f8a4c; }
+.cm-cls-excellent, .cm-cls-good { color: var(--cm-muted, #777); }
+.cm-cls-inaccuracy { color: #b88a00; }
+.cm-cls-mistake { color: #d2691e; }
+.cm-cls-blunder { color: #c62828; }
+.cm-review-table td, .cm-review-table th { padding: 2px 8px; text-align: left; }
+.cm-review-moves { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 8px; max-height: 320px; overflow: auto; }
+.cm-review-moves li { display: flex; gap: 4px; align-items: center; }
+.cm-review-moves li.cm-white { grid-column: 1; }
+.cm-review-moves li.cm-black { grid-column: 2; }
+.cm-rmove { background: none; border: 1px solid transparent; border-radius: 4px; padding: 1px 6px; color: inherit; font: inherit; cursor: pointer; }
+.cm-rmove:hover { border-color: var(--cm-border); }
+.cm-rmove.cm-current { background: var(--cm-accent-bg, rgba(60, 110, 200, 0.18)); border-color: var(--cm-border); }
+.cm-critical { margin: 0; padding-left: 1.4em; }
+.cm-critical li { margin: 4px 0; }
+.cm-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: middle; margin: 0 2px 0 6px; }
