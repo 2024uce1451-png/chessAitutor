@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AUDIENCES, LANGUAGES, SUGGESTED_OLLAMA_MODELS, createProvider, listOllamaModels, type ExplanationAudience } from "@chessmind/ai";
+import { AUDIENCES, LANGUAGES, ProviderError, SUGGESTED_ANTHROPIC_MODELS, SUGGESTED_OLLAMA_MODELS, createProvider, isOllamaCloudModel, listOllamaModels, type ExplanationAudience } from "@chessmind/ai";
 import { providerConfig, type AiPrefs } from "../aiPrefs";
 import { tk } from "../i18n";
 import { useT, useWorkbench } from "../workbench";
@@ -25,12 +25,16 @@ export function AiSettingsPanel() {
   const detect = async () => {
     setStatus(t("Looking for Ollama…"));
     try {
-      const m = await listOllamaModels(ai.ollamaUrl);
+      const all = await listOllamaModels(ai.ollamaUrl);
+      // Cloud models run on ollama.com, need an account and answer 402 without a plan: offer local ones only.
+      const m = all.filter((n) => !isOllamaCloudModel(n));
       setModels(m);
-      setStatus(m.length ? t.n(m.length, "Ollama is running with {n} model.", "Ollama is running with {n} models.") : t("Ollama is running but has no models. Pull one, e.g. ollama pull qwen3:8b"));
-      if (!ai.ollamaModel && m[0]) set({ ollamaModel: m[0] });
-    } catch {
-      setStatus(t("Could not reach Ollama at {url}. Start it with OLLAMA_ORIGINS set (see below).", { url: ai.ollamaUrl }));
+      const hidden = all.length > m.length ? ` ${t("Cloud models are hidden: they run on ollama.com and need an account (they can answer 402).")}` : "";
+      setStatus((m.length ? t.n(m.length, "Ollama is running with {n} model.", "Ollama is running with {n} models.") : t("Ollama is running but has no models. Pull one, e.g. ollama pull qwen3:8b")) + hidden);
+      // Pick an installed model when the chosen one is missing (e.g. qwen3:8b chosen but qwen2.5:7b pulled).
+      if (!m.includes(ai.ollamaModel) && m[0]) set({ ollamaModel: m[0] });
+    } catch (e) {
+      setStatus(e instanceof ProviderError && e.kind !== "unreachable" ? e.message : t("Could not reach Ollama at {url}. Start it with OLLAMA_ORIGINS set (see below).", { url: ai.ollamaUrl }));
     }
   };
 
@@ -85,16 +89,32 @@ export function AiSettingsPanel() {
               <button type="button" onClick={() => void detect()}>{t("Detect models")}</button>
               <button type="button" onClick={() => void test()} disabled={!ai.ollamaModel}>{t("Test")}</button>
             </div>
-            <p className="cm-muted cm-small">
-              {t("Everything stays on your computer. Install Ollama from ollama.com, then run:")} <code>ollama pull qwen3:8b</code>{" "}
-              {t("(or deepseek-r1:8b; larger models explain better but are slower).")}
-              {origin.startsWith("http") && (
-                <>
-                  {" "}{t("Because this page is a website, Ollama must allow it: quit Ollama and start it with")} <code>OLLAMA_ORIGINS={origin}</code>{" "}
-                  ({t("Windows:")} <code>setx OLLAMA_ORIGINS {origin}</code>{t(", then restart Ollama).")} {t("The desktop app needs no setting.")}
-                </>
-              )}
-            </p>
+            {isOllamaCloudModel(ai.ollamaModel) && (
+              <p className="cm-small" role="alert">
+                {t("\"{model}\" is a cloud model: it runs on ollama.com, not on your computer, and needs an ollama.com account (it answers 402 without a paid plan). Pick a local model such as qwen3:8b instead.", { model: ai.ollamaModel })}
+              </p>
+            )}
+            <details className="cm-small" open={!models}>
+              <summary>{t("Set up Ollama (one time)")}</summary>
+              <ol>
+                <li>{t("Install Ollama from ollama.com and start it.")}</li>
+                <li>
+                  {t("Open Command Prompt (press Start, type cmd, press Enter). This is not the Ollama chat window. Download a local model:")} <code>ollama pull qwen3:8b</code>{" "}
+                  {t("Do not pick a model whose name ends in cloud.")}
+                </li>
+                {origin.startsWith("http") && (
+                  <>
+                    <li>
+                      {t("Let this website talk to Ollama. In Command Prompt (not inside Ollama) run:")} <code>setx OLLAMA_ORIGINS "{origin}"</code>{" "}
+                      {t("Then right-click the Ollama icon in the taskbar, choose Quit, and start Ollama again.")}
+                    </li>
+                    <li>{t("If the browser asks to let this site access devices on your local network, choose Allow.")}</li>
+                  </>
+                )}
+                <li>{t("Press Detect models, pick one, then Test.")}</li>
+              </ol>
+              <p className="cm-muted">{t("The desktop app needs no setting.")}</p>
+            </details>
           </>
         )}
 
@@ -123,7 +143,12 @@ export function AiSettingsPanel() {
           <>
             <label className="cm-setting">
               <span className="cm-setting-label">{t("Model")}</span>
-              <input className="cm-input" value={ai.anthropicModel} onChange={(e) => set({ anthropicModel: e.target.value.trim() })} />
+              <input className="cm-input" list="cm-anthropic-models" value={ai.anthropicModel} onChange={(e) => set({ anthropicModel: e.target.value.trim() })} />
+              <datalist id="cm-anthropic-models">
+                {SUGGESTED_ANTHROPIC_MODELS.map((m) => (
+                  <option key={m} value={m} />
+                ))}
+              </datalist>
             </label>
             <label className="cm-setting">
               <span className="cm-setting-label">{t("API key")}</span>

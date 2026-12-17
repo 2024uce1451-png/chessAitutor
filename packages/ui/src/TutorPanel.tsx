@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AUDIENCES, buildFacts, builtinExplanation, builtinSpeaks, createProvider, explainWithModel, localizeExplanation, type Explanation, type ExplanationAudience, type FactLine } from "@chessmind/ai";
+import { AUDIENCES, ProviderError, isOllamaCloudModel, listOllamaModels, buildFacts, builtinExplanation, builtinSpeaks, createProvider, explainWithModel, localizeExplanation, type Explanation, type ExplanationAudience, type FactLine } from "@chessmind/ai";
 import { searchToDepth, type AnalysisLine, type EngineProvider } from "@chessmind/engine";
 import { coachLanguage, providerConfig } from "./aiPrefs";
 import { tKey, tk } from "./i18n";
@@ -83,9 +83,21 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
         let exp: Explanation;
         if (!cfg) exp = builtinExplanation(req);
         else {
-          const provider = createProvider(cfg);
-          setBusy(t("{provider}: {model} is writing…", { provider: provider.label, model: provider.model }));
-          exp = await explainWithModel(provider, req, ctl.signal);
+          const run = (c: typeof cfg) => {
+            const provider = createProvider(c);
+            setBusy(t("{provider}: {model} is writing…", { provider: provider.label, model: provider.model }));
+            return explainWithModel(provider, req, ctl.signal);
+          };
+          try {
+            exp = await run(cfg);
+          } catch (e) {
+            // The chosen Ollama model is not installed (e.g. qwen3:8b chosen, qwen2.5:7b pulled): switch to one that is and retry once.
+            if (!(cfg.kind === "ollama" && e instanceof ProviderError && e.kind === "model")) throw e;
+            const installed = (await listOllamaModels(ai.ollamaUrl, ctl.signal)).filter((n) => !isOllamaCloudModel(n));
+            if (!installed[0]) throw e;
+            wb.setAi({ ...ai, ollamaModel: installed[0] });
+            exp = await run({ ...cfg, model: installed[0] });
+          }
         }
         if (ctl.signal.aborted) return;
         exp = localizeExplanation(exp, lang);
@@ -94,8 +106,9 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
       } catch (e) {
         if (!ctl.signal.aborted) {
           const msg = e instanceof Error ? e.message : String(e);
+          // Providers turn failures into plain words (ProviderError); the common Ollama one is shown translated.
           setError(
-            /Failed to fetch|NetworkError|Load failed/i.test(msg) && ai.provider === "ollama"
+            e instanceof ProviderError && e.kind === "unreachable" && ai.provider === "ollama" && wb.uiLang !== "en"
               ? t("Could not reach Ollama at {url}. Is it running, and does OLLAMA_ORIGINS allow this site? See Settings → AI coach.", { url: ai.ollamaUrl })
               : msg,
           );
@@ -107,7 +120,7 @@ export function TutorPanel({ engine, fen, history, lastMove, gameOver, onBusy }:
         }
       }
     },
-    [engine, fen, history, lastMove, gameOver, ai, lang, question, onBusy, t],
+    [engine, fen, history, lastMove, gameOver, ai, wb, lang, question, onBusy, t],
   );
 
   const cancel = () => {
