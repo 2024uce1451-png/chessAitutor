@@ -12,7 +12,9 @@ import {
   type GameReview,
   type MoveClass,
 } from "@chessmind/analysis";
+import { buildFacts, builtinExplanation, type Explanation, type ExplanationAudience } from "@chessmind/ai";
 import { Board, type BoardArrow } from "../Board";
+import { t } from "../i18n";
 import { EvalGraph } from "../EvalGraph";
 import { useWorkbench } from "../workbench";
 
@@ -59,6 +61,31 @@ function heatOverlay(fen: string, heat: Heat): Partial<Record<Square, { color: s
     for (const m of mobilityMap(fen)) out[m.square as Square] = { color: `rgba(40, 160, 90, ${Math.min(0.6, 0.06 * m.moves + 0.1)})`, label: `${m.moves} legal moves` };
   }
   return out;
+}
+
+/**
+ * The "why" for one reviewed move, from the review's own engine results (no
+ * new search): the facts are built from the stored lines before and after the
+ * move, and the built-in explainer words them for the chosen audience.
+ */
+export function moveLesson(review: GameReview, ply: number, audience: ExplanationAudience): Explanation | null {
+  const m = review.moves[ply - 1];
+  const before = review.positions[ply - 1];
+  const after = review.positions[ply];
+  if (!m || !before || !before.lines.length) return null;
+  const toLines = (p: typeof before) => p.lines.filter((l) => l.pv.length && !l.scoreWhite.bound).map((l) => ({ pv: l.pv, depth: p.depth, scoreWhite: l.scoreWhite, ...(l.wdlWhite ? { wdlWhite: l.wdlWhite } : {}) }));
+  try {
+    const sheet = buildFacts({
+      fen: before.fen,
+      engineName: review.engine,
+      lines: toLines(before),
+      move: m.uci,
+      ...(after && !after.terminal && after.lines.length ? { afterLines: toLines(after) } : {}),
+    });
+    return builtinExplanation({ sheet, audience, language: "en", focus: "move" });
+  } catch {
+    return null;
+  }
 }
 
 /** Game review: whole-game engine pass, move classes, accuracy, critical moments and heatmaps. */
@@ -122,6 +149,9 @@ export function ReviewView() {
   const move = review?.moves[ply - 1];
   const nextMove = review?.moves[ply];
   const store = useMemo(() => (review ? storeFrom(review) : {}), [review]);
+  const beginner = wb.level === "beginner";
+  const lang = wb.uiLang;
+  const lesson = useMemo(() => (review && ply > 0 ? moveLesson(review, ply, beginner ? "beginner" : wb.ai.audience) : null), [review, ply, beginner, wb.ai.audience]);
 
   const start = useCallback(async () => {
     if (!engine || !source) return;
@@ -290,11 +320,11 @@ export function ReviewView() {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
+                    {!beginner && <tr>
                       <th scope="row">Accuracy</th>
                       <td><strong>{review.accuracy.w === null ? "–" : review.accuracy.w.toFixed(1)}</strong></td>
                       <td><strong>{review.accuracy.b === null ? "–" : review.accuracy.b.toFixed(1)}</strong></td>
-                    </tr>
+                    </tr>}
                     {CLASSES.map((c) => (
                       <tr key={c} title={CLASS_INFO[c].rule}>
                         <th scope="row"><span className={`cm-cls cm-cls-${c}`}>{CLASS_INFO[c].symbol || "·"}</span> {CLASS_INFO[c].label}</th>
@@ -304,7 +334,8 @@ export function ReviewView() {
                     ))}
                   </tbody>
                 </table>
-                <p className="cm-muted cm-small">
+                {beginner && <p className="cm-small">{t(lang, "simple.reviewHint")}</p>}
+                <p className="cm-muted cm-small" hidden={beginner}>
                   {review.engine}, depth {review.depth}. Expected score comes from the engine's win/draw/loss output. Classes: best = engine's first choice; otherwise under 2 points lost is excellent, 2–5 good, 5–10 inaccuracy, 10–20 mistake, 20+ blunder. Accuracy uses the published Lichess curve on those losses. These are engine judgements at a fixed depth, not a verdict on how humans should play.
                 </p>
                 <div className="cm-toolbar">
@@ -333,8 +364,15 @@ export function ReviewView() {
                         {Math.ceil(p / 2)}
                         {m.color === "w" ? "." : "…"} {m.san}
                       </button>{" "}
-                      <span className={`cm-cls cm-cls-${m.cls}`}>{CLASS_INFO[m.cls].label}</span>: {pct(m.before)} → {pct(m.after)} for {m.color === "w" ? "White" : "Black"}
-                      {m.bestUci && <>. Engine preferred {bestSan(m)}</>}
+                      <span className={`cm-cls cm-cls-${m.cls}`}>{CLASS_INFO[m.cls].label}</span>
+                      {beginner ? (
+                        m.bestUci && <>. {t(lang, "simple.better", { move: bestSan(m) ?? "" })}</>
+                      ) : (
+                        <>
+                          : {pct(m.before)} → {pct(m.after)} for {m.color === "w" ? "White" : "Black"}
+                          {m.bestUci && <>. Engine preferred {bestSan(m)}</>}
+                        </>
+                      )}
                     </li>
                   );
                 })}
@@ -348,12 +386,29 @@ export function ReviewView() {
                 {Math.ceil(move.ply / 2)}
                 {move.color === "w" ? "." : "…"} {move.san} <span className={`cm-cls cm-cls-${move.cls}`}>{CLASS_INFO[move.cls].symbol} {CLASS_INFO[move.cls].label}</span>
               </h2>
-              <p className="cm-small">
+              {beginner && <p className="cm-small">{move.bestUci ? t(lang, "simple.better", { move: bestSan(move) ?? "" }) : t(lang, "simple.wasBest")}</p>}
+              {lesson && (
+                <details className="cm-lesson" open={beginner}>
+                  <summary>{t(lang, "simple.why")}</summary>
+                  <p className="cm-habit">
+                    <strong>{t(lang, "simple.habit")}</strong>
+                    {lesson.habit.text}
+                  </p>
+                  <p><strong>{lesson.summary}</strong></p>
+                  <ul className="cm-small">
+                    {lesson.claims.map((c, i) => (
+                      <li key={i}>{c.text}</li>
+                    ))}
+                  </ul>
+                  <p className="cm-muted cm-small">From the review's engine results ({review!.engine}, depth {review!.depth}) and the rules of chess; nothing here is guessed.</p>
+                </details>
+              )}
+              <p className="cm-small" hidden={beginner}>
                 {move.color === "w" ? "White" : "Black"}'s expected score: {pct(move.before)} before (with best play), {pct(move.after)} after this move
                 {move.loss >= 0.005 ? `, a loss of ${Math.round(move.loss * 100)} points` : ""}.
                 {move.bestUci ? ` The engine preferred ${bestSan(move)}.` : move.cls === "only" ? " Every other move was much worse." : " This was the engine's first choice."}
               </p>
-              <p className="cm-muted cm-small">{CLASS_INFO[move.cls].rule}.</p>
+              <p className="cm-muted cm-small" hidden={beginner}>{CLASS_INFO[move.cls].rule}.</p>
             </div>
           )}
 

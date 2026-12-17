@@ -3,7 +3,7 @@ import type { FactSheet } from "./facts";
 export type ExplanationAudience = "beginner" | "club" | "advanced" | "master";
 
 export const AUDIENCES: { id: ExplanationAudience; label: string; guide: string }[] = [
-  { id: "beginner", label: "Beginner", guide: "The reader knows how the pieces move but little else. Use plain words, explain any chess term you use (fork, pin, development), and focus on one or two ideas." },
+  { id: "beginner", label: "Beginner", guide: "The reader knows how the pieces move but little else. Use plain words, explain any chess term you use (fork, pin, development), and focus on one or two ideas. Do not quote evaluation numbers or percentages; use the 'In plain words' facts instead. Name only the first move of a line, and say why it helps (what it attacks, defends or wins)." },
   { id: "club", label: "Club player", guide: "The reader is a club player. Name tactical motifs and plans, keep it practical." },
   { id: "advanced", label: "Advanced", guide: "The reader is a strong tournament player. Be concise and concrete; compare the candidate lines." },
   { id: "master", label: "Master", guide: "The reader is a titled player. Be terse and precise; focus on the critical differences between lines." },

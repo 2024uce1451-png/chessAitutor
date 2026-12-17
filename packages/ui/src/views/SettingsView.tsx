@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { EngineSettingsPanel } from "../EngineSettingsPanel";
 import { BOARD_THEMES, type BoardPrefs } from "../boardPrefs";
-import { UI_LANGS } from "../i18n";
+import { UI_LANGS, t } from "../i18n";
+import { SKILL_LEVELS } from "../level";
 import { useWorkbench } from "../workbench";
 import { BenchmarkPanel } from "./BenchmarkPanel";
 import { AiSettingsPanel } from "./AiSettingsPanel";
@@ -12,8 +13,22 @@ export function SettingsView({ platformSettings, children }: { platformSettings?
   const b = wb.board;
   const setB = (patch: Partial<BoardPrefs>) => wb.setBoard({ ...b, ...patch });
   const choice = wb.engines.find((e) => e.id === wb.engineId);
+  const lang = wb.uiLang;
   return (
     <div className="cm-view cm-narrow">
+      <section className="cm-panel">
+        <h2>{t(lang, "level.title")}</h2>
+        <div className="cm-level-pick" role="radiogroup" aria-label={t(lang, "level.title")}>
+          {SKILL_LEVELS.map((l) => (
+            <button key={l} type="button" role="radio" aria-checked={wb.level === l} className={wb.level === l ? "cm-on" : ""} onClick={() => wb.setLevel(l)}>
+              <strong>{t(lang, `level.${l}`)}</strong>
+              <span className="cm-small">{t(lang, `level.${l}.desc`)}</span>
+            </button>
+          ))}
+        </div>
+        <p className="cm-muted cm-small">{t(lang, "level.hint")}</p>
+        <button type="button" onClick={() => wb.setTourOpen(true)}>{t(lang, "tour.restart")}</button>
+      </section>
       <section className="cm-panel">
         <h2>Engine</h2>
         {wb.engines.length > 1 && (

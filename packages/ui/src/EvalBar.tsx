@@ -1,4 +1,5 @@
-import { expectedScoreWhite, formatScore, type AnalysisLine } from "@chessmind/engine";
+import { evalVerdict, expectedScoreWhite, formatScore, type AnalysisLine } from "@chessmind/engine";
+import { verdictLabel } from "./i18n";
 import type { Color } from "@chessmind/core";
 
 /**
@@ -6,7 +7,8 @@ import type { Color } from "@chessmind/core";
  * with WDL it shows White's expected score (win + draw/2); without WDL it maps
  * the centipawn score through a fixed display curve. No data → neutral + "—".
  */
-export function EvalBar({ line, orientation = "w" }: { line?: AnalysisLine; orientation?: Color }) {
+/** With `simple`, the number on the bar is hidden and its label is the verdict in words. */
+export function EvalBar({ line, orientation = "w", simple = false, lang = "en" }: { line?: AnalysisLine; orientation?: Color; simple?: boolean; lang?: string }) {
   let whiteShare = 0.5;
   let text = "—";
   let title = "No engine evaluation yet";
@@ -19,6 +21,10 @@ export function EvalBar({ line, orientation = "w" }: { line?: AnalysisLine; orie
       title = `Engine: ${text} · W/D/L ${(win / 10).toFixed(1)}% / ${(draw / 10).toFixed(1)}% / ${(loss / 10).toFixed(1)}% (White) · depth ${line.depth}`;
     } else {
       title = `Engine: ${text} · depth ${line.depth}`;
+    }
+    if (simple) {
+      title = verdictLabel(lang, evalVerdict(s, line.wdlWhite));
+      text = "";
     }
   }
   const pct = Math.round(whiteShare * 1000) / 10;

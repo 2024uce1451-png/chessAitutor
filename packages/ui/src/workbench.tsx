@@ -16,6 +16,7 @@ import {
 import type { ChessMindDb } from "@chessmind/storage";
 import { DEFAULT_BOARD_PREFS, parseBoardPrefs, type BoardPrefs } from "./boardPrefs";
 import { DEFAULT_AI_PREFS, parseAiPrefs, type AiPrefs } from "./aiPrefs";
+import { LEVEL_AUDIENCE, parseLevel, parseTourState, type SkillLevel } from "./level";
 
 /** An engine the user can pick. Platforms register the ones they can run. */
 export interface EngineChoice {
@@ -75,6 +76,13 @@ export interface Workbench {
   /** Interface language (menus); see i18n.ts. */
   uiLang: string;
   setUiLang: (l: string) => void;
+  /** Beginner / intermediate / advanced: how much engine detail to show (see level.ts). */
+  level: SkillLevel;
+  /** Sets the level and the coach's matching explanation style. */
+  setLevel: (l: SkillLevel) => void;
+  /** Whether the guided tour is showing. */
+  tourOpen: boolean;
+  setTourOpen: (open: boolean) => void;
   view: ViewId;
   setView: (v: ViewId) => void;
   message: string;
@@ -112,6 +120,8 @@ const ENGINE_KEY = "chessmind.engineId.v1";
 const BOARD_KEY = "chessmind.board.v1";
 const AI_KEY = "chessmind.ai.v1";
 const LANG_KEY = "chessmind.lang.v1";
+const LEVEL_KEY = "chessmind.level.v1";
+const TOUR_KEY = "chessmind.tour.v1";
 
 export interface WorkbenchProviderProps {
   /** Opens the local database (platform-specific). */
@@ -151,6 +161,9 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
   const [board, setBoardState] = useState<BoardPrefs>(() => loadLocal(BOARD_KEY, parseBoardPrefs, DEFAULT_BOARD_PREFS));
   const [ai, setAiState] = useState<AiPrefs>(() => loadLocal(AI_KEY, parseAiPrefs, DEFAULT_AI_PREFS));
   const [uiLang, setUiLangState] = useState<string>(() => loadLocal(LANG_KEY, (v) => (typeof v === "string" && /^[a-z]{2}$/.test(v) ? v : "en"), "en"));
+  const [level, setLevelState] = useState<SkillLevel>(() => loadLocal(LEVEL_KEY, parseLevel, "intermediate"));
+  // First visit: the tour opens by itself once; finishing or skipping it marks it done.
+  const [tourOpen, setTourOpenState] = useState<boolean>(() => loadLocal(TOUR_KEY, parseTourState, "new") === "new");
   const [view, setView] = useState<ViewId>("analyse");
   const [message, setMessage] = useState("");
   const hardwareThreads = typeof navigator !== "undefined" ? navigator.hardwareConcurrency || 1 : 1;
@@ -170,6 +183,19 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
   const setAi = useCallback((p: AiPrefs) => {
     setAiState(p);
     saveLocal(AI_KEY, p);
+  }, []);
+  const setLevel = useCallback((l: SkillLevel) => {
+    setLevelState(l);
+    saveLocal(LEVEL_KEY, l);
+    setAiState((a) => {
+      const next = { ...a, audience: LEVEL_AUDIENCE[l] };
+      saveLocal(AI_KEY, next);
+      return next;
+    });
+  }, []);
+  const setTourOpen = useCallback((open: boolean) => {
+    setTourOpenState(open);
+    if (!open) saveLocal(TOUR_KEY, "done");
   }, []);
   useEffect(() => saveLocal(SETTINGS_KEY, settings), [settings]);
 
@@ -325,6 +351,10 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
     setAi,
     uiLang,
     setUiLang,
+    level,
+    setLevel,
+    tourOpen,
+    setTourOpen,
     view,
     setView,
     message,

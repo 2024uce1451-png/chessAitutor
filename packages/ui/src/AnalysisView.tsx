@@ -54,6 +54,7 @@ const ARROW_COLORS = ["#15781b", "#1d6bd6", "#8a4baf", "#b56a00", "#6b6b6b"];
 /** The analysis board: game tree, engine lines, evaluation graph, annotations and PGN/FEN. */
 export function AnalysisView() {
   const wb = useWorkbench();
+  const beginner = wb.level === "beginner";
   const {
     engine,
     settings,
@@ -264,7 +265,7 @@ export function AnalysisView() {
       <div className="cm-main">
         <section className="cm-board-col" aria-label="Board">
           <div className="cm-board-row">
-            <EvalBar line={snapshot?.fen === fen ? snapshot.lines[0] : undefined} orientation={orientation} />
+            <EvalBar line={snapshot?.fen === fen ? snapshot.lines[0] : undefined} orientation={orientation} simple={beginner} lang={wb.uiLang} />
             <Board
               fen={fen}
               orientation={orientation}
@@ -343,7 +344,7 @@ export function AnalysisView() {
             {status.isGameOver ? (
               <p className="cm-muted">Game over. Nothing to analyse.</p>
             ) : enabled ? (
-              <EngineLines snapshot={snapshot?.fen === fen ? snapshot : null} onPlayMove={(uci) => onMove(uci)} />
+              <EngineLines snapshot={snapshot?.fen === fen ? snapshot : null} onPlayMove={(uci) => onMove(uci)} simple={beginner} lang={wb.uiLang} />
             ) : (
               <p className="cm-muted">Analysis paused.</p>
             )}

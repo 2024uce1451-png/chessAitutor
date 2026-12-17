@@ -9,6 +9,7 @@ import { PlayView } from "./views/PlayView";
 import { CoachView } from "./views/CoachView";
 import { t } from "./i18n";
 import { SettingsView } from "./views/SettingsView";
+import { GuidedTour } from "./GuidedTour";
 import { WorkbenchProvider, useWorkbench, type EngineChoice, type ViewId } from "./workbench";
 
 export interface ChessMindAppProps {
@@ -68,6 +69,7 @@ function Shell({ platformSettings }: { platformSettings?: ReactNode }) {
             <button
               key={v.id}
               type="button"
+              data-tour={v.id}
               className={v.id === current.id ? "cm-on" : ""}
               aria-current={v.id === current.id ? "page" : undefined}
               onClick={() => wb.setView(v.id)}
@@ -76,6 +78,11 @@ function Shell({ platformSettings }: { platformSettings?: ReactNode }) {
             </button>
           ))}
         </nav>
+        {!wb.tourOpen && (
+          <button type="button" className="cm-linkish cm-small" onClick={() => wb.setTourOpen(true)} title={t(wb.uiLang, "tour.restart")}>
+            {t(wb.uiLang, "tour.open")}
+          </button>
+        )}
         <span className="cm-muted cm-small cm-engine-status">
           {wb.platformLabel} · {wb.engineStatus}
         </span>
@@ -93,6 +100,7 @@ function Shell({ platformSettings }: { platformSettings?: ReactNode }) {
         </div>
         {!KEEP_MOUNTED.has(current.id) && current.render()}
       </main>
+      {wb.tourOpen && <GuidedTour />}
     </div>
   );
 }
