@@ -92,7 +92,7 @@ body { margin: 0; background: var(--cm-bg); color: var(--cm-text); font-family: 
 @media (max-width: 900px) { .cm-main { grid-template-columns: 1fr; } }
 .cm-board-row { display: flex; gap: 8px; }
 .cm-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.cm-toolbar button, .cm-panel button:not(.cm-move):not(.cm-linkish) { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--cm-border); background: var(--cm-panel); color: var(--cm-text); cursor: pointer; font: inherit; font-size: 14px; }
+.cm-toolbar button, .cm-panel button:not(.cm-move):not(.cm-tmove):not(.cm-linkish) { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--cm-border); background: var(--cm-panel); color: var(--cm-text); cursor: pointer; font: inherit; font-size: 14px; }
 .cm-toolbar button:disabled { opacity: .45; cursor: default; }
 button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--cm-focus); outline-offset: 1px; }
 .cm-status { min-height: 1.5em; font-size: 15px; }
@@ -106,3 +106,23 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-
 .cm-fen { display: block; margin-top: 8px; font-size: 12px; word-break: break-all; color: var(--cm-muted); }
 .cm-small { font-size: 12px; }
 .cm-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* Move tree and annotations */
+.cm-movetree { max-height: 320px; overflow-y: auto; font-size: 14px; line-height: 1.7; }
+.cm-mainrun { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2px; }
+.cm-variations { margin: 2px 0 4px 10px; padding-left: 8px; border-left: 2px solid var(--cm-border); font-size: 13px; }
+.cm-variation { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2px; color: var(--cm-muted); }
+.cm-subvar { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 0; }
+.cm-tmove { background: none; line-height: 1.5; border: 0; padding: 0 4px; font: inherit; color: var(--cm-text); cursor: pointer; border-radius: 3px; }
+.cm-variation .cm-tmove { color: inherit; }
+.cm-tmove:hover { background: var(--cm-border); }
+.cm-tnum { color: var(--cm-muted); margin-right: 3px; }
+.cm-current .cm-tnum { color: inherit; }
+.cm-nag { margin-left: 1px; font-weight: 700; }
+.cm-comment { color: var(--cm-pos); font-style: italic; padding: 0 4px; }
+.cm-annot { display: flex; flex-direction: column; gap: 6px; }
+.cm-nags { display: flex; flex-wrap: wrap; gap: 4px; }
+.cm-panel .cm-nagbtn { min-width: 34px; padding: 3px 6px !important; font-weight: 700; }
+.cm-panel .cm-nagbtn.cm-on { background: var(--cm-focus); color: #fff; border-color: var(--cm-focus); }
+.cm-annot .cm-toolbar { margin-top: 2px; }
+.cm-panel button:disabled { opacity: .45; cursor: default; }

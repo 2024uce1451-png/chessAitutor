@@ -30,14 +30,15 @@ think about the position.*
 
 ## M1: Analysis workbench
 
-- Game tree: variations, comments, NAGs; PGN with variations
-- Evaluation graph across the game (from stored engine snapshots only)
-- Engine settings panel: threads, hash, MultiPV, depth/time, engine choice
-- Full-strength web engine option (multi-threaded with COOP/COEP; large-net download with progress)
-- Native Stockfish manager for desktop: detect CPU features, download the official build, verify checksum
-- About/licences screen (see LICENSING.md)
-- Engine benchmark harness (fixed suite: nodes/s, time-to-depth, solve rate) using `EngineRegistry`
-- Board settings: themes, coordinates, animation, piece sets, high-contrast mode
+- [x] Game tree: variations, comments, NAGs; PGN with variations (import,
+      export, promote / make main line / delete, undo)
+- [ ] Evaluation graph across the game (from stored engine snapshots only)
+- [ ] Engine settings panel: threads, hash, MultiPV, depth/time, engine choice
+- [ ] Full-strength web engine option (multi-threaded with COOP/COEP; large-net download with progress)
+- [ ] Native Stockfish manager for desktop: detect CPU features, download the official build, verify checksum
+- [ ] About/licences screen (see LICENSING.md)
+- [ ] Engine benchmark harness (fixed suite: nodes/s, time-to-depth, solve rate) using `EngineRegistry`
+- [ ] Board settings: themes, coordinates, animation, piece sets, high-contrast mode
 
 ## M2: Local library
 

@@ -1,23 +1,33 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
+  ROOT_ID,
   START_FEN,
-  exportPgn,
-  fenAt,
+  addMove,
+  deleteFrom,
+  exportPgnTree,
+  fenAtNode,
   importFen,
-  importPgn,
-  newGame,
+  importPgnTree,
+  lineFrom,
+  mainline,
+  makeMainline,
+  movesTo,
+  newTree,
   parseUciMove,
-  playMove,
-  statusAt,
+  promoteVariation,
+  setComment,
+  statusAtNode,
+  toggleNag,
   type Color,
-  type GameRecord,
+  type GameTree,
   type MoveInput,
 } from "@chessmind/core";
 import type { EngineProvider } from "@chessmind/engine";
 import { Board, type BoardArrow } from "./Board";
 import { EvalBar } from "./EvalBar";
 import { EngineLines } from "./EngineLines";
-import { MoveList } from "./MoveList";
+import { MoveTree } from "./MoveTree";
+import { AnnotationPanel } from "./AnnotationPanel";
 import { useEngineAnalysis } from "./useEngineAnalysis";
 
 export interface AnalysisAppProps {
@@ -35,8 +45,14 @@ const DEPTH_CHOICES = [
 ];
 
 export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
-  const [game, setGame] = useState<GameRecord>(() => newGame());
-  const [ply, setPly] = useState(0);
+  // The tree and the selected node change together, so they live in one state value.
+  // `past` is the undo history for edits to the tree (not for navigation).
+  const [state, setState] = useState<{ tree: GameTree; nodeId: string; past: GameTree[] }>(() => ({
+    tree: newTree(),
+    nodeId: ROOT_ID,
+    past: [],
+  }));
+  const { tree, nodeId, past } = state;
   const [orientation, setOrientation] = useState<Color>("w");
   const [engine, setEngine] = useState<EngineProvider | null>(null);
   const [engineStatus, setEngineStatus] = useState<string>("Loading engine…");
@@ -71,11 +87,12 @@ export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
     };
   }, [createEngine]);
 
-  const fen = fenAt(game, ply);
-  const status = useMemo(() => statusAt(game, ply), [game, ply]);
+  const fen = fenAtNode(tree, nodeId);
+  const status = useMemo(() => statusAtNode(tree, nodeId), [tree, nodeId]);
+  const pathMoves = useMemo(() => movesTo(tree, nodeId), [tree, nodeId]);
   const history = useMemo(
-    () => ({ startFen: game.initialFen, moves: game.moves.slice(0, ply).map((m) => m.uci) }),
-    [game, ply],
+    () => ({ startFen: tree.initialFen, moves: pathMoves.map((m) => m.uci) }),
+    [tree.initialFen, pathMoves],
   );
   const { snapshot, error } = useEngineAnalysis(engine, fen, history, {
     enabled: enabled && !status.isGameOver,
@@ -83,7 +100,7 @@ export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
     ...(depth ? { depth } : {}),
   });
 
-  const lastMove = ply > 0 ? game.moves[ply - 1] : undefined;
+  const lastMove = tree.nodes[nodeId]?.move;
 
   const arrows: BoardArrow[] = useMemo(() => {
     if (!showArrows || !snapshot || snapshot.fen !== fen) return [];
@@ -93,51 +110,94 @@ export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
     });
   }, [showArrows, snapshot, fen]);
 
+  /** Applies an edit to the tree, remembering the old tree for undo. */
+  const edit = useCallback((next: GameTree, nextNode: string) => {
+    setState((cur) => ({
+      tree: next,
+      nodeId: nextNode,
+      past: next === cur.tree ? cur.past : [...cur.past.slice(-99), cur.tree],
+    }));
+  }, []);
+
   const onMove = useCallback(
     (mv: MoveInput | string) => {
-      const r = playMove(game, ply, mv);
+      const r = addMove(tree, nodeId, mv);
       if (!r) {
         setMessage("Illegal move.");
         return false;
       }
-      setGame(r.game);
-      setPly(r.ply);
-      setMessage(`${r.move.color === "w" ? "White" : "Black"} played ${r.move.san}.`);
+      edit(r.tree, r.nodeId);
+      const isVariation = !r.existing && tree.nodes[nodeId]!.children.length > 0;
+      setMessage(`${r.move.color === "w" ? "White" : "Black"} played ${r.move.san}${isVariation ? " (new variation)" : ""}.`);
       return true;
     },
-    [game, ply],
+    [tree, nodeId, edit],
   );
 
-  const goto = useCallback((p: number) => setPly(Math.max(0, Math.min(game.moves.length, p))), [game.moves.length]);
+  const select = useCallback((id: string) => setState((cur) => (cur.tree.nodes[id] ? { ...cur, nodeId: id } : cur)), []);
+  const node = tree.nodes[nodeId]!;
+  const parentId = node.parentId;
+  const siblings = parentId ? tree.nodes[parentId]!.children : [nodeId];
+  const sibIdx = siblings.indexOf(nodeId);
+  const lineEnd = useMemo(() => lineFrom(tree, nodeId).at(-1) ?? nodeId, [tree, nodeId]);
+
+  const undo = useCallback(() => {
+    setState((cur) => {
+      const prev = cur.past[cur.past.length - 1];
+      if (!prev) return cur;
+      return { tree: prev, nodeId: prev.nodes[cur.nodeId] ? cur.nodeId : ROOT_ID, past: cur.past.slice(0, -1) };
+    });
+    setMessage("");
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (t && (t.closest(".cm-board") || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName))) return;
-      if (e.key === "ArrowLeft") goto(ply - 1);
-      else if (e.key === "ArrowRight") goto(ply + 1);
-      else if (e.key === "Home") goto(0);
-      else if (e.key === "End") goto(game.moves.length);
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") undo();
+      else if (e.ctrlKey || e.metaKey || e.altKey) return;
+      else if (e.key === "ArrowLeft") parentId && select(parentId);
+      else if (e.key === "ArrowRight") node.children[0] && select(node.children[0]);
+      else if (e.key === "ArrowUp") sibIdx > 0 && select(siblings[sibIdx - 1]!);
+      else if (e.key === "ArrowDown") sibIdx < siblings.length - 1 && select(siblings[sibIdx + 1]!);
+      else if (e.key === "Home") select(ROOT_ID);
+      else if (e.key === "End") select(lineEnd);
       else if (e.key === "f") setOrientation((o) => (o === "w" ? "b" : "w"));
       else return;
       e.preventDefault();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [goto, ply, game.moves.length]);
+  }, [select, undo, parentId, node, siblings, sibIdx, lineEnd]);
+
+  // Keep the selected move visible in the move list.
+  useEffect(() => {
+    document.querySelector(`.cm-movetree [data-node="${nodeId}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [nodeId]);
 
   const doImport = () => {
     const text = importText.trim();
     if (!text) return;
     const looksLikeFen = /^[rnbqkpRNBQKP1-8]+(\/[rnbqkpRNBQKP1-8]+){7}\s/.test(text);
-    const r = looksLikeFen ? importFen(text) : importPgn(text);
+    if (looksLikeFen) {
+      const r = importFen(text);
+      if (!r.ok) {
+        setMessage(`Import failed: ${r.error}`);
+        return;
+      }
+      edit(newTree(r.game.initialFen), ROOT_ID);
+      setMessage("Position loaded from FEN.");
+      return;
+    }
+    const r = importPgnTree(text);
     if (!r.ok) {
       setMessage(`Import failed: ${r.error}`);
       return;
     }
-    setGame(r.game);
-    setPly(looksLikeFen ? 0 : r.game.moves.length);
-    setMessage(looksLikeFen ? "Position loaded from FEN." : `Game loaded: ${r.game.moves.length} plies.`);
+    const main = mainline(r.tree);
+    const variations = Object.keys(r.tree.nodes).length - 1 - main.length;
+    edit(r.tree, main.at(-1) ?? ROOT_ID);
+    setMessage(`Game loaded: ${main.length} plies${variations ? `, ${variations} more in variations` : ""}.`);
   };
 
   const copy = async (text: string, what: string) => {
@@ -151,7 +211,7 @@ export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
   };
 
   const download = () => {
-    const blob = new Blob([exportPgn(game)], { type: "application/x-chess-pgn" });
+    const blob = new Blob([exportPgnTree(tree)], { type: "application/x-chess-pgn" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -191,21 +251,21 @@ export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
             />
           </div>
           <div className="cm-toolbar" role="toolbar" aria-label="Navigation">
-            <button type="button" onClick={() => goto(0)} aria-label="First position" disabled={ply === 0}>⏮</button>
-            <button type="button" onClick={() => goto(ply - 1)} aria-label="Previous move" disabled={ply === 0}>◀</button>
-            <button type="button" onClick={() => goto(ply + 1)} aria-label="Next move" disabled={ply >= game.moves.length}>▶</button>
-            <button type="button" onClick={() => goto(game.moves.length)} aria-label="Last position" disabled={ply >= game.moves.length}>⏭</button>
+            <button type="button" onClick={() => select(ROOT_ID)} aria-label="First position" disabled={!parentId}>⏮</button>
+            <button type="button" onClick={() => parentId && select(parentId)} aria-label="Previous move" disabled={!parentId}>◀</button>
+            <button type="button" onClick={() => node.children[0] && select(node.children[0])} aria-label="Next move" disabled={!node.children.length}>▶</button>
+            <button type="button" onClick={() => select(lineEnd)} aria-label="End of this line" disabled={lineEnd === nodeId}>⏭</button>
             <button type="button" onClick={() => setOrientation((o) => (o === "w" ? "b" : "w"))}>Flip</button>
             <button
               type="button"
               onClick={() => {
-                setGame(newGame(START_FEN));
-                setPly(0);
+                edit(newTree(START_FEN), ROOT_ID);
                 setMessage("New game.");
               }}
             >
               New game
             </button>
+            <button type="button" onClick={undo} disabled={!past.length} title="Undo (Ctrl+Z)">Undo</button>
           </div>
           <p className="cm-status" role="status" aria-live="polite">
             {statusText} {message}
@@ -250,7 +310,33 @@ export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
 
           <div className="cm-panel">
             <h2>Moves</h2>
-            <MoveList game={game} ply={ply} onSelectPly={goto} />
+            <MoveTree tree={tree} currentId={nodeId} onSelect={select} />
+            <p className="cm-muted cm-small">
+              Playing a different move adds a variation; nothing is overwritten. ← → move along the line, ↑ ↓ switch variation.
+            </p>
+          </div>
+
+          <div className="cm-panel">
+            <h2>Annotate</h2>
+            <AnnotationPanel
+              tree={tree}
+              nodeId={nodeId}
+              onToggleNag={(code) => edit(toggleNag(tree, nodeId, code), nodeId)}
+              onComment={(id, text) =>
+                setState((cur) =>
+                  cur.tree.nodes[id]
+                    ? { ...cur, tree: setComment(cur.tree, id, text), past: [...cur.past.slice(-99), cur.tree] }
+                    : cur,
+                )
+              }
+              onPromote={() => edit(promoteVariation(tree, nodeId), nodeId)}
+              onMakeMainline={() => edit(makeMainline(tree, nodeId), nodeId)}
+              onDelete={() => {
+                const r = deleteFrom(tree, nodeId);
+                edit(r.tree, r.nodeId);
+                setMessage("Deleted. Press Undo to restore.");
+              }}
+            />
           </div>
 
           <div className="cm-panel">
@@ -267,7 +353,7 @@ export function AnalysisApp({ createEngine, platformLabel }: AnalysisAppProps) {
             <div className="cm-toolbar">
               <button type="button" onClick={doImport}>Load</button>
               <button type="button" onClick={() => copy(fen, "FEN")}>Copy FEN</button>
-              <button type="button" onClick={() => copy(exportPgn(game), "PGN")}>Copy PGN</button>
+              <button type="button" onClick={() => copy(exportPgnTree(tree), "PGN")}>Copy PGN</button>
               <button type="button" onClick={download}>Download PGN</button>
             </div>
             <code className="cm-fen" aria-label="Current FEN">{fen}</code>
