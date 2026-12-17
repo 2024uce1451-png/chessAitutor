@@ -70,7 +70,7 @@ Model runs send the positions and the engine facts to the provider you choose;
 with Ollama nothing leaves the machine. A model that fails to answer scores
 zero for that position, so a flaky setup shows up as a low score.
 
-Current built-in baseline: **83.0 / 100** (grounding 100%, motifs 42%, key
+Current built-in baseline: **83.5 / 100** (grounding 100%, motifs 42%, key
 move 100%, no problems in shown text). Its weak spot is strategy and endgame
 ideas (motif coverage 11% and 18%): the built-in explainer only says what the
 rules and the engine report, so a model has to add the "why".

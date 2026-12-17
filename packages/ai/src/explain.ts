@@ -126,6 +126,13 @@ function beginnerExplanation(req: ExplainRequest): Explanation {
     if (top) summary = `${san} was the engine's top choice.`;
     else if (best) summary = `The engine preferred ${firstMoveOf(best)} to ${san}.`;
     else summary = played?.text ?? "";
+    const what = played?.text.match(/; it (.*)\.$/)?.[1];
+    if (what) add([played], `${san} ${what}.`);
+    // How much the move gave away, in words. Same bands as the review's move classes
+    // (packages/analysis THRESHOLDS: 5 / 10 / 20 points of expected score).
+    const cost = by("move:cost");
+    const lost = Number(cost?.text.match(/\((\d+) points\)/)?.[1] ?? 0);
+    if (cost && lost >= 5) add([cost], `By the engine's figures, ${san} ${lost >= 20 ? "is a blunder: it gives away a lot" : lost >= 10 ? "is a mistake: it gives away a fair amount" : "is an inaccuracy: it gives away a little"}.`);
     if (afterPlain) add([afterPlain], `After ${san}: ${plainOf(afterPlain)}.`);
     if (!top && best && bestPlain) add([best, bestPlain], `With ${firstMoveOf(best)} instead: ${plainOf(bestPlain)}.`);
     if (reply) {
