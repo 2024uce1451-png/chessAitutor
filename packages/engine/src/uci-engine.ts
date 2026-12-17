@@ -223,6 +223,11 @@ export class UciEngine implements EngineProvider {
 
   private writeOption(name: string, value: string | number | boolean) {
     const v = String(value);
+    // Button options (e.g. "Clear Hash") take no value.
+    if (this._options.get(name)?.type === "button") {
+      this.send(`setoption name ${name}`);
+      return;
+    }
     this.send(`setoption name ${name} value ${v}`);
     this.optionValues.set(name, v);
   }

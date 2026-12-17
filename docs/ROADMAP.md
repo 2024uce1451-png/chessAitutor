@@ -34,7 +34,9 @@ think about the position.*
       export, promote / make main line / delete, undo)
 - [x] Evaluation graph across the game (from stored engine snapshots only;
       "Analyse line" fills it at a fixed depth)
-- [ ] Engine settings panel: threads, hash, MultiPV, depth/time, engine choice
+- [x] Engine settings panel: threads, hash, MultiPV, depth/time/nodes, clear hash;
+      saved per browser, clamped to what the engine declares
+- [ ] Engine choice (comes with the items below, which add engines to choose from)
 - [ ] Full-strength web engine option (multi-threaded with COOP/COEP; large-net download with progress)
 - [ ] Native Stockfish manager for desktop: detect CPU features, download the official build, verify checksum
 - [ ] About/licences screen (see LICENSING.md)

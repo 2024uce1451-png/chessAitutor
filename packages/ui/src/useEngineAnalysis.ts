@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import type { AnalysisSnapshot, EngineProvider } from "@chessmind/engine";
+import type { AnalysisLimits, AnalysisSnapshot, EngineProvider } from "@chessmind/engine";
 
 export interface AnalysisSettings {
   enabled: boolean;
   multiPv: number;
   /** undefined = infinite */
-  depth?: number;
+  limits?: AnalysisLimits;
+  /** Change this to restart the search, e.g. after engine options changed. */
+  restartKey?: number;
 }
 
 /**
@@ -22,6 +24,9 @@ export function useEngineAnalysis(engine: EngineProvider | null,
   const pending = useRef<AnalysisSnapshot | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const historyKey = history ? `${history.startFen}|${history.moves.join(" ")}` : "";
+  const limitsKey = JSON.stringify(settings.limits ?? null);
+  const limitsRef = useRef(settings.limits);
+  limitsRef.current = settings.limits;
   const historyRef = useRef(history);
   historyRef.current = history;
 
@@ -38,7 +43,7 @@ export function useEngineAnalysis(engine: EngineProvider | null,
         fen,
         ...(historyRef.current ? { history: historyRef.current } : {}),
         multiPv: settings.multiPv,
-        limits: settings.depth ? { depth: settings.depth } : { infinite: true },
+        limits: limitsRef.current ?? { infinite: true },
       },
       (s) => {
         if (s.fen !== fen) return;
@@ -58,7 +63,7 @@ export function useEngineAnalysis(engine: EngineProvider | null,
       pending.current = null;
       handle.stop();
     };
-  }, [engine, fen, historyKey, settings.enabled, settings.multiPv, settings.depth]);
+  }, [engine, fen, historyKey, settings.enabled, settings.multiPv, limitsKey, settings.restartKey]);
 
   return { snapshot, error };
 }
