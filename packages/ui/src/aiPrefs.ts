@@ -11,6 +11,7 @@ export interface AiPrefs {
   anthropicModel: string;
   anthropicKey: string;
   audience: ExplanationAudience;
+  /** Explanation language id, or "auto" to follow the interface language. */
   language: string;
   /** Engine depth for the coach's own searches. */
   depth: number;
@@ -28,7 +29,7 @@ export const DEFAULT_AI_PREFS: AiPrefs = {
   anthropicModel: DEFAULT_ANTHROPIC_MODEL,
   anthropicKey: "",
   audience: "club",
-  language: "en",
+  language: "auto",
   depth: 14,
   speak: false,
 };
@@ -53,7 +54,7 @@ export function parseAiPrefs(raw: unknown): AiPrefs {
     anthropicModel: str("anthropicModel") || d.anthropicModel,
     anthropicKey: str("anthropicKey"),
     audience: AUDIENCES.some((a) => a.id === o.audience) ? (o.audience as ExplanationAudience) : d.audience,
-    language: LANGUAGES.some((l) => l.id === o.language) ? (o.language as string) : d.language,
+    language: o.language === "auto" || LANGUAGES.some((l) => l.id === o.language) ? (o.language as string) : d.language,
     depth: typeof o.depth === "number" && o.depth >= 8 && o.depth <= 30 ? o.depth : d.depth,
     speak: typeof o.speak === "boolean" ? o.speak : d.speak,
   };
@@ -65,4 +66,10 @@ export function providerConfig(p: AiPrefs): ProviderConfig | null {
   if (p.provider === "openai") return { kind: "openai", model: p.openaiModel, baseUrl: p.openaiUrl, apiKey: p.openaiKey };
   if (p.provider === "anthropic") return { kind: "anthropic", model: p.anthropicModel, apiKey: p.anthropicKey };
   return null;
+}
+
+/** The language the coach writes in: the chosen one, or the interface language for "auto". */
+export function coachLanguage(ai: Pick<AiPrefs, "language">, uiLang: string): string {
+  if (ai.language !== "auto") return ai.language;
+  return LANGUAGES.some((l) => l.id === uiLang) ? uiLang : "en";
 }

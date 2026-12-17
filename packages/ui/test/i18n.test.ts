@@ -66,3 +66,13 @@ describe("interface translations", () => {
     expect(makeT("hi").n(1, "{n} game", "{n} games")).toMatch(/1/);
   });
 });
+
+describe("coach language", () => {
+  it("follows the interface by default and keeps an explicit choice", async () => {
+    const { coachLanguage, parseAiPrefs } = await import("../src/aiPrefs");
+    expect(parseAiPrefs("{}").language).toBe("auto");
+    expect(coachLanguage(parseAiPrefs("{}"), "hi")).toBe("hi");
+    expect(coachLanguage(parseAiPrefs('{"language":"en"}'), "hi")).toBe("en");
+    expect(coachLanguage(parseAiPrefs('{"language":"auto"}'), "xx")).toBe("en");
+  });
+});
