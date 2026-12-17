@@ -21,8 +21,8 @@ describe("i18n", () => {
   });
 });
 
-describe("languages not fully translated yet", () => {
-  it("keep their translated menu", () => {
+describe("other languages", () => {
+  it("translate the menu", () => {
     expect(translate("es", "Train")).toBe("Entrenar");
     expect(translate("zh", "Library")).toBe("棋谱库");
   });

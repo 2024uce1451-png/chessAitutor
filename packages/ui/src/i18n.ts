@@ -11,7 +11,12 @@
  * translated: it stays the same in every language.
  */
 import { hi } from "./locales/hi";
-import { PARTIAL } from "./locales/partial";
+import { de } from "./locales/de";
+import { es } from "./locales/es";
+import { fr } from "./locales/fr";
+import { pt } from "./locales/pt";
+import { ru } from "./locales/ru";
+import { zh } from "./locales/zh";
 
 export type Params = Record<string, string | number>;
 
@@ -26,7 +31,7 @@ export const UI_LANGS: { id: string; label: string }[] = [
   { id: "zh", label: "中文" },
 ];
 
-const LOCALES: Record<string, Record<string, string>> = { ...PARTIAL, hi };
+const LOCALES: Record<string, Record<string, string>> = { hi, es, fr, de, pt, ru, zh };
 
 /** Registers (or replaces) a locale; used by locale files loaded later and by tests. */
 export function registerLocale(lang: string, dict: Record<string, string>): void {

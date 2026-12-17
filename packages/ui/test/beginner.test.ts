@@ -29,7 +29,8 @@ describe("interface strings", () => {
   it("fills placeholders and falls back to English per key", () => {
     expect(t("en", "tour.step", { n: 2, total: 6 })).toBe("Step 2 of 6");
     expect(t("hi", "tour.step", { n: 2, total: 6 })).toBe("चरण 2 / 6");
-    expect(t("es", "tour.next")).toBe("Next");
+    expect(t("es", "tour.next")).toBe("Siguiente");
+    expect(t("xx", "tour.next")).toBe("Next");
     expect(t("es", "train")).toBe("Entrenar");
   });
   it("words the engine's verdict in the interface language", () => {

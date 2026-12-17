@@ -47,7 +47,7 @@ describe("interface translations", () => {
     }
   });
 
-  for (const lang of ["hi"]) {
+  for (const lang of ["hi", "es", "fr", "de", "pt", "ru", "zh"]) {
     it(`${lang} translates every interface string`, () => {
       const dict = localeDict(lang)!;
       const missing = [...keys.keys()].filter((k) => !(k in dict));
