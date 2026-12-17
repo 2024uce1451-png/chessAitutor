@@ -133,9 +133,15 @@ think about the position.*
       resign, draw offers (accepted only when level after move 20), save
       and review
 - [x] Voice: AI coach explanations read aloud with the Web Speech API
-- [x] Languages: AI coach explanations in 8 languages; interface menus in
-      the same 8 languages (screens themselves still English)
-- [ ] Full interface translation (needs string extraction across all views)
+- [x] Languages: AI coach explanations in 8 languages (model coaches get a
+      language instruction)
+- [x] Full interface translation: every screen in English, Hindi, Spanish,
+      French, German, Portuguese, Russian and Chinese (`packages/ui/src/locales`,
+      checked by `packages/ui/test/i18n.test.ts`)
+- [x] Built-in coach (no AI model) in Hindi, from the same rule and engine
+      facts (`packages/ai/src/localize.ts`)
+- [ ] Built-in coach templates for the other six languages (they get English
+      from the built-in coach today)
 - [ ] Optional end-to-end-encrypted cloud sync (needs a server and accounts;
       everything is local today, export PGN to move data)
 - [ ] Desktop: API keys in the OS keychain (`safeStorage`), local TTS voices,
