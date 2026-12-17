@@ -46,7 +46,7 @@ can be revisited.
    - ChessMind itself: the public repository at the released tag.
 3. **Credit the authors** in an About screen: the Stockfish developers (AUTHORS
    file), Nathan Rugg (stockfish.js), Colin M.L. Burnett (pieces), Jeff
-   Hlywa (chess.js). *TODO M1: add the About/licences screen.*
+   Hlywa (chess.js). The About screen (`packages/ui/src/views/AboutView.tsx`) does this.
 4. **No extra restrictions.** We can't add terms that limit users' GPL
    rights, such as anti-reverse-engineering clauses, to anything GPL-covered.
 5. **Trademarks.** "Stockfish" is the engine's name. We say "powered by

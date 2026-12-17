@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import { isAllowedUciCommand } from "@chessmind/engine";
 import { NodeProcessTransport } from "@chessmind/engine/node";
 import { resolveEngine } from "./engine-resolver";
+import { StockfishManager } from "./stockfish-manager";
 
 const DEV_URL = process.env.CHESSMIND_DEV_URL;
 const isPackaged = app.isPackaged;
@@ -14,6 +15,62 @@ const enginesDir = isPackaged ? join(process.resourcesPath, "engines") : join(__
 protocol.registerSchemesAsPrivileged([
   { scheme: "app", privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: false } },
 ]);
+
+// ---------------------------------------------------------------- Stockfish manager
+let manager: StockfishManager | null = null;
+let installing = false;
+function getManager(): StockfishManager {
+  manager ??= new StockfishManager({
+    dataDir: app.getPath("userData"),
+    platform: process.platform,
+    arch: process.arch,
+    fetch: (url, init) => net.fetch(String(url), init),
+  });
+  return manager;
+}
+
+ipcMain.handle("stockfish:status", (e) => {
+  if (!senderOk(e)) return null;
+  const m = getManager().installed();
+  return { installed: m, configured: process.env.CHESSMIND_STOCKFISH_PATH ?? null, platform: process.platform, arch: process.arch, installing };
+});
+
+ipcMain.handle("stockfish:latest", async (e) => {
+  if (!senderOk(e)) return { error: "Untrusted sender" };
+  try {
+    const r = await getManager().latest();
+    return "error" in r ? r : { tag: r.tag, asset: r.asset.name, size: r.asset.size };
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : String(err) };
+  }
+});
+
+ipcMain.handle("stockfish:install", async (e) => {
+  if (!senderOk(e)) return { ok: false, error: "Untrusted sender" };
+  if (installing) return { ok: false, error: "An install is already running" };
+  installing = true;
+  const m = new StockfishManager({
+    dataDir: app.getPath("userData"),
+    platform: process.platform,
+    arch: process.arch,
+    fetch: (url, init) => net.fetch(String(url), init),
+    onProgress: (p) => !e.sender.isDestroyed() && e.sender.send("stockfish:progress", p),
+  });
+  try {
+    const inst = await m.install();
+    return { ok: true, installed: inst };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : String(err) };
+  } finally {
+    installing = false;
+  }
+});
+
+ipcMain.handle("stockfish:remove", (e) => {
+  if (!senderOk(e)) return { ok: false };
+  getManager().remove();
+  return { ok: true };
+});
 
 // ---------------------------------------------------------------- engine host
 // One engine process per window, owned by the main process. The renderer can
@@ -40,6 +97,7 @@ ipcMain.handle("engine:start", (e) => {
   engines.get(id)?.terminate();
   const resolved = resolveEngine({
     configuredPath: process.env.CHESSMIND_STOCKFISH_PATH,
+    managedPath: getManager().installed()?.path,
     bundledDir: enginesDir,
     platform: process.platform,
     execPath: process.execPath,

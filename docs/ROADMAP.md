@@ -28,7 +28,7 @@ think about the position.*
 - [x] Tests: 57 (legality, PGN, parser incl. real Stockfish output, engine
       sequencing, real Stockfish integration, desktop engine resolution)
 
-## M1: Analysis workbench
+## M1: Analysis workbench ✅
 
 - [x] Game tree: variations, comments, NAGs; PGN with variations (import,
       export, promote / make main line / delete, undo)
@@ -36,12 +36,19 @@ think about the position.*
       "Analyse line" fills it at a fixed depth)
 - [x] Engine settings panel: threads, hash, MultiPV, depth/time/nodes, clear hash;
       saved per browser, clamped to what the engine declares
-- [ ] Engine choice (comes with the items below, which add engines to choose from)
-- [ ] Full-strength web engine option (multi-threaded with COOP/COEP; large-net download with progress)
-- [ ] Native Stockfish manager for desktop: detect CPU features, download the official build, verify checksum
-- [ ] About/licences screen (see LICENSING.md)
-- [ ] Engine benchmark harness (fixed suite: nodes/s, time-to-depth, solve rate) using `EngineRegistry`
-- [ ] Board settings: themes, coordinates, animation, piece sets, high-contrast mode
+- [x] Engine choice (Settings): Lite multi-threaded / single-threaded on web, native or fallback on desktop
+- [x] Multi-threaded web engine (Stockfish 19 Lite, COOP/COEP via `apps/web/vercel.json`).
+      Not done: the full-network web engine (99 MB WASM): it exceeds Vercel's
+      100 MB upload limit with the rest of the site, and GitHub release downloads
+      send no CORS headers. Full strength is the desktop app's native engine.
+- [x] Native Stockfish manager for desktop: official universal build (it detects
+      CPU features itself), downloaded from GitHub, SHA-256 checked against the
+      published and pinned digests
+- [x] About/licences screen
+- [x] Engine benchmark harness (fixed suite: nodes/s, time-to-depth, solve rate):
+      Settings → Engine benchmark, or `pnpm bench [engine-path] [depth]`
+- [x] Board settings: themes, coordinates, legal-move dots, move animation,
+      high-contrast mode. One piece set (cburnett) for licence reasons.
 
 ## M2: Local library
 

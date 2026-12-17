@@ -32,6 +32,14 @@ export interface BoardProps {
   onMove?: (move: { from: Square; to: Square; promotion?: PromotionPiece }) => boolean | void;
   /** Accessible label for the whole board. */
   label?: string;
+  /** Show dots on legal destinations of the selected piece. Default true. */
+  showLegalHints?: boolean;
+  /** Slide the last move's piece into place. Default true; off for reduced motion. */
+  animate?: boolean;
+  /** Colour theme, see styles.css (.cm-theme-*). */
+  theme?: string;
+  /** Per-square tint, e.g. a heatmap: CSS colour plus an accessible description. */
+  overlay?: Partial<Record<Square, { color: string; label?: string }>>;
 }
 
 const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
@@ -65,6 +73,10 @@ export function Board({
   showCoordinates = true,
   onMove,
   label = "Chess board",
+  showLegalHints = true,
+  animate = true,
+  theme = "brown",
+  overlay,
 }: BoardProps) {
   const board = useMemo(() => boardFromFen(fen), [fen]);
   const turn = sideToMove(fen);
@@ -80,6 +92,34 @@ export function Board({
     setSelected(null);
     setPromotion(null);
   }, [fen]);
+
+  // Move animation: when the last move changes (and it wasn't dragged into place), slide the piece.
+  const draggedMove = useRef<string | null>(null);
+  const [anim, setAnim] = useState<{ key: string; from: Square; to: Square; piece: string; go: boolean } | null>(null);
+  const lastKey = lastMove ? `${fen}|${lastMove.from}${lastMove.to}` : null;
+  const prevKey = useRef<string | null>(lastKey);
+  useEffect(() => {
+    const prev = prevKey.current;
+    prevKey.current = lastKey;
+    if (!animate || !lastMove || !lastKey || prev === lastKey) return;
+    const reduce = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || draggedMove.current === `${lastMove.from}${lastMove.to}`) {
+      draggedMove.current = null;
+      return;
+    }
+    const { row, col } = visualPos(lastMove.to, "w");
+    const p = board[row]?.[col];
+    if (!p) return;
+    const a = { key: lastKey, from: lastMove.from, to: lastMove.to, piece: p.color + p.type, go: false };
+    setAnim(a);
+    const r1 = requestAnimationFrame(() => requestAnimationFrame(() => setAnim((cur) => (cur && cur.key === a.key ? { ...cur, go: true } : cur))));
+    const t = setTimeout(() => setAnim((cur) => (cur && cur.key === a.key ? null : cur)), 220);
+    return () => {
+      cancelAnimationFrame(r1);
+      clearTimeout(t);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lastKey, animate]);
 
   const canMoveSide = movable === "both" || movable === turn;
   const pieceOn = useCallback(
@@ -172,7 +212,10 @@ export function Board({
       if (!d) return;
       const to = squareFromPoint(e.clientX, e.clientY);
       // Dropping on the origin keeps the piece selected so click-to-move still works.
-      if (to && to !== d.from && !attemptRef.current(d.from, to)) setSelected(null);
+      if (to && to !== d.from) {
+        draggedMove.current = `${d.from}${to}`;
+        if (!attemptRef.current(d.from, to)) setSelected(null);
+      }
     };
     const cancel = () => setDrag(null);
     window.addEventListener("pointermove", move);
@@ -222,11 +265,12 @@ export function Board({
         selected === sq ? "cm-selected" : "",
         lastMove && (lastMove.from === sq || lastMove.to === sq) ? "cm-last" : "",
         checkSquare === sq ? "cm-check" : "",
-        isTarget ? (piece ? "cm-target-capture" : "cm-target") : "",
+        isTarget && showLegalHints ? (piece ? "cm-target-capture" : "cm-target") : "",
       ]
         .filter(Boolean)
         .join(" ");
       const desc = piece ? `${piece.color === "w" ? "white" : "black"} ${PIECE_NAMES[piece.type]}` : "empty";
+      const ov = overlay?.[sq];
       squares.push(
         <button
           type="button"
@@ -237,7 +281,7 @@ export function Board({
           }}
           className={classes}
           role="gridcell"
-          aria-label={`${sq}, ${desc}${isTarget ? ", legal destination" : ""}${selected === sq ? ", selected" : ""}`}
+          aria-label={`${sq}, ${desc}${isTarget ? ", legal destination" : ""}${selected === sq ? ", selected" : ""}${ov?.label ? `, ${ov.label}` : ""}`}
           aria-selected={selected === sq}
           tabIndex={focusSq === sq ? 0 : -1}
           onFocus={() => setFocusSq(sq)}
@@ -246,7 +290,8 @@ export function Board({
           onKeyDown={(e) => onKeyDown(e, sq)}
           data-square={sq}
         >
-          {piece && !(drag && drag.from === sq) && (
+          {ov && <span className="cm-overlay" style={{ background: ov.color }} />}
+          {piece && !(drag && drag.from === sq) && !(anim && anim.to === sq) && (
             <img className="cm-piece" src={pieceUrl(piece.color + piece.type)} alt="" draggable={false} />
           )}
           {showCoordinates && col === 0 && <span className="cm-coord cm-rank">{sq[1]}</span>}
@@ -264,7 +309,7 @@ export function Board({
   })();
 
   return (
-    <div className="cm-board-wrap">
+    <div className={`cm-board-wrap cm-theme-${theme}`}>
       <div
         ref={boardRef}
         className="cm-board"
@@ -277,6 +322,19 @@ export function Board({
           </div>
         ))}
         <ArrowLayer arrows={arrows} orientation={orientation} />
+        {anim && (
+          <img
+            className="cm-piece cm-anim"
+            src={pieceUrl(anim.piece)}
+            alt=""
+            draggable={false}
+            style={(() => {
+              const sq = anim.go ? anim.to : anim.from;
+              const { row, col } = visualPos(sq, orientation);
+              return { left: `${col * 12.5}%`, top: `${row * 12.5}%` };
+            })()}
+          />
+        )}
         {drag && dragStyle && (
           <img className="cm-piece cm-drag" style={dragStyle} src={pieceUrl(drag.pieceKey)} alt="" draggable={false} />
         )}

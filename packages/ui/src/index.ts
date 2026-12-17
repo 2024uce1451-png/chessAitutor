@@ -9,4 +9,7 @@ export { EngineSettingsPanel, type EngineSettingsPanelProps } from "./EngineSett
 export { AnnotationPanel, type AnnotationPanelProps } from "./AnnotationPanel";
 export { useEngineAnalysis, type AnalysisSettings } from "./useEngineAnalysis";
 export { pieceUrl, PIECE_NAMES } from "./pieces";
-export { AnalysisApp, type AnalysisAppProps } from "./AnalysisApp";
+export { AnalysisView } from "./AnalysisView";
+export { ChessMindApp, type ChessMindAppProps } from "./ChessMindApp";
+export { WorkbenchProvider, useWorkbench, loadLocal, saveLocal, type EngineChoice, type ViewId, type Workbench } from "./workbench";
+export { DEFAULT_BOARD_PREFS, parseBoardPrefs, BOARD_THEMES, type BoardPrefs } from "./boardPrefs";

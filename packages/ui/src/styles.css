@@ -148,3 +148,28 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-
 .cm-setting-label { width: 64px; font-weight: 600; }
 .cm-setting .cm-small { flex-basis: 100%; margin-left: 72px; }
 .cm-settings p { margin: 0; }
+
+/* Board themes and overlays */
+.cm-theme-blue { --cm-light: #dee3e6; --cm-dark: #8ca2ad; }
+.cm-theme-green { --cm-light: #ffffdd; --cm-dark: #86a666; }
+.cm-theme-grey { --cm-light: #d9d9d9; --cm-dark: #8f8f8f; }
+.cm-theme-contrast { --cm-light: #ffffff; --cm-dark: #5a5a5a; --cm-last: rgba(255, 200, 0, 0.6); --cm-select: rgba(0, 90, 255, 0.55); --cm-target: rgba(0, 70, 200, 0.75); }
+.cm-theme-contrast .cm-square:focus-visible { outline-width: 5px; }
+.cm-theme-contrast .cm-coord { font-size: clamp(11px, 1.8vw, 15px); font-weight: 800; }
+.cm-overlay { position: absolute; inset: 0; pointer-events: none; }
+.cm-anim { position: absolute; width: 12.5%; height: 12.5%; z-index: 6; transition: left .18s ease, top .18s ease; pointer-events: none; }
+
+/* App shell */
+.cm-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.cm-nav button { background: none; border: 1px solid transparent; border-radius: 6px; padding: 5px 10px; font: inherit; font-size: 14px; color: var(--cm-text); cursor: pointer; }
+.cm-nav button:hover { border-color: var(--cm-border); }
+.cm-nav button.cm-on { background: var(--cm-focus); color: #fff; }
+.cm-engine-status { margin-left: auto; }
+.cm-narrow { max-width: 860px; display: flex; flex-direction: column; gap: 12px; }
+.cm-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cm-table th, .cm-table td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--cm-border); vertical-align: top; }
+.cm-table th { font-size: 12px; color: var(--cm-muted); font-weight: 600; }
+.cm-list { margin: 0; padding-left: 20px; line-height: 1.6; }
+.cm-check-row { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.cm-panel a { color: var(--cm-focus); }
+.cm-panel input[type="text"], .cm-panel input[type="number"], .cm-panel input[type="password"], .cm-panel input[type="url"] { font: inherit; font-size: 14px; background: var(--cm-panel); color: var(--cm-text); border: 1px solid var(--cm-border); border-radius: 6px; padding: 5px 8px; }
