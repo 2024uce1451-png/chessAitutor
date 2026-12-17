@@ -1,7 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ROOT_ID, newTree, type GameTree } from "@chessmind/core";
 import {
   DEFAULT_ENGINE_SETTINGS,
+  evalKey,
   hashChoices,
   nearestChoice,
   parseEngineSettings,
@@ -12,6 +13,7 @@ import {
   type EvalStore,
   type StoredEval,
 } from "@chessmind/engine";
+import type { ChessMindDb } from "@chessmind/storage";
 import { DEFAULT_BOARD_PREFS, parseBoardPrefs, type BoardPrefs } from "./boardPrefs";
 
 /** An engine the user can pick. Platforms register the ones they can run. */
@@ -29,6 +31,8 @@ export interface GameState {
   tree: GameTree;
   nodeId: string;
   past: GameTree[];
+  /** Library id when the game came from (or was saved to) the library. */
+  libraryId?: number;
 }
 
 export interface Workbench {
@@ -53,7 +57,16 @@ export interface Workbench {
   game: GameState;
   setGame: (f: (g: GameState) => GameState) => void;
   /** Loads a game into the analysis board and switches to it. */
-  openInAnalysis: (tree: GameTree, nodeId?: string) => void;
+  openInAnalysis: (tree: GameTree, nodeId?: string, libraryId?: number) => void;
+  /** The local SQLite library, once open. */
+  db: ChessMindDb | null;
+  dbStatus: string;
+  /** Bumped after library changes so views reload. */
+  libraryVersion: number;
+  libraryChanged: () => void;
+  /** Game selected for the review view. */
+  reviewGameId: number | null;
+  setReviewGame: (id: number | null) => void;
   board: BoardPrefs;
   setBoard: (p: BoardPrefs) => void;
   view: ViewId;
@@ -93,6 +106,8 @@ const ENGINE_KEY = "chessmind.engineId.v1";
 const BOARD_KEY = "chessmind.board.v1";
 
 export interface WorkbenchProviderProps {
+  /** Opens the local database (platform-specific). */
+  openDb?: () => Promise<ChessMindDb>;
   engines: EngineChoice[];
   platformLabel: string;
   hashCapMb?: number;
@@ -100,7 +115,12 @@ export interface WorkbenchProviderProps {
 }
 
 /** Holds everything the views share: the engine, its settings, stored evaluations and the analysis game. */
-export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, children }: WorkbenchProviderProps) {
+export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, openDb, children }: WorkbenchProviderProps) {
+  const [db, setDb] = useState<ChessMindDb | null>(null);
+  const [dbStatus, setDbStatus] = useState(openDb ? "Opening the library…" : "No local library on this platform");
+  const [libraryVersion, setLibraryVersion] = useState(0);
+  const libraryChanged = useCallback(() => setLibraryVersion((v) => v + 1), []);
+  const [reviewGameId, setReviewGame] = useState<number | null>(null);
   const [engineId, setEngineIdState] = useState<string>(() => {
     const saved = loadLocal(ENGINE_KEY, (r) => String(r), "");
     return engines.some((e) => e.id === saved) ? saved : (engines[0]?.id ?? "");
@@ -210,9 +230,47 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, chi
       );
   }, [engine]);
 
-  const storeEval = useCallback((ev: StoredEval) => setEvals((s) => recordEval(s, ev)), []);
-  const openInAnalysis = useCallback((tree: GameTree, nodeId: string = ROOT_ID) => {
-    setGame((g) => ({ tree, nodeId: tree.nodes[nodeId] ? nodeId : ROOT_ID, past: [...g.past.slice(-99), g.tree] }));
+  // Open the library and load cached engine results from it.
+  useEffect(() => {
+    if (!openDb) return;
+    let alive = true;
+    openDb().then(
+      async (d) => {
+        if (!alive) return;
+        setDb(d);
+        setDbStatus(`Library stored in ${d.storage}`);
+        const saved = (await d.loadEvals()) as StoredEval[];
+        if (alive && saved.length) setEvals((cur) => saved.reduce((acc, ev) => recordEval(acc, ev), cur));
+      },
+      (e: unknown) => alive && setDbStatus(`Library unavailable: ${e instanceof Error ? e.message : String(e)}`),
+    );
+    return () => {
+      alive = false;
+    };
+  }, [openDb]);
+
+  // Engine results are written to the library's position cache in small batches.
+  const pendingEvals = useRef(new Map<string, StoredEval>());
+  const flushTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dbRef = useRef(db);
+  dbRef.current = db;
+  const storeEval = useCallback((ev: StoredEval) => {
+    setEvals((s) => recordEval(s, ev));
+    pendingEvals.current.set(evalKey(ev.fen), ev);
+    flushTimer.current ??= setTimeout(() => {
+      flushTimer.current = null;
+      const items = [...pendingEvals.current.entries()].map(([key, e]) => ({ key, depth: e.depth, data: e }));
+      pendingEvals.current.clear();
+      void dbRef.current?.saveEvals(items).catch(() => undefined);
+    }, 2000);
+  }, []);
+  const openInAnalysis = useCallback((tree: GameTree, nodeId: string = ROOT_ID, libraryId?: number) => {
+    setGame((g) => ({
+      tree,
+      nodeId: tree.nodes[nodeId] ? nodeId : ROOT_ID,
+      past: [...g.past.slice(-99), g.tree],
+      ...(libraryId !== undefined ? { libraryId } : {}),
+    }));
     setView("analyse");
   }, []);
 
@@ -237,6 +295,12 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, chi
     game,
     setGame,
     openInAnalysis,
+    db,
+    dbStatus,
+    libraryVersion,
+    libraryChanged,
+    reviewGameId,
+    setReviewGame,
     board,
     setBoard,
     view,

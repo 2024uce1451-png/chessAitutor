@@ -114,11 +114,13 @@ export function AnalysisView() {
   }, [showArrows, snapshot, fen]);
 
   /** Applies an edit to the tree, remembering the old tree for undo. */
-  const edit = useCallback((next: GameTree, nextNode: string) => {
+  /** `detach`: the result is a different game, no longer linked to its library entry. */
+  const edit = useCallback((next: GameTree, nextNode: string, detach = false) => {
     setState((cur: GameState) => ({
       tree: next,
       nodeId: nextNode,
       past: next === cur.tree ? cur.past : [...cur.past.slice(-99), cur.tree],
+      ...(!detach && cur.libraryId !== undefined ? { libraryId: cur.libraryId } : {}),
     }));
   }, []);
 
@@ -148,7 +150,7 @@ export function AnalysisView() {
     setState((cur: GameState) => {
       const prev = cur.past[cur.past.length - 1];
       if (!prev) return cur;
-      return { tree: prev, nodeId: prev.nodes[cur.nodeId] ? cur.nodeId : ROOT_ID, past: cur.past.slice(0, -1) };
+      return { ...cur, tree: prev, nodeId: prev.nodes[cur.nodeId] ? cur.nodeId : ROOT_ID, past: cur.past.slice(0, -1) };
     });
     setMessage("");
   }, []);
@@ -189,7 +191,7 @@ export function AnalysisView() {
         setMessage(`Import failed: ${r.error}`);
         return;
       }
-      edit(newTree(r.game.initialFen), ROOT_ID);
+      edit(newTree(r.game.initialFen), ROOT_ID, true);
       setMessage("Position loaded from FEN.");
       return;
     }
@@ -200,7 +202,7 @@ export function AnalysisView() {
     }
     const main = mainline(r.tree);
     const variations = Object.keys(r.tree.nodes).length - 1 - main.length;
-    edit(r.tree, main.at(-1) ?? ROOT_ID);
+    edit(r.tree, main.at(-1) ?? ROOT_ID, true);
     setMessage(`Game loaded: ${main.length} plies${variations ? `, ${variations} more in variations` : ""}.`);
   };
 
@@ -212,6 +214,25 @@ export function AnalysisView() {
       setImportText(text);
       setMessage(`${what} placed in the text box (clipboard unavailable).`);
     }
+  };
+
+  const saveToLibrary = async () => {
+    const db = wb.db;
+    if (!db) return;
+    const pgn = exportPgnTree(tree);
+    const id = wb.game.libraryId;
+    if (id !== undefined && (await db.getGame(id))) {
+      const r = await db.updateGamePgn(id, pgn);
+      setMessage("error" in r ? `Could not save: ${r.error}` : "Saved to the library (game updated).");
+    } else {
+      const r = await db.addGame({ pgn, source: "manual" });
+      if ("error" in r) setMessage(`Could not save: ${r.error}`);
+      else {
+        setState((cur: GameState) => ({ ...cur, libraryId: r.id }));
+        setMessage("Saved to the library.");
+      }
+    }
+    wb.libraryChanged();
   };
 
   const download = () => {
@@ -263,7 +284,7 @@ export function AnalysisView() {
             <button
               type="button"
               onClick={() => {
-                edit(newTree(START_FEN), ROOT_ID);
+                edit(newTree(START_FEN), ROOT_ID, true);
                 setMessage("New game.");
               }}
             >
@@ -407,6 +428,11 @@ export function AnalysisView() {
               <button type="button" onClick={() => copy(fen, "FEN")}>Copy FEN</button>
               <button type="button" onClick={() => copy(exportPgnTree(tree), "PGN")}>Copy PGN</button>
               <button type="button" onClick={download}>Download PGN</button>
+              {wb.db && (
+                <button type="button" onClick={() => void saveToLibrary()}>
+                  {wb.game.libraryId !== undefined ? "Save changes to library" : "Save to library"}
+                </button>
+              )}
             </div>
             <code className="cm-fen" aria-label="Current FEN">{fen}</code>
           </div>
