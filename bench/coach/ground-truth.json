@@ -1,0 +1,5392 @@
+{
+ "engine": "Stockfish 19 Lite WASM",
+ "depth": 18,
+ "multiPv": 3,
+ "generatedAt": "2026-12-17T13:55:50.740Z",
+ "entries": [
+  {
+   "id": "t01",
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+   "lines": [
+    {
+     "pv": [
+      "h5f7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 1
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "h5h4",
+      "g7g5",
+      "h4g5",
+      "h8g8",
+      "g5e3",
+      "c6d4",
+      "c4d3",
+      "d7d5",
+      "e4d5",
+      "d8e7",
+      "g1e2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -209
+     },
+     "wdlWhite": {
+      "win": 0,
+      "draw": 13,
+      "loss": 987
+     }
+    },
+    {
+     "pv": [
+      "h5g5",
+      "f6e4",
+      "g5d8",
+      "e8d8",
+      "c4f7",
+      "f8c5",
+      "g1f3",
+      "c5f2",
+      "e1d1"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -212
+     },
+     "wdlWhite": {
+      "win": 0,
+      "draw": 12,
+      "loss": 988
+     }
+    }
+   ],
+   "bestSan": "Qxf7#"
+  },
+  {
+   "id": "t02",
+   "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "d1d8"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 1
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "g2g4",
+      "g8f8",
+      "g1f1",
+      "f8e7",
+      "g4g5",
+      "e7e6",
+      "f1e2",
+      "g7g6",
+      "f2f4",
+      "e6e7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 722
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "g1f1",
+      "g8f8",
+      "g2g4",
+      "f8e7",
+      "g4g5",
+      "g7g6",
+      "f2f4",
+      "f7f6",
+      "g5f6",
+      "e7f7",
+      "d1d6",
+      "g6g5",
+      "f4g5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 709
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "Rd8#"
+  },
+  {
+   "id": "t03",
+   "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "g5f7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 1
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "g1f2",
+      "g8a8",
+      "g5f7",
+      "h8g8",
+      "f7e5",
+      "g8f8",
+      "f2f3",
+      "g7g6",
+      "f3e4",
+      "a8a4",
+      "e4d3",
+      "a4a3",
+      "d3d2",
+      "a3a5",
+      "e5c6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -709
+     },
+     "wdlWhite": {
+      "win": 0,
+      "draw": 0,
+      "loss": 1000
+     }
+    },
+    {
+     "pv": [
+      "g1g2",
+      "g8e8",
+      "g5h3",
+      "h8g8",
+      "g2f2",
+      "h7h6",
+      "f2g2",
+      "e8e3",
+      "h3f4",
+      "e3e5",
+      "f4d3",
+      "e5d5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -710
+     },
+     "wdlWhite": {
+      "win": 0,
+      "draw": 0,
+      "loss": 1000
+     }
+    }
+   ],
+   "bestSan": "Nf7#"
+  },
+  {
+   "id": "t04",
+   "fen": "r3k3/7p/8/1N6/8/8/6PP/4K3 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "b5c7",
+      "e8f7",
+      "c7a8",
+      "f7f6",
+      "e1f2",
+      "f6g5",
+      "f2f3",
+      "h7h5",
+      "a8b6",
+      "h5h4",
+      "b6c4",
+      "g5h5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 710
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "b5c3",
+      "a8a3",
+      "c3d5",
+      "a3a2",
+      "d5f6",
+      "e8f7",
+      "f6h7",
+      "f7g6",
+      "h7f8",
+      "g6g5",
+      "e1d1",
+      "g5f4",
+      "f8d7",
+      "f4e3",
+      "d7b6",
+      "e3f2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -19
+     },
+     "wdlWhite": {
+      "win": 1,
+      "draw": 988,
+      "loss": 11
+     }
+    },
+    {
+     "pv": [
+      "e1f2",
+      "a8a2",
+      "f2g1",
+      "e8f7",
+      "b5c3",
+      "a2a1",
+      "g1f2",
+      "f7f6",
+      "f2e2",
+      "f6e5",
+      "c3d1",
+      "a1a2",
+      "e2f3",
+      "a2a3",
+      "d1e3",
+      "a3d3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -29
+     },
+     "wdlWhite": {
+      "win": 1,
+      "draw": 980,
+      "loss": 19
+     }
+    }
+   ],
+   "bestSan": "Nc7+"
+  },
+  {
+   "id": "t05",
+   "fen": "3q3k/6pp/8/4N3/8/8/6PP/6K1 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "e5f7",
+      "h8g8",
+      "f7d8",
+      "g8f8",
+      "d8e6",
+      "f8f7",
+      "e6d4",
+      "f7g6",
+      "g1f2",
+      "g6f6",
+      "d4f3",
+      "f6g6",
+      "f2e3",
+      "g6f5",
+      "f3d4",
+      "f5e5",
+      "h2h3",
+      "h7h5",
+      "d4e2",
+      "e5f5",
+      "e2g3",
+      "f5g5",
+      "e3f3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 579
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "e5f3",
+      "d8b6",
+      "g1f1",
+      "g7g5",
+      "h2h4",
+      "g5h4",
+      "f3h4",
+      "h8g7",
+      "g2g3",
+      "b6b2",
+      "h4f5",
+      "g7g6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -727
+     },
+     "wdlWhite": {
+      "win": 0,
+      "draw": 0,
+      "loss": 1000
+     }
+    },
+    {
+     "pv": [
+      "e5g6",
+      "h7g6",
+      "g1f2",
+      "d8d4",
+      "f2f3",
+      "h8g8",
+      "h2h3",
+      "g6g5",
+      "h3h4",
+      "g5h4",
+      "g2g4",
+      "g8f7",
+      "f3e2",
+      "f7f6",
+      "e2e1",
+      "d4b4",
+      "e1e2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -1053
+     },
+     "wdlWhite": {
+      "win": 0,
+      "draw": 0,
+      "loss": 1000
+     }
+    }
+   ],
+   "bestSan": "Nf7+"
+  },
+  {
+   "id": "t06",
+   "fen": "4k3/8/8/4q3/8/8/5PPP/R4K2 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "a1e1",
+      "e5e1",
+      "f1e1",
+      "e8d7",
+      "e1e2",
+      "d7c7",
+      "g2g3",
+      "c7d6",
+      "f2f3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 826
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "a1d1",
+      "e5h2",
+      "d1e1",
+      "e8f8",
+      "e1e3",
+      "h2h1",
+      "f1e2",
+      "h1g2",
+      "e3f3",
+      "f8e8",
+      "f3c3",
+      "g2h1",
+      "c3e3",
+      "e8d7",
+      "e3d3",
+      "d7e6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -35
+     },
+     "wdlWhite": {
+      "win": 1,
+      "draw": 972,
+      "loss": 27
+     }
+    },
+    {
+     "pv": [
+      "a1b1",
+      "e5h2",
+      "b1b3",
+      "h2h1",
+      "f1e2",
+      "h1h5",
+      "b3f3",
+      "e8e7",
+      "e2f1",
+      "h5h1",
+      "f1e2",
+      "h1g2",
+      "f3e3",
+      "e7d6",
+      "e3g3",
+      "g2h2",
+      "g3d3",
+      "d6e5",
+      "d3e3",
+      "e5f5",
+      "e2f1"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -45
+     },
+     "wdlWhite": {
+      "win": 0,
+      "draw": 955,
+      "loss": 45
+     }
+    }
+   ],
+   "bestSan": "Re1"
+  },
+  {
+   "id": "t07",
+   "fen": "7q/8/8/7k/8/8/8/1K4R1 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "g1h1",
+      "h5g6",
+      "h1h8",
+      "g6f5",
+      "b1c2",
+      "f5f6",
+      "c2d3",
+      "f6f5",
+      "d3d4",
+      "f5f6",
+      "d4e4",
+      "f6g5",
+      "h8b8",
+      "g5f6",
+      "e4d4",
+      "f6f5",
+      "b8f8",
+      "f5g5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 448
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "g1c1",
+      "h8b8",
+      "b1a2",
+      "b8b4",
+      "c1b1",
+      "b4a5",
+      "a2b3",
+      "a5b5",
+      "b3a2",
+      "b5a4",
+      "a2b2",
+      "h5g4",
+      "b2c3",
+      "g4f3",
+      "b1b3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -271
+     },
+     "wdlWhite": {
+      "win": 0,
+      "draw": 0,
+      "loss": 1000
+     }
+    },
+    {
+     "pv": [
+      "g1g2",
+      "h8c3",
+      "g2c2",
+      "c3e1",
+      "c2c1",
+      "e1b4",
+      "b1c2",
+      "h5g4",
+      "c2d3",
+      "b4d6",
+      "d3e2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -285
+     },
+     "wdlWhite": {
+      "win": 0,
+      "draw": 0,
+      "loss": 1000
+     }
+    }
+   ],
+   "bestSan": "Rh1+"
+  },
+  {
+   "id": "t08",
+   "fen": "4k3/6pp/8/8/4q3/8/4N1PP/4RK2 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "e2g3",
+      "e4e1",
+      "f1e1",
+      "e8f7",
+      "e1e2",
+      "f7f6",
+      "e2e3",
+      "f6g5",
+      "e3e4",
+      "g5f6",
+      "e4f4",
+      "f6e7",
+      "g3e4",
+      "h7h6",
+      "f4e3",
+      "e7e6",
+      "e4g3",
+      "e6e5",
+      "g3e2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 617
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "e2c3",
+      "e4e1",
+      "f1e1",
+      "e8e7",
+      "c3e4",
+      "e7f7",
+      "e1e2",
+      "f7g6",
+      "e2e3",
+      "g6f5",
+      "e3f3",
+      "f5e5",
+      "e4g5",
+      "h7h6",
+      "g5e4",
+      "e5e6",
+      "f3e3",
+      "e6f5",
+      "e4g3",
+      "f5g4",
+      "e3e4",
+      "g4g5",
+      "g3e2",
+      "g5g4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 615
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "e2d4",
+      "e4e1",
+      "f1e1",
+      "e8e7",
+      "e1e2",
+      "e7f6",
+      "e2d3",
+      "f6e5",
+      "d3e3",
+      "h7h5",
+      "h2h3",
+      "g7g6",
+      "d4e2",
+      "e5f5",
+      "e2f4",
+      "f5f6",
+      "f4d3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 609
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "Ng3"
+  },
+  {
+   "id": "t09",
+   "fen": "4k3/8/8/3b4/8/8/8/3RK3 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "d1d5",
+      "e8e7",
+      "e1f2",
+      "e7e6",
+      "d5d1",
+      "e6f6",
+      "d1e1",
+      "f6f5",
+      "f2f3",
+      "f5g5",
+      "e1e5",
+      "g5f6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 622
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "e1f2",
+      "d5b3",
+      "d1d6",
+      "e8e7",
+      "d6b6",
+      "b3c2",
+      "f2e3",
+      "e7d7",
+      "e3f4",
+      "d7c7",
+      "b6e6",
+      "c2b3",
+      "f4e5",
+      "b3e6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 17
+     },
+     "wdlWhite": {
+      "win": 10,
+      "draw": 988,
+      "loss": 2
+     }
+    },
+    {
+     "pv": [
+      "e1e2",
+      "d5b3",
+      "d1d6",
+      "e8e7",
+      "d6b6",
+      "b3c4",
+      "e2e3",
+      "e7d8",
+      "b6d6",
+      "d8c7",
+      "d6d4",
+      "c4f7",
+      "d4f4",
+      "f7a2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 17
+     },
+     "wdlWhite": {
+      "win": 10,
+      "draw": 988,
+      "loss": 2
+     }
+    }
+   ],
+   "bestSan": "Rxd5"
+  },
+  {
+   "id": "t10",
+   "fen": "8/P7/8/8/8/8/k7/4K3 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "a7a8q",
+      "a2b3",
+      "a8c6",
+      "b3b4",
+      "e1d2",
+      "b4a5",
+      "d2c2",
+      "a5b4",
+      "c6d5",
+      "b4a4",
+      "c2c3",
+      "a4a3",
+      "d5b3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 7
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "e1d2",
+      "a2b3",
+      "d2d3",
+      "b3b4",
+      "a7a8q",
+      "b4c5",
+      "a8d8",
+      "c5b5",
+      "d8d7",
+      "b5c5",
+      "d3c3",
+      "c5b6",
+      "c3c4",
+      "b6a6",
+      "c4c5",
+      "a6a5",
+      "d7a7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 9
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "e1e2",
+      "a2b3",
+      "a7a8q",
+      "b3c4",
+      "a8d8",
+      "c4b5",
+      "e2d3",
+      "b5c5",
+      "d8d7",
+      "c5b4",
+      "d7c6",
+      "b4b3",
+      "c6b5",
+      "b3a2",
+      "d3c2",
+      "a2a1",
+      "b5b2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 9
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "a8=Q+"
+  },
+  {
+   "id": "t11",
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2",
+   "lines": [
+    {
+     "pv": [
+      "e2e3",
+      "d7d5",
+      "d2d4",
+      "f8d6",
+      "d4e5",
+      "d6e5",
+      "f3f4",
+      "e5f6",
+      "g1f3",
+      "g8e7",
+      "f1d3",
+      "c7c5",
+      "e3e4",
+      "d5e4",
+      "d3e4",
+      "d8d1",
+      "e1d1",
+      "e8g8",
+      "b1c3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -66
+     },
+     "wdlWhite": {
+      "win": 1,
+      "draw": 791,
+      "loss": 208
+     }
+    },
+    {
+     "pv": [
+      "b1c3",
+      "g8f6",
+      "e2e4",
+      "f8c5",
+      "c3a4",
+      "c5e7",
+      "d2d4",
+      "e5d4",
+      "e4e5",
+      "f6g8",
+      "f3f4",
+      "c7c5",
+      "c2c3",
+      "b8c6",
+      "g1f3",
+      "g8h6",
+      "c3d4",
+      "c5d4",
+      "f3d4",
+      "d7d6",
+      "d4c6",
+      "b7c6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -73
+     },
+     "wdlWhite": {
+      "win": 1,
+      "draw": 747,
+      "loss": 252
+     }
+    },
+    {
+     "pv": [
+      "e2e4",
+      "f8c5",
+      "b1c3",
+      "g8f6",
+      "c3a4",
+      "c5e7",
+      "d2d4",
+      "e5d4",
+      "e4e5",
+      "f6g8",
+      "d1d4",
+      "b8c6",
+      "d4e3",
+      "d7d6",
+      "e5d6",
+      "d8d6",
+      "c1d2",
+      "g8f6",
+      "e1c1",
+      "f6d5",
+      "e3f2",
+      "c8f5",
+      "f1b5",
+      "e8g8"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -83
+     },
+     "wdlWhite": {
+      "win": 1,
+      "draw": 666,
+      "loss": 333
+     }
+    }
+   ],
+   "bestSan": "e3",
+   "move": "g2g4",
+   "afterLines": [
+    {
+     "pv": [
+      "d8h4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": -1
+     },
+     "wdlWhite": {
+      "win": 0,
+      "draw": 0,
+      "loss": 1000
+     }
+    },
+    {
+     "pv": [
+      "h7h5",
+      "d2d3",
+      "d8h4",
+      "e1d2",
+      "d7d5",
+      "g4h5",
+      "f8c5",
+      "b1c3",
+      "c8e6",
+      "e2e3",
+      "h8h5",
+      "d1e1",
+      "h4e1",
+      "d2e1",
+      "b8c6",
+      "e1d2",
+      "e8c8"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -322
+     },
+     "wdlWhite": {
+      "win": 0,
+      "draw": 0,
+      "loss": 1000
+     }
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+   "lines": [
+    {
+     "pv": [
+      "b8c6",
+      "d2d4",
+      "e5d4",
+      "f3d4",
+      "g8f6",
+      "d4c6",
+      "d7c6",
+      "d1d8",
+      "e8d8",
+      "f2f3",
+      "f8c5",
+      "b1c3",
+      "c8e6",
+      "c1g5",
+      "d8c8",
+      "e1c1",
+      "f6d7",
+      "c3a4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 24
+     },
+     "wdlWhite": {
+      "win": 47,
+      "draw": 946,
+      "loss": 7
+     }
+    },
+    {
+     "pv": [
+      "g8f6",
+      "f3e5",
+      "d7d6",
+      "e5f3",
+      "f6e4",
+      "d2d4",
+      "f8e7",
+      "f1d3",
+      "d6d5",
+      "e1g1",
+      "c8f5",
+      "c2c4",
+      "d5c4",
+      "d3c4",
+      "e8g8",
+      "b1c3",
+      "e4c3",
+      "b2c3",
+      "c7c5",
+      "d1d2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 41
+     },
+     "wdlWhite": {
+      "win": 88,
+      "draw": 908,
+      "loss": 4
+     }
+    },
+    {
+     "pv": [
+      "d7d6",
+      "d2d4",
+      "g8f6",
+      "b1c3",
+      "b8d7",
+      "c1e3",
+      "c7c6",
+      "h2h3",
+      "f8e7",
+      "g2g4",
+      "e8g8",
+      "g4g5",
+      "f6h5",
+      "a2a4",
+      "d8a5",
+      "d1d2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 50
+     },
+     "wdlWhite": {
+      "win": 122,
+      "draw": 875,
+      "loss": 3
+     }
+    }
+   ],
+   "bestSan": "Nc6",
+   "move": "d8h4",
+   "afterLines": [
+    {
+     "pv": [
+      "f3h4",
+      "d7d5",
+      "e4d5",
+      "g8f6",
+      "g2g3",
+      "c7c6",
+      "c2c3",
+      "f6d5",
+      "h4f3",
+      "d5c3",
+      "b2c3",
+      "f8e7",
+      "f1e2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 885
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "b1c3",
+      "h4e7",
+      "c3d5",
+      "e7d8",
+      "f3e5",
+      "d7d6",
+      "e5f3",
+      "g8f6",
+      "d5f6",
+      "d8f6",
+      "d2d4",
+      "f8e7",
+      "c1e3",
+      "e8g8",
+      "c2c3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 227
+     },
+     "wdlWhite": {
+      "win": 994,
+      "draw": 6,
+      "loss": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "fen": "kbK5/pp6/1P6/8/8/8/8/R7 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "a1a6",
+      "b7a6",
+      "b6b7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 2
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "a1a5",
+      "a7a6",
+      "a5f5",
+      "b8a7",
+      "b6a7",
+      "a8a7",
+      "c8c7",
+      "b7b6",
+      "f5f6",
+      "b6b5",
+      "f6f7",
+      "a6a5",
+      "c7c6",
+      "a7a6",
+      "f7f8"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 597
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "a1a4",
+      "a7a6",
+      "a4h4",
+      "b8a7",
+      "b6a7",
+      "a8a7",
+      "h4b4",
+      "b7b5",
+      "c8c7",
+      "a7a8",
+      "c7c6",
+      "a8a7",
+      "b4e4",
+      "a6a5",
+      "c6b5",
+      "a7b7",
+      "e4c4",
+      "a5a4",
+      "c4a4",
+      "b7c7",
+      "b5c5",
+      "c7d7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 591
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "Ra6"
+  },
+  {
+   "id": "t14",
+   "fen": "6k1/6pp/8/r7/8/8/5PPP/3Q2K1 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "d1d8",
+      "g8f7",
+      "d8a5",
+      "f7e6",
+      "g1f1",
+      "e6d6",
+      "a5c3",
+      "d6d5",
+      "c3c7",
+      "d5d4",
+      "f1e2",
+      "h7h6",
+      "c7c6",
+      "d4e5",
+      "c6c5",
+      "e5e6",
+      "c5b6",
+      "e6d5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 1055
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "d1b3",
+      "g8f8",
+      "b3b4",
+      "f8f7",
+      "b4a5",
+      "f7e6",
+      "g1f1",
+      "e6d6",
+      "a5c3",
+      "h7h6",
+      "f1e2",
+      "d6d5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 1055
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "g2g4",
+      "a5a7",
+      "d1d8",
+      "g8f7",
+      "d8d5",
+      "f7f8",
+      "f2f4",
+      "a7a1",
+      "g1f2",
+      "g7g6",
+      "g4g5",
+      "a1c1",
+      "f4f5",
+      "c1c2",
+      "f2e3",
+      "c2c3",
+      "e3d2",
+      "c3c8"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 678
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "Qd8+"
+  },
+  {
+   "id": "t15",
+   "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "d1d8"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 1
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "g2g4",
+      "g8f8",
+      "g4g5",
+      "f8e7",
+      "d1e1",
+      "e7d6",
+      "g5g6",
+      "h7g6",
+      "g1g2",
+      "d6d5",
+      "g2g3",
+      "d5d4",
+      "g3f4",
+      "f7f6",
+      "f2f3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 705
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "g1f1",
+      "h7h6",
+      "g2g4",
+      "f7f6",
+      "d1d7",
+      "g8h8",
+      "f2f4",
+      "h8h7",
+      "f1g1",
+      "h7g6",
+      "h2h4",
+      "g6h7",
+      "d7d6",
+      "h7g8"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 689
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "Rd8#",
+   "move": "d1d7",
+   "afterLines": [
+    {
+     "pv": [
+      "g7g5",
+      "h2h3",
+      "g8g7",
+      "f2f4",
+      "h7h6",
+      "f4g5",
+      "h6g5",
+      "g1f1",
+      "g7f6",
+      "d7d5",
+      "f6g6",
+      "g2g3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 771
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "g8f8",
+      "g1f1",
+      "h7h6",
+      "g2g4",
+      "f8e8",
+      "d7a7",
+      "e8f8",
+      "f2f4",
+      "f7f6",
+      "a7d7",
+      "f8g8",
+      "f1e2",
+      "g8h7",
+      "e2f3",
+      "h7g8",
+      "g4g5",
+      "h6g5",
+      "f4g5",
+      "f6g5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 775
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "fen": "r3k3/7p/8/1N6/8/8/6PP/4K3 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "b5c7",
+      "e8e7",
+      "c7a8",
+      "h7h5",
+      "h2h4",
+      "e7e6",
+      "e1f2",
+      "e6f6",
+      "a8b6",
+      "f6f5",
+      "f2f3",
+      "f5e5",
+      "b6a4",
+      "e5f5",
+      "a4c3",
+      "f5f6",
+      "c3e2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 683
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "b5d4",
+      "e8e7",
+      "e1f2",
+      "e7f6",
+      "d4e2",
+      "f6f5",
+      "h2h3",
+      "f5e4",
+      "e2g3",
+      "e4d3",
+      "g3h1",
+      "a8g8",
+      "g2g4",
+      "g8f8",
+      "f2g2",
+      "d3e3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -16
+     },
+     "wdlWhite": {
+      "win": 2,
+      "draw": 988,
+      "loss": 10
+     }
+    },
+    {
+     "pv": [
+      "b5c3",
+      "e8f7",
+      "e1f2",
+      "f7f6",
+      "c3e2",
+      "f6f5",
+      "f2f3",
+      "a8a3",
+      "f3f2",
+      "f5e4",
+      "e2g3",
+      "e4d3",
+      "f2f3",
+      "a3a8",
+      "g3h5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -24
+     },
+     "wdlWhite": {
+      "win": 1,
+      "draw": 984,
+      "loss": 15
+     }
+    }
+   ],
+   "bestSan": "Nc7+",
+   "move": "b5c7",
+   "afterLines": [
+    {
+     "pv": [
+      "e8f7",
+      "c7a8",
+      "f7e6",
+      "e1e2",
+      "e6e5",
+      "e2f3",
+      "e5d6",
+      "f3f4",
+      "d6e6",
+      "a8b6",
+      "e6d6",
+      "h2h4",
+      "d6e6",
+      "f4g5",
+      "e6d6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 709
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "e8e7",
+      "c7a8",
+      "e7f6",
+      "e1f2",
+      "f6e5",
+      "f2e3",
+      "e5d6",
+      "e3f4",
+      "d6c6",
+      "h2h4",
+      "c6d5",
+      "a8b6",
+      "d5e6",
+      "f4g5",
+      "e6f7",
+      "h4h5",
+      "f7g7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 709
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "fen": "6k1/5ppp/8/8/8/8/r4PPP/3R2K1 b - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "g7g6",
+      "g2g4",
+      "a2a3",
+      "g4g5",
+      "g8g7",
+      "g1g2",
+      "h7h5",
+      "g5h6",
+      "g7h6",
+      "f2f4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -1
+     },
+     "wdlWhite": {
+      "win": 4,
+      "draw": 992,
+      "loss": 4
+     }
+    },
+    {
+     "pv": [
+      "h7h5",
+      "h2h4",
+      "a2a4",
+      "d1d3",
+      "f7f5",
+      "d3c3",
+      "g8f7",
+      "g1h2",
+      "f7f6",
+      "h2h3",
+      "f6e5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 0
+     },
+     "wdlWhite": {
+      "win": 4,
+      "draw": 992,
+      "loss": 4
+     }
+    },
+    {
+     "pv": [
+      "g8f8",
+      "h2h4",
+      "a2a3",
+      "d1c1",
+      "h7h5",
+      "c1c8",
+      "f8e7",
+      "g1h2",
+      "e7f6",
+      "c8c6",
+      "f6f5",
+      "c6c5",
+      "f5g6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 0
+     },
+     "wdlWhite": {
+      "win": 4,
+      "draw": 992,
+      "loss": 4
+     }
+    }
+   ],
+   "bestSan": "g6"
+  },
+  {
+   "id": "t18",
+   "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+   "lines": [
+    {
+     "pv": [
+      "d7d6",
+      "e5f3",
+      "f6e4",
+      "d2d4",
+      "d6d5",
+      "f1d3",
+      "f8d6",
+      "e1g1",
+      "e8g8",
+      "c2c4",
+      "c7c6",
+      "f1e1",
+      "f8e8",
+      "b1c3",
+      "e4c3",
+      "b2c3",
+      "d5c4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 47
+     },
+     "wdlWhite": {
+      "win": 103,
+      "draw": 894,
+      "loss": 3
+     }
+    },
+    {
+     "pv": [
+      "d8e7",
+      "d2d4",
+      "b8c6",
+      "b1c3",
+      "c6e5",
+      "d4e5",
+      "e7e5",
+      "f2f4",
+      "e5e6",
+      "d1d4",
+      "b7b6",
+      "f1c4",
+      "f8c5",
+      "d4d3",
+      "e6e7",
+      "c1e3",
+      "f6e4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 85
+     },
+     "wdlWhite": {
+      "win": 351,
+      "draw": 648,
+      "loss": 1
+     }
+    },
+    {
+     "pv": [
+      "f6e4",
+      "d1e2",
+      "d8e7",
+      "e2e4",
+      "d7d6",
+      "d2d4",
+      "d6e5",
+      "d4e5",
+      "b8c6",
+      "f1b5",
+      "c8d7",
+      "b1c3",
+      "e7b4",
+      "b5c4",
+      "d7e6",
+      "c4e6",
+      "f7e6",
+      "c1d2",
+      "e8c8",
+      "e1c1",
+      "d8d4",
+      "e4e2",
+      "b4a5",
+      "d2e3",
+      "d4d1",
+      "h1d1"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 87
+     },
+     "wdlWhite": {
+      "win": 374,
+      "draw": 625,
+      "loss": 1
+     }
+    }
+   ],
+   "bestSan": "d6",
+   "move": "f6e4",
+   "afterLines": [
+    {
+     "pv": [
+      "d1e2",
+      "d8e7",
+      "e2e4",
+      "d7d6",
+      "d2d4",
+      "d6e5",
+      "d4e5",
+      "b8c6",
+      "f1b5",
+      "c8d7",
+      "b1c3",
+      "e7b4",
+      "b5c4",
+      "e8c8",
+      "a2a3",
+      "b4c5",
+      "c4f7",
+      "c5e5",
+      "e4e5",
+      "c6e5",
+      "f7a2",
+      "f8d6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 82
+     },
+     "wdlWhite": {
+      "win": 322,
+      "draw": 677,
+      "loss": 1
+     }
+    },
+    {
+     "pv": [
+      "d2d4",
+      "d7d5",
+      "b1d2",
+      "f8d6",
+      "d2e4",
+      "d5e4",
+      "e5c4",
+      "e8g8",
+      "f1e2",
+      "f8e8",
+      "c4d6",
+      "c7d6",
+      "c2c4",
+      "b8c6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 28
+     },
+     "wdlWhite": {
+      "win": 50,
+      "draw": 945,
+      "loss": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "fen": "4k3/p6p/8/2n1b3/8/3PK3/P6P/7R w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "d3d4",
+      "e5d6",
+      "d4c5",
+      "d6c5",
+      "e3e2",
+      "e8e7",
+      "h1d1",
+      "e7f7",
+      "d1d5",
+      "c5g1",
+      "h2h3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 595
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "h1e1",
+      "c5d7",
+      "d3d4",
+      "e5h2",
+      "e3d3",
+      "e8d8",
+      "e1h1",
+      "h2c7",
+      "h1h7",
+      "d7f6",
+      "h7f7",
+      "f6e8",
+      "d4d5",
+      "c7b6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 16
+     },
+     "wdlWhite": {
+      "win": 10,
+      "draw": 988,
+      "loss": 2
+     }
+    },
+    {
+     "pv": [
+      "h2h4",
+      "e5c7",
+      "e3d4",
+      "c7b6",
+      "d4c4",
+      "e8e7",
+      "h4h5",
+      "c5d7",
+      "c4d5",
+      "d7f6",
+      "d5c6",
+      "e7f7",
+      "c6d6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 16
+     },
+     "wdlWhite": {
+      "win": 10,
+      "draw": 988,
+      "loss": 2
+     }
+    }
+   ],
+   "bestSan": "d4"
+  },
+  {
+   "id": "o01",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "lines": [
+    {
+     "pv": [
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "d2d4",
+      "e5d4",
+      "f1e1",
+      "d7d5",
+      "a4c6",
+      "b7c6",
+      "d1d4",
+      "d8f6",
+      "b1d2",
+      "f6d4",
+      "f3d4",
+      "c6c5",
+      "d2e4",
+      "c5d4",
+      "e4f6",
+      "e8d8",
+      "f6d5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 28
+     },
+     "wdlWhite": {
+      "win": 54,
+      "draw": 940,
+      "loss": 6
+     }
+    },
+    {
+     "pv": [
+      "f1c4",
+      "g8f6",
+      "d2d3",
+      "f8c5",
+      "c2c3",
+      "c5b6",
+      "e1g1",
+      "d7d6",
+      "h2h3",
+      "e8g8",
+      "f1e1",
+      "h7h6",
+      "b1d2",
+      "c6a5",
+      "d3d4",
+      "e5d4",
+      "c3d4",
+      "a5c4",
+      "d2c4",
+      "d6d5",
+      "c4b6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 24
+     },
+     "wdlWhite": {
+      "win": 47,
+      "draw": 946,
+      "loss": 7
+     }
+    },
+    {
+     "pv": [
+      "d2d4",
+      "e5d4",
+      "f3d4",
+      "g8f6",
+      "d4c6",
+      "b7c6",
+      "e4e5",
+      "d8e7",
+      "d1e2",
+      "f6d5",
+      "g2g3",
+      "g7g6",
+      "f1g2",
+      "f8g7",
+      "e1g1",
+      "e8g8",
+      "f1e1",
+      "f8e8",
+      "c1d2",
+      "d5b6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 23
+     },
+     "wdlWhite": {
+      "win": 44,
+      "draw": 948,
+      "loss": 8
+     }
+    }
+   ],
+   "bestSan": "Bb5"
+  },
+  {
+   "id": "o02",
+   "fen": "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+   "lines": [
+    {
+     "pv": [
+      "b1c3",
+      "g8e7",
+      "d2d4",
+      "a7a6",
+      "b5e2",
+      "e5d4",
+      "f3d4",
+      "g7g6",
+      "c1e3",
+      "f8g7",
+      "d1d2",
+      "e8g8",
+      "f2f4",
+      "c6d4",
+      "e3d4",
+      "g7d4",
+      "d2d4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 67
+     },
+     "wdlWhite": {
+      "win": 210,
+      "draw": 789,
+      "loss": 1
+     }
+    },
+    {
+     "pv": [
+      "d2d4",
+      "e5d4",
+      "f3d4",
+      "c8d7",
+      "b1c3",
+      "g7g6",
+      "c1e3",
+      "f8g7",
+      "d1d2",
+      "g8f6",
+      "b5e2",
+      "e8g8",
+      "f2f3",
+      "f8e8",
+      "g2g4",
+      "c6d4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 58
+     },
+     "wdlWhite": {
+      "win": 158,
+      "draw": 840,
+      "loss": 2
+     }
+    },
+    {
+     "pv": [
+      "e1g1",
+      "g8f6",
+      "f1e1",
+      "f8e7",
+      "b5a4",
+      "e8g8",
+      "c2c3",
+      "a8b8",
+      "d2d4",
+      "c8g4",
+      "h2h3",
+      "g4f3",
+      "d1f3",
+      "e5d4",
+      "a4c6",
+      "b7c6",
+      "c3d4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 50
+     },
+     "wdlWhite": {
+      "win": 119,
+      "draw": 878,
+      "loss": 3
+     }
+    }
+   ],
+   "bestSan": "Nc3"
+  },
+  {
+   "id": "o03",
+   "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2",
+   "lines": [
+    {
+     "pv": [
+      "g1f3",
+      "d7d6",
+      "d2d4",
+      "c5d4",
+      "f3d4",
+      "e7e5",
+      "d4f5",
+      "c8f5",
+      "e4f5",
+      "d6d5",
+      "b1c3",
+      "g8f6",
+      "c1g5",
+      "f8b4",
+      "g5f6",
+      "d8f6",
+      "d1d5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 37
+     },
+     "wdlWhite": {
+      "win": 75,
+      "draw": 921,
+      "loss": 4
+     }
+    },
+    {
+     "pv": [
+      "b1c3",
+      "a7a6",
+      "g1f3",
+      "e7e6",
+      "d2d4",
+      "c5d4",
+      "f3d4",
+      "d8c7",
+      "d1f3",
+      "g8f6",
+      "c1g5",
+      "f8e7",
+      "f3g3",
+      "c7g3",
+      "h2g3",
+      "d7d6",
+      "e1c1",
+      "h7h6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 30
+     },
+     "wdlWhite": {
+      "win": 58,
+      "draw": 936,
+      "loss": 6
+     }
+    },
+    {
+     "pv": [
+      "g1e2",
+      "g8f6",
+      "b1c3",
+      "d7d5",
+      "e4d5",
+      "f6d5",
+      "c3d5",
+      "d8d5",
+      "d2d4",
+      "b8c6",
+      "c1e3",
+      "c6d4",
+      "e2d4",
+      "c5d4",
+      "d1d4",
+      "d5d4",
+      "e3d4",
+      "c8d7",
+      "f1e2",
+      "d7c6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 28
+     },
+     "wdlWhite": {
+      "win": 54,
+      "draw": 940,
+      "loss": 6
+     }
+    }
+   ],
+   "bestSan": "Nf3"
+  },
+  {
+   "id": "o04",
+   "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq c3 0 2",
+   "lines": [
+    {
+     "pv": [
+      "e7e6",
+      "b1c3",
+      "g8f6",
+      "c1g5",
+      "f8e7",
+      "e2e3",
+      "e8g8",
+      "g1f3",
+      "h7h6",
+      "g5h4",
+      "f6e4",
+      "h4e7",
+      "d8e7",
+      "c4d5",
+      "e4c3",
+      "b2c3",
+      "e6d5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 23
+     },
+     "wdlWhite": {
+      "win": 45,
+      "draw": 948,
+      "loss": 7
+     }
+    },
+    {
+     "pv": [
+      "d5c4",
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "e5d4",
+      "f1c4",
+      "f8b4",
+      "b1d2",
+      "b8c6",
+      "e1g1",
+      "g8f6",
+      "e4e5",
+      "f6d5",
+      "a2a3",
+      "b4e7",
+      "d1b3",
+      "c6a5",
+      "b3a4",
+      "c7c6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 29
+     },
+     "wdlWhite": {
+      "win": 56,
+      "draw": 938,
+      "loss": 6
+     }
+    },
+    {
+     "pv": [
+      "c7c6",
+      "b1c3",
+      "g8f6",
+      "e2e3",
+      "e7e6",
+      "g1f3",
+      "f8e7",
+      "f1d3",
+      "e8g8",
+      "e1g1",
+      "c6c5",
+      "d1e2",
+      "b7b6",
+      "f1d1"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 29
+     },
+     "wdlWhite": {
+      "win": 57,
+      "draw": 937,
+      "loss": 6
+     }
+    }
+   ],
+   "bestSan": "e6"
+  },
+  {
+   "id": "o05",
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+   "lines": [
+    {
+     "pv": [
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6",
+      "e1g1",
+      "f8e7",
+      "f1e1",
+      "b7b5",
+      "a4b3",
+      "d7d6",
+      "c2c3",
+      "c6a5",
+      "b3c2",
+      "c7c5",
+      "d2d4",
+      "c5d4",
+      "c3d4",
+      "e8g8",
+      "a2a4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 38
+     },
+     "wdlWhite": {
+      "win": 79,
+      "draw": 917,
+      "loss": 4
+     }
+    },
+    {
+     "pv": [
+      "b1c3",
+      "b8c6",
+      "g1f3",
+      "g8f6",
+      "f1b5",
+      "c6d4",
+      "f3d4",
+      "e5d4",
+      "e4e5",
+      "d4c3",
+      "e5f6",
+      "d8f6",
+      "d2c3",
+      "f6e5",
+      "b5e2",
+      "f8c5",
+      "e1g1",
+      "e8g8",
+      "e2f3",
+      "c7c6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 14
+     },
+     "wdlWhite": {
+      "win": 32,
+      "draw": 958,
+      "loss": 10
+     }
+    },
+    {
+     "pv": [
+      "d2d4",
+      "e5d4",
+      "g1f3",
+      "f8b4",
+      "c1d2",
+      "b4d2",
+      "b1d2",
+      "b8c6",
+      "f1b5",
+      "g8e7",
+      "d2b3",
+      "e8g8",
+      "b3d4",
+      "e7g6",
+      "e1g1",
+      "c6d4",
+      "d1d4",
+      "d7d6",
+      "f1e1",
+      "c8g4",
+      "d4c3",
+      "g4f3",
+      "c3f3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -1
+     },
+     "wdlWhite": {
+      "win": 18,
+      "draw": 963,
+      "loss": 19
+     }
+    }
+   ],
+   "bestSan": "Nf3",
+   "move": "d1h5",
+   "afterLines": [
+    {
+     "pv": [
+      "b8c6",
+      "f1c4",
+      "g7g6",
+      "h5f3",
+      "g8f6",
+      "g1e2",
+      "d7d6",
+      "b1c3",
+      "f8g7",
+      "d2d3",
+      "e8g8",
+      "c4b3",
+      "c6a5",
+      "h2h3",
+      "c7c6",
+      "g2g4",
+      "h7h6",
+      "f3g3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -30
+     },
+     "wdlWhite": {
+      "win": 6,
+      "draw": 937,
+      "loss": 57
+     }
+    },
+    {
+     "pv": [
+      "d7d6",
+      "f1c4",
+      "g7g6",
+      "h5d1",
+      "f8g7",
+      "d2d3",
+      "c7c6",
+      "g1f3",
+      "g8f6",
+      "a2a4",
+      "d6d5",
+      "e4d5",
+      "c6d5",
+      "c4b5",
+      "f6d7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -21
+     },
+     "wdlWhite": {
+      "win": 8,
+      "draw": 951,
+      "loss": 41
+     }
+    }
+   ]
+  },
+  {
+   "id": "o06",
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+   "lines": [
+    {
+     "pv": [
+      "c2c3",
+      "c5b6",
+      "e1g1",
+      "e8g8",
+      "a2a4",
+      "a7a5",
+      "f1e1",
+      "d7d6",
+      "b1d2",
+      "c8e6",
+      "h2h3",
+      "f6d7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 22
+     },
+     "wdlWhite": {
+      "win": 43,
+      "draw": 949,
+      "loss": 8
+     }
+    },
+    {
+     "pv": [
+      "a2a4",
+      "e8g8",
+      "c2c3",
+      "a7a5",
+      "e1g1",
+      "d7d6",
+      "b1d2",
+      "c8e6",
+      "h2h3",
+      "h7h6",
+      "f1e1",
+      "e6c4",
+      "d2c4",
+      "d8d7",
+      "c4e3",
+      "c5e3",
+      "e1e3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 20
+     },
+     "wdlWhite": {
+      "win": 39,
+      "draw": 953,
+      "loss": 8
+     }
+    },
+    {
+     "pv": [
+      "e1g1",
+      "d7d6",
+      "c2c3",
+      "a7a5",
+      "c4b3",
+      "c5b6",
+      "f1e1",
+      "c8e6",
+      "b1d2",
+      "e6b3",
+      "a2b3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 14
+     },
+     "wdlWhite": {
+      "win": 32,
+      "draw": 958,
+      "loss": 10
+     }
+    }
+   ],
+   "bestSan": "c3",
+   "move": "e1g1",
+   "afterLines": [
+    {
+     "pv": [
+      "e8g8",
+      "c2c3",
+      "d7d6",
+      "b2b4",
+      "c5b6",
+      "a2a4",
+      "a7a5",
+      "b4b5",
+      "c6e7",
+      "b1d2",
+      "c7c6",
+      "d3d4",
+      "e5d4",
+      "c3d4",
+      "d6d5",
+      "e4e5",
+      "f6h5",
+      "c4b3",
+      "h5f4",
+      "f1e1",
+      "e7g6",
+      "b3c2",
+      "c6b5",
+      "a4b5",
+      "c8g4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 17
+     },
+     "wdlWhite": {
+      "win": 36,
+      "draw": 955,
+      "loss": 9
+     }
+    },
+    {
+     "pv": [
+      "d7d6",
+      "c2c3",
+      "e8g8",
+      "h2h3",
+      "a7a5",
+      "f1e1",
+      "h7h6",
+      "c4b3",
+      "c5a7",
+      "b1d2",
+      "c8e6",
+      "b3c2",
+      "f8e8",
+      "c2a4",
+      "e6d7",
+      "d2f1",
+      "c6e7",
+      "a4c2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 23
+     },
+     "wdlWhite": {
+      "win": 44,
+      "draw": 948,
+      "loss": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "o07",
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+   "lines": [
+    {
+     "pv": [
+      "b8c6",
+      "f1b5",
+      "g8f6",
+      "e1g1",
+      "f6e4",
+      "f1e1",
+      "e4d6",
+      "f3e5",
+      "c6e5",
+      "e1e5",
+      "f8e7",
+      "b5f1",
+      "e8g8",
+      "b1c3",
+      "d6e8",
+      "e5e1",
+      "c7c6",
+      "d1e2",
+      "e7f6",
+      "c3e4",
+      "d7d5",
+      "e4f6",
+      "e8f6",
+      "d2d4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 23
+     },
+     "wdlWhite": {
+      "win": 45,
+      "draw": 948,
+      "loss": 7
+     }
+    },
+    {
+     "pv": [
+      "g8f6",
+      "f3e5",
+      "d7d6",
+      "e5f3",
+      "f6e4",
+      "d2d4",
+      "d6d5",
+      "f1d3",
+      "f8d6",
+      "e1g1",
+      "e8g8",
+      "c2c4",
+      "c7c6",
+      "f1e1",
+      "f8e8",
+      "b1c3",
+      "e4c3",
+      "b2c3",
+      "e8e1",
+      "d1e1",
+      "h7h6",
+      "c4c5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 38
+     },
+     "wdlWhite": {
+      "win": 78,
+      "draw": 918,
+      "loss": 4
+     }
+    },
+    {
+     "pv": [
+      "d7d6",
+      "d2d4",
+      "b8d7",
+      "f1c4",
+      "g8f6",
+      "d4e5",
+      "d7e5",
+      "f3e5",
+      "d6e5",
+      "d1d8",
+      "e8d8",
+      "f2f3",
+      "d8e7",
+      "c1e3",
+      "c8e6",
+      "b1a3",
+      "a7a6",
+      "e3c5",
+      "e7d7",
+      "e1c1",
+      "d7c6",
+      "c5f8",
+      "h8f8",
+      "c4e6",
+      "f7e6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 54
+     },
+     "wdlWhite": {
+      "win": 136,
+      "draw": 862,
+      "loss": 2
+     }
+    }
+   ],
+   "bestSan": "Nc6",
+   "move": "f7f6",
+   "afterLines": [
+    {
+     "pv": [
+      "f3e5",
+      "d8e7",
+      "e5f3",
+      "e7e4",
+      "f1e2",
+      "d7d5",
+      "e1g1",
+      "b8c6",
+      "f1e1",
+      "e8d8",
+      "b1c3",
+      "e4f5",
+      "a1b1",
+      "g8h6",
+      "d2d4",
+      "g7g5",
+      "e2d3",
+      "f5d7",
+      "b2b4",
+      "f8b4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 187
+     },
+     "wdlWhite": {
+      "win": 969,
+      "draw": 31,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "f1c4",
+      "d7d6",
+      "d2d4",
+      "b8c6",
+      "h2h3",
+      "g7g6",
+      "e1g1",
+      "c6a5",
+      "c4e2",
+      "a7a6",
+      "b1c3",
+      "f8g7",
+      "d4e5",
+      "f6e5",
+      "b2b4",
+      "a5c6",
+      "e2c4",
+      "h7h6",
+      "a2a4",
+      "c6b4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 169
+     },
+     "wdlWhite": {
+      "win": 940,
+      "draw": 60,
+      "loss": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "o08",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+   "lines": [
+    {
+     "pv": [
+      "g7g6",
+      "h5d1",
+      "f8g7",
+      "b1c3",
+      "g8e7",
+      "g1e2",
+      "c6d4",
+      "e2d4",
+      "e5d4",
+      "c3d5",
+      "e7d5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -24
+     },
+     "wdlWhite": {
+      "win": 7,
+      "draw": 946,
+      "loss": 47
+     }
+    },
+    {
+     "pv": [
+      "d8e7",
+      "b1c3",
+      "c6d4",
+      "h5d1",
+      "c7c6",
+      "g1f3",
+      "d7d6",
+      "a2a4",
+      "g7g6",
+      "f3d4",
+      "e5d4",
+      "c3e2",
+      "e7e4",
+      "e1g1",
+      "d6d5",
+      "f1e1",
+      "e4h4",
+      "g2g3",
+      "h4f6",
+      "e2f4",
+      "g8e7",
+      "c4d5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -11
+     },
+     "wdlWhite": {
+      "win": 12,
+      "draw": 960,
+      "loss": 28
+     }
+    },
+    {
+     "pv": [
+      "d8f6",
+      "b1c3",
+      "f8c5",
+      "g1f3",
+      "g7g6",
+      "h5g5",
+      "h7h6",
+      "g5g3",
+      "g8e7",
+      "c3b5",
+      "c5b6",
+      "d2d4",
+      "d7d6",
+      "d4e5",
+      "d6e5",
+      "c1e3",
+      "b6a5",
+      "c2c3",
+      "c8e6",
+      "f3d2",
+      "a7a6",
+      "b5a3",
+      "b7b5",
+      "c4e6",
+      "f6e6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 19
+     },
+     "wdlWhite": {
+      "win": 39,
+      "draw": 952,
+      "loss": 9
+     }
+    }
+   ],
+   "bestSan": "g6"
+  },
+  {
+   "id": "o09",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+   "lines": [
+    {
+     "pv": [
+      "g7g6",
+      "h5d1",
+      "g8f6",
+      "b1c3",
+      "c6a5",
+      "d2d3",
+      "d7d6",
+      "a2a4",
+      "a5c4",
+      "d3c4",
+      "f8g7",
+      "g1e2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -28
+     },
+     "wdlWhite": {
+      "win": 6,
+      "draw": 941,
+      "loss": 53
+     }
+    },
+    {
+     "pv": [
+      "d8e7",
+      "b1c3",
+      "c6d4",
+      "h5d1",
+      "c7c6",
+      "g1f3",
+      "d7d6",
+      "h2h3",
+      "g8f6",
+      "a2a4",
+      "g7g5",
+      "a4a5",
+      "h8g8",
+      "d2d3",
+      "g5g4",
+      "f3d4",
+      "e5d4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -7
+     },
+     "wdlWhite": {
+      "win": 14,
+      "draw": 962,
+      "loss": 24
+     }
+    },
+    {
+     "pv": [
+      "d8f6",
+      "b1c3",
+      "f8c5",
+      "g1f3",
+      "g8e7",
+      "d2d3",
+      "d7d6",
+      "c1e3",
+      "c6d4",
+      "e3d4",
+      "c5d4",
+      "f3d4",
+      "e5d4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 17
+     },
+     "wdlWhite": {
+      "win": 35,
+      "draw": 955,
+      "loss": 10
+     }
+    }
+   ],
+   "bestSan": "g6",
+   "move": "g8f6",
+   "afterLines": [
+    {
+     "pv": [
+      "h5f7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 1
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "h5g5",
+      "f6e4",
+      "g5d8",
+      "e8d8",
+      "c4f7",
+      "f8c5",
+      "g1f3",
+      "c5f2",
+      "e1d1",
+      "f2d4",
+      "f7d5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -206
+     },
+     "wdlWhite": {
+      "win": 0,
+      "draw": 14,
+      "loss": 986
+     }
+    }
+   ]
+  },
+  {
+   "id": "o10",
+   "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 9",
+   "lines": [
+    {
+     "pv": [
+      "g2g4",
+      "c8d7",
+      "c1b1",
+      "a8c8",
+      "f1e2",
+      "a7a6",
+      "h2h4",
+      "h7h5",
+      "a2a3",
+      "b7b5",
+      "d4c6",
+      "d7c6",
+      "c3d5",
+      "c6d5",
+      "e4d5",
+      "d8c7",
+      "e3d4",
+      "f6d5",
+      "d4g7",
+      "g8g7",
+      "g4h5",
+      "f8h8",
+      "h5g6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 181
+     },
+     "wdlWhite": {
+      "win": 965,
+      "draw": 35,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "f1c4",
+      "c8d7",
+      "h2h4",
+      "h7h5",
+      "c4b3",
+      "c6d4",
+      "e3d4",
+      "b7b5",
+      "g2g4",
+      "a7a5",
+      "d4f6",
+      "g7f6",
+      "g4h5",
+      "a5a4",
+      "b3d5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 130
+     },
+     "wdlWhite": {
+      "win": 772,
+      "draw": 228,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "h2h4",
+      "d6d5",
+      "d4c6",
+      "b7c6",
+      "e3h6",
+      "c8e6",
+      "h6g7",
+      "g8g7",
+      "e4d5",
+      "c6d5",
+      "h4h5",
+      "d8b6",
+      "h5g6",
+      "f7g6",
+      "d2h6",
+      "g7f7",
+      "c3e2",
+      "a8b8",
+      "b2b3",
+      "a7a5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 128
+     },
+     "wdlWhite": {
+      "win": 756,
+      "draw": 244,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "g4"
+  },
+  {
+   "id": "s01",
+   "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 0 9",
+   "lines": [
+    {
+     "pv": [
+      "a2a3",
+      "b7b6",
+      "f1e1",
+      "c8b7",
+      "c4a2",
+      "a8c8",
+      "c1f4",
+      "h7h6",
+      "f4g3",
+      "e7d6",
+      "g3h4",
+      "g7g5",
+      "h4g3",
+      "d6g3",
+      "f2g3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 14
+     },
+     "wdlWhite": {
+      "win": 25,
+      "draw": 967,
+      "loss": 8
+     }
+    },
+    {
+     "pv": [
+      "f1e1",
+      "b7b6",
+      "a2a3",
+      "c8b7",
+      "c4a2",
+      "a8c8",
+      "c1f4",
+      "e7d6",
+      "f4e5",
+      "d6b8",
+      "d1e2",
+      "c6e5",
+      "d4e5",
+      "f6d7",
+      "a1d1",
+      "b7f3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 14
+     },
+     "wdlWhite": {
+      "win": 25,
+      "draw": 967,
+      "loss": 8
+     }
+    },
+    {
+     "pv": [
+      "c4b3",
+      "b7b6",
+      "d4d5",
+      "e6d5",
+      "c3d5",
+      "c8g4",
+      "h2h3",
+      "g4f3",
+      "d1f3",
+      "c6d4",
+      "f3d1",
+      "d4b3",
+      "d5f6",
+      "e7f6",
+      "d1b3",
+      "a8c8"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 8
+     },
+     "wdlWhite": {
+      "win": 20,
+      "draw": 970,
+      "loss": 10
+     }
+    }
+   ],
+   "bestSan": "a3"
+  },
+  {
+   "id": "s02",
+   "fen": "2r3k1/pp3ppp/8/8/8/8/PP3PPP/3R2K1 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "g2g3",
+      "c8b8",
+      "d1d7",
+      "g7g6",
+      "g1g2",
+      "a7a5",
+      "g2f3",
+      "b7b5",
+      "f3e4",
+      "g8g7",
+      "d7d5",
+      "a5a4",
+      "e4d3",
+      "b8b6",
+      "d3d4",
+      "g7f6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 27
+     },
+     "wdlWhite": {
+      "win": 18,
+      "draw": 981,
+      "loss": 1
+     }
+    },
+    {
+     "pv": [
+      "h2h3",
+      "g7g6",
+      "d1d7",
+      "c8c1",
+      "g1h2",
+      "b7b5",
+      "d7a7",
+      "c1c2",
+      "b2b3",
+      "c2f2",
+      "a7a5",
+      "g8g7",
+      "a5a7",
+      "f2d2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 0
+     },
+     "wdlWhite": {
+      "win": 4,
+      "draw": 992,
+      "loss": 4
+     }
+    },
+    {
+     "pv": [
+      "g1f1",
+      "g7g6",
+      "d1d7",
+      "c8c1",
+      "f1e2",
+      "b7b6",
+      "e2e3",
+      "c1c2",
+      "d7d2",
+      "c2c5",
+      "b2b3",
+      "g8g7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -9
+     },
+     "wdlWhite": {
+      "win": 3,
+      "draw": 990,
+      "loss": 7
+     }
+    }
+   ],
+   "bestSan": "g3"
+  },
+  {
+   "id": "s03",
+   "fen": "r2q1rk1/pp2bppp/3p1n2/2pPp3/4P3/2N5/PP2BPPP/R2Q1RK1 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "g2g3",
+      "g7g6",
+      "a2a4",
+      "h7h5",
+      "h2h4",
+      "b7b6",
+      "g1g2",
+      "g8g7",
+      "e2d3",
+      "f6g4",
+      "d1c2",
+      "g4h6",
+      "c2e2",
+      "a8b8",
+      "f1h1",
+      "f7f5",
+      "e4f5",
+      "h6f5",
+      "d3f5",
+      "f8f5",
+      "f2f3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -39
+     },
+     "wdlWhite": {
+      "win": 1,
+      "draw": 946,
+      "loss": 53
+     }
+    },
+    {
+     "pv": [
+      "a2a4",
+      "g7g6",
+      "a4a5",
+      "a8b8",
+      "d1c2",
+      "h7h5",
+      "a1a4",
+      "a7a6",
+      "c3b1",
+      "f6e8",
+      "b1a3",
+      "g8g7",
+      "f1a1",
+      "e7g5",
+      "a3c4",
+      "e8c7",
+      "b2b4",
+      "c5b4",
+      "a4b4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -41
+     },
+     "wdlWhite": {
+      "win": 1,
+      "draw": 942,
+      "loss": 57
+     }
+    },
+    {
+     "pv": [
+      "d1c2",
+      "g7g6",
+      "a2a4",
+      "a8b8",
+      "a4a5",
+      "g8g7",
+      "a1a4",
+      "a7a6",
+      "c3b1",
+      "f6e8",
+      "b1a3",
+      "h7h5",
+      "f1a1",
+      "e7g5",
+      "a3c4",
+      "e8c7",
+      "c4a3",
+      "d8d7",
+      "h2h3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -41
+     },
+     "wdlWhite": {
+      "win": 1,
+      "draw": 942,
+      "loss": 57
+     }
+    }
+   ],
+   "bestSan": "g3"
+  },
+  {
+   "id": "s04",
+   "fen": "8/5k2/3p1p2/p1pPpPp1/P1P1P1P1/3B4/5K2/8 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "f2f3",
+      "f7g8",
+      "f3f2",
+      "g8g7",
+      "f2e2",
+      "g7h7",
+      "d3c2",
+      "h7g8",
+      "e2e3",
+      "g8g7",
+      "e3d2",
+      "g7h6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 0
+     },
+     "wdlWhite": {
+      "win": 4,
+      "draw": 992,
+      "loss": 4
+     }
+    },
+    {
+     "pv": [
+      "d3e2",
+      "f7f8",
+      "f2e3",
+      "f8g8",
+      "e2d3",
+      "g8g7",
+      "e3f2",
+      "g7g8"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 0
+     },
+     "wdlWhite": {
+      "win": 4,
+      "draw": 992,
+      "loss": 4
+     }
+    },
+    {
+     "pv": [
+      "f2e2",
+      "f7g7",
+      "e2e3",
+      "g7g8",
+      "e3f3",
+      "g8f8",
+      "f3e2",
+      "f8f7",
+      "d3c2",
+      "f7g8",
+      "e2d2",
+      "g8f8",
+      "d2e3",
+      "f8g7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 0
+     },
+     "wdlWhite": {
+      "win": 4,
+      "draw": 992,
+      "loss": 4
+     }
+    }
+   ],
+   "bestSan": "Kf3"
+  },
+  {
+   "id": "s05",
+   "fen": "8/2bk4/3p4/2pPp3/2P1P3/3K4/8/3N4 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "d3e2",
+      "d7e7",
+      "e2f3",
+      "e7f6",
+      "f3g4",
+      "f6g6",
+      "d1e3",
+      "c7a5",
+      "e3f5",
+      "a5c7",
+      "f5h4",
+      "g6f6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 49
+     },
+     "wdlWhite": {
+      "win": 57,
+      "draw": 943,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "d3d2",
+      "d7e7",
+      "d2e2",
+      "e7f6",
+      "e2f3",
+      "f6g5",
+      "f3g3",
+      "c7b6",
+      "d1e3",
+      "b6a5",
+      "e3f5",
+      "a5c7",
+      "f5g7",
+      "c7b8",
+      "g3f3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 1
+     },
+     "wdlWhite": {
+      "win": 4,
+      "draw": 992,
+      "loss": 4
+     }
+    },
+    {
+     "pv": [
+      "d1e3",
+      "d7e7",
+      "d3e2",
+      "e7f6",
+      "e2f3",
+      "f6g5",
+      "f3g3",
+      "c7b8",
+      "e3f5",
+      "g5h5",
+      "f5e7",
+      "b8c7",
+      "e7c6",
+      "h5g5",
+      "c6a7",
+      "g5h5",
+      "a7c6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 0
+     },
+     "wdlWhite": {
+      "win": 4,
+      "draw": 992,
+      "loss": 4
+     }
+    }
+   ],
+   "bestSan": "Ke2"
+  },
+  {
+   "id": "s06",
+   "fen": "4k3/4q3/8/8/8/8/4Q3/R3K3 w Q - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "a1a7",
+      "e7e2",
+      "e1e2",
+      "e8d8",
+      "e2f2",
+      "d8c8",
+      "f2e3",
+      "c8b8",
+      "a7h7",
+      "b8c8",
+      "e3d4",
+      "c8d8",
+      "d4d5",
+      "d8e8",
+      "d5d6",
+      "e8f8",
+      "h7e7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 694
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "a1a6",
+      "e7e2",
+      "e1e2",
+      "e8e7",
+      "e2e3",
+      "e7d7",
+      "e3f4",
+      "d7c7",
+      "f4e5",
+      "c7b8",
+      "a6h6",
+      "b8b7",
+      "e5d4",
+      "b7c7",
+      "d4d5",
+      "c7b7",
+      "d5c5",
+      "b7c7",
+      "h6h7",
+      "c7d8",
+      "c5d5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 626
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "a1a8",
+      "e8f7",
+      "e2e7",
+      "f7e7",
+      "a8a6",
+      "e7f7",
+      "e1e2",
+      "f7e7",
+      "e2e3",
+      "e7f7",
+      "e3d4",
+      "f7e7",
+      "d4e5",
+      "e7d7",
+      "e5d5",
+      "d7c7",
+      "a6h6",
+      "c7b7",
+      "d5c5",
+      "b7c7",
+      "h6h7",
+      "c7d8",
+      "c5d4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 626
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "Ra7",
+   "move": "e2e7",
+   "afterLines": [
+    {
+     "pv": [
+      "e8e7",
+      "a1a6",
+      "e7d7",
+      "e1e2",
+      "d7c7",
+      "e2e3",
+      "c7d7",
+      "e3d4",
+      "d7c7",
+      "a6h6",
+      "c7d7",
+      "d4e5",
+      "d7c7",
+      "e5d5",
+      "c7b7",
+      "d5c5",
+      "b7c7",
+      "h6h7",
+      "c7d8",
+      "c5d6",
+      "d8e8",
+      "h7a7",
+      "e8f8",
+      "d6e6",
+      "f8g8",
+      "e6f6",
+      "g8h8",
+      "a7d7",
+      "h8g8",
+      "d7d3",
+      "g8h8",
+      "f6f7",
+      "h8h7",
+      "d3h3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 17
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "fen": "6k1/pp3ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "b1b7",
+      "h7h6",
+      "b7a7",
+      "g8f8",
+      "a7a8",
+      "f8e7",
+      "a8a1",
+      "e7d6",
+      "a1e1",
+      "d6c5",
+      "g2g4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 596
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "b1c1",
+      "g7g6",
+      "c1c7",
+      "b7b5",
+      "c7a7",
+      "b5b4",
+      "a7a6",
+      "b4b3",
+      "a6b6",
+      "g6g5",
+      "b6b3",
+      "g5g4",
+      "b3b5",
+      "g8f8"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 590
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "b1d1",
+      "g7g6",
+      "d1d7",
+      "b7b5",
+      "d7a7",
+      "b5b4",
+      "a7b7",
+      "b4b3",
+      "b7b3",
+      "f7f6",
+      "b3b7",
+      "g8h8",
+      "b7a7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 586
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "Rxb7"
+  },
+  {
+   "id": "s08",
+   "fen": "8/p4k2/8/8/8/8/P4K1P/8 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "f2e2",
+      "f7f6",
+      "e2d3",
+      "f6g5",
+      "d3c4",
+      "g5g4",
+      "c4b4",
+      "g4h3",
+      "b4b5",
+      "h3g2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 674
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "f2f3",
+      "f7g6",
+      "f3e2",
+      "g6g5",
+      "e2d3",
+      "g5g4",
+      "d3c4",
+      "g4h3",
+      "c4b5",
+      "h3h2",
+      "a2a4",
+      "h2g2",
+      "b5a6",
+      "g2g3",
+      "a6a7",
+      "g3g2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 668
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "f2e3",
+      "f7e6",
+      "e3d4",
+      "e6f5",
+      "d4c5",
+      "f5g4",
+      "c5b5",
+      "g4h3",
+      "b5a6",
+      "h3h2",
+      "a6a7",
+      "h2g3",
+      "a2a4",
+      "g3h3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 664
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "Ke2"
+  },
+  {
+   "id": "s09",
+   "fen": "8/pp3kpp/8/8/8/8/PP3PPP/6K1 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "f2f4",
+      "f7e6",
+      "g1f2",
+      "e6d5",
+      "f2e3",
+      "a7a5",
+      "g2g4",
+      "b7b5",
+      "e3d3",
+      "b5b4",
+      "b2b3",
+      "h7h6",
+      "h2h4",
+      "g7g6",
+      "d3e3",
+      "d5e6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 345
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "g1f1",
+      "f7e6",
+      "f1e2",
+      "g7g5",
+      "e2e3",
+      "e6e5",
+      "e3f3",
+      "e5f5",
+      "b2b3",
+      "b7b6",
+      "h2h3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 291
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "f2f3",
+      "f7e6",
+      "g1f2",
+      "g7g5",
+      "f2e3",
+      "e6e5",
+      "a2a4",
+      "b7b6",
+      "g2g3",
+      "h7h6",
+      "e3d3",
+      "a7a6",
+      "d3e3",
+      "h6h5",
+      "e3d3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 276
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "f4"
+  },
+  {
+   "id": "e01",
+   "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "e6f6",
+      "e8d7",
+      "e5e6",
+      "d7e8",
+      "e6e7",
+      "e8d7",
+      "f6f7",
+      "d7d6",
+      "e7e8q",
+      "d6c5",
+      "e8e4",
+      "c5b5",
+      "f7e6",
+      "b5c5",
+      "e6e5",
+      "c5b6",
+      "e5d6",
+      "b6b5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 1053
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "e6d6",
+      "e8d8",
+      "d6e6",
+      "d8c7",
+      "e6f6",
+      "c7c6",
+      "e5e6",
+      "c6b5",
+      "e6e7",
+      "b5a6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 852
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "e6f5",
+      "e8e7",
+      "f5e4",
+      "e7f7",
+      "e4f4",
+      "f7e6",
+      "f4e3",
+      "e6e5",
+      "e3d3",
+      "e5e6",
+      "d3d2",
+      "e6e5",
+      "d2c3",
+      "e5d6",
+      "c3b4",
+      "d6e7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 12
+     },
+     "wdlWhite": {
+      "win": 8,
+      "draw": 990,
+      "loss": 2
+     }
+    }
+   ],
+   "bestSan": "Kf6"
+  },
+  {
+   "id": "e02",
+   "fen": "8/8/8/4k3/8/8/4P3/4K3 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "e1d2",
+      "e5e4",
+      "e2e3",
+      "e4e5",
+      "d2d3",
+      "e5d5",
+      "d3e2",
+      "d5e4",
+      "e2f2",
+      "e4d5",
+      "f2f3",
+      "d5e5",
+      "e3e4",
+      "e5d6",
+      "f3f2",
+      "d6e5",
+      "f2e3",
+      "e5d6",
+      "e3d2",
+      "d6e5",
+      "d2d3",
+      "e5d6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 12
+     },
+     "wdlWhite": {
+      "win": 8,
+      "draw": 990,
+      "loss": 2
+     }
+    },
+    {
+     "pv": [
+      "e1f2",
+      "e5e4",
+      "e2e3",
+      "e4e5",
+      "f2f3",
+      "e5f5",
+      "e3e4",
+      "f5e5",
+      "f3e3",
+      "e5d6",
+      "e3d2",
+      "d6e5",
+      "d2d3",
+      "e5d6",
+      "d3e3",
+      "d6d7",
+      "e3f3",
+      "d7d6",
+      "f3f4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 12
+     },
+     "wdlWhite": {
+      "win": 8,
+      "draw": 990,
+      "loss": 2
+     }
+    },
+    {
+     "pv": [
+      "e1f1",
+      "e5e4",
+      "f1f2",
+      "e4f4",
+      "e2e3",
+      "f4e4",
+      "f2e2",
+      "e4e5",
+      "e2f3",
+      "e5f5",
+      "e3e4",
+      "f5e5",
+      "f3e3",
+      "e5d6",
+      "e3d2",
+      "d6e5",
+      "d2e1"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 12
+     },
+     "wdlWhite": {
+      "win": 8,
+      "draw": 990,
+      "loss": 2
+     }
+    }
+   ],
+   "bestSan": "Kd2"
+  },
+  {
+   "id": "e03",
+   "fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "c1d1",
+      "d7c6",
+      "b8c8",
+      "a2b2",
+      "b7b8r",
+      "b2b8",
+      "c8b8",
+      "c6b5",
+      "d1d4",
+      "b5c5",
+      "d4h4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 471
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "c1c7",
+      "d7d8",
+      "c7c4",
+      "d8d7",
+      "c4d4",
+      "d7c6",
+      "b8c8",
+      "c6c5",
+      "d4d1",
+      "a2b2",
+      "b7b8q",
+      "b2b8",
+      "c8b8",
+      "c5b5",
+      "b8a7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 471
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "c1b1",
+      "a2a4",
+      "b1d1",
+      "d7c6",
+      "b8c8",
+      "a4b4",
+      "b7b8r",
+      "b4b8",
+      "c8b8",
+      "c6b5",
+      "b8b7",
+      "b5c4",
+      "b7c6",
+      "c4c3",
+      "c6b5",
+      "c3b2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 466
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "Rd1+"
+  },
+  {
+   "id": "e04",
+   "fen": "4k3/R7/1r6/4PK2/8/8/8/8 b - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "b6h6",
+      "a7g7",
+      "h6a6",
+      "g7g6",
+      "a6g6",
+      "f5g6",
+      "e8e7",
+      "g6f5",
+      "e7f7",
+      "f5g5",
+      "f7e6",
+      "g5f4",
+      "e6e7",
+      "f4e4",
+      "e7e6",
+      "e4d4",
+      "e6e7",
+      "d4e3",
+      "e7d7",
+      "e3d3",
+      "d7e6",
+      "d3e4",
+      "e6e7",
+      "e4f3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 3
+     },
+     "wdlWhite": {
+      "win": 5,
+      "draw": 992,
+      "loss": 3
+     }
+    },
+    {
+     "pv": [
+      "b6c6",
+      "a7g7",
+      "c6a6",
+      "g7g6",
+      "a6g6",
+      "f5g6",
+      "e8e7",
+      "g6f5",
+      "e7f7",
+      "f5g5",
+      "f7e6",
+      "g5f4",
+      "e6e7",
+      "f4e4",
+      "e7e6",
+      "e4d4",
+      "e6e7",
+      "d4d5",
+      "e7d7",
+      "e5e6",
+      "d7e8",
+      "d5e5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 3
+     },
+     "wdlWhite": {
+      "win": 5,
+      "draw": 992,
+      "loss": 3
+     }
+    },
+    {
+     "pv": [
+      "e8f8",
+      "a7d7",
+      "b6h6",
+      "d7d6",
+      "h6h2",
+      "f5e6",
+      "f8e8",
+      "d6c6",
+      "h2h6",
+      "e6d5",
+      "h6c6",
+      "d5c6",
+      "e8e7",
+      "c6d5",
+      "e7d7",
+      "d5c4",
+      "d7e6",
+      "c4d4",
+      "e6e7",
+      "d4e3",
+      "e7d7",
+      "e3f3",
+      "d7e7",
+      "f3e4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 6
+     },
+     "wdlWhite": {
+      "win": 5,
+      "draw": 992,
+      "loss": 3
+     }
+    }
+   ],
+   "bestSan": "Rh6"
+  },
+  {
+   "id": "e05",
+   "fen": "8/8/8/8/p7/8/8/4K2k w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "e1d2",
+      "h1g2",
+      "d2c3",
+      "g2f3",
+      "c3b4",
+      "f3e4",
+      "b4a4",
+      "e4d3",
+      "a4b3",
+      "d3e3",
+      "b3a3",
+      "e3f2",
+      "a3a4",
+      "f2f3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 0
+     },
+     "wdlWhite": {
+      "win": 4,
+      "draw": 992,
+      "loss": 4
+     }
+    },
+    {
+     "pv": [
+      "e1d1",
+      "h1g1",
+      "d1c2",
+      "g1f2",
+      "c2b2",
+      "f2e3",
+      "b2a3",
+      "e3e4",
+      "a3a4",
+      "e4d3",
+      "a4b3",
+      "d3e3",
+      "b3a4",
+      "e3f3",
+      "a4a3",
+      "f3g2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 0
+     },
+     "wdlWhite": {
+      "win": 4,
+      "draw": 992,
+      "loss": 4
+     }
+    },
+    {
+     "pv": [
+      "e1e2",
+      "a4a3",
+      "e2d3",
+      "a3a2",
+      "d3e4",
+      "h1g2",
+      "e4f5",
+      "g2f3",
+      "f5e5",
+      "f3f2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": -700
+     },
+     "wdlWhite": {
+      "win": 0,
+      "draw": 0,
+      "loss": 1000
+     }
+    }
+   ],
+   "bestSan": "Kd2"
+  },
+  {
+   "id": "e06",
+   "fen": "7k/8/6K1/7P/8/8/2B5/8 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "c2e4",
+      "h8g8",
+      "e4b7",
+      "g8h8",
+      "b7h1",
+      "h8g8",
+      "h1c6",
+      "g8h8",
+      "c6d7",
+      "h8g8",
+      "g6h6",
+      "g8h8",
+      "d7h3",
+      "h8g8",
+      "h3f1",
+      "g8h8",
+      "f1a6",
+      "h8g8",
+      "a6d3",
+      "g8h8",
+      "h6g6",
+      "h8g8",
+      "g6g5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 122
+     },
+     "wdlWhite": {
+      "win": 773,
+      "draw": 227,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "g6f6",
+      "h8g8",
+      "f6g6",
+      "g8h8",
+      "g6h6",
+      "h8g8",
+      "c2e4",
+      "g8h8",
+      "e4b7",
+      "h8g8",
+      "b7h1",
+      "g8h8",
+      "h1c6",
+      "h8g8",
+      "c6d7",
+      "g8h8",
+      "d7h3",
+      "h8g8",
+      "h3e6",
+      "g8h8",
+      "e6f5",
+      "h8g8",
+      "f5h7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 98
+     },
+     "wdlWhite": {
+      "win": 477,
+      "draw": 523,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "g6h6",
+      "h8g8",
+      "c2e4",
+      "g8h8",
+      "e4b7",
+      "h8g8",
+      "b7h1",
+      "g8h8",
+      "h1c6",
+      "h8g8",
+      "c6b5",
+      "g8h8",
+      "b5e8",
+      "h8g8",
+      "e8c6",
+      "g8h8",
+      "h6g6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 94
+     },
+     "wdlWhite": {
+      "win": 421,
+      "draw": 579,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "Be4"
+  },
+  {
+   "id": "e07",
+   "fen": "8/8/8/4k3/8/8/8/3QK3 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "e1f2",
+      "e5e6",
+      "f2e3",
+      "e6e7",
+      "e3e4",
+      "e7e6",
+      "d1d8",
+      "e6f7",
+      "e4f5",
+      "f7g7",
+      "d8d7",
+      "g7g8",
+      "f5f6",
+      "g8h8",
+      "d7g7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 8
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "d1d7",
+      "e5f4",
+      "e1f2",
+      "f4e4",
+      "f2e2",
+      "e4e5",
+      "e2e3",
+      "e5f6",
+      "e3f4",
+      "f6g6",
+      "d7e7",
+      "g6h6",
+      "f4f5",
+      "h6h5",
+      "e7h7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 8
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "e1e2",
+      "e5e6",
+      "e2e3",
+      "e6e7",
+      "e3e4",
+      "e7e6",
+      "d1d8",
+      "e6f7",
+      "e4f5",
+      "f7g7",
+      "d8d7",
+      "g7g8",
+      "f5f6",
+      "g8h8",
+      "d7g7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 8
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "Kf2"
+  },
+  {
+   "id": "e08",
+   "fen": "8/8/8/3k4/8/8/8/R3K3 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "a1a4",
+      "d5c5",
+      "e1d2",
+      "c5b5",
+      "a4a8",
+      "b5c6",
+      "d2d3",
+      "c6d6",
+      "d3d4",
+      "d6e6",
+      "a8a5",
+      "e6f6",
+      "d4e4",
+      "f6e7",
+      "e4e5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 720
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "e1e2",
+      "d5c4",
+      "e2d2",
+      "c4d4",
+      "a1a4",
+      "d4c5",
+      "d2d3",
+      "c5b6",
+      "a4a8",
+      "b6c7",
+      "a8a5",
+      "c7d6",
+      "d3e4",
+      "d6c6",
+      "e4d4",
+      "c6b6",
+      "a5d5",
+      "b6b7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 663
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "a1c1",
+      "d5d4",
+      "e1d2",
+      "d4e4",
+      "c1a1",
+      "e4d4",
+      "a1a4",
+      "d4d5",
+      "d2d3",
+      "d5e5",
+      "a4a5",
+      "e5d6",
+      "d3e4",
+      "d6c6",
+      "e4d4",
+      "c6b7",
+      "a5d5",
+      "b7c7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 662
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "Ra4"
+  },
+  {
+   "id": "e09",
+   "fen": "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "f1f8"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 1
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "f1d3",
+      "h8g8",
+      "d3d8"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 2
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "f1a1",
+      "h8g8",
+      "a1g7"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "mate",
+      "value": 2
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "Qf8#",
+   "move": "f1f7",
+   "afterLines": []
+  },
+  {
+   "id": "e10",
+   "fen": "8/6pp/5k2/1P6/8/6PP/6K1/8 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "b5b6",
+      "g7g5",
+      "b6b7",
+      "h7h5",
+      "b7b8q",
+      "g5g4",
+      "h3g4",
+      "f6e6",
+      "b8b3",
+      "e6e7",
+      "b3b4",
+      "e7e6"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 1074
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "g2f3",
+      "f6e5",
+      "h3h4",
+      "h7h6",
+      "b5b6",
+      "e5d6",
+      "f3e4",
+      "g7g6",
+      "b6b7",
+      "d6c7",
+      "e4e5",
+      "g6g5",
+      "h4g5",
+      "h6g5",
+      "e5f5",
+      "g5g4",
+      "f5g4",
+      "c7b7",
+      "g4f5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 755
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "h3h4",
+      "f6e5",
+      "g2f3",
+      "g7g6",
+      "b5b6",
+      "e5d6",
+      "f3f4",
+      "h7h6",
+      "b6b7",
+      "d6c7",
+      "f4e5",
+      "g6g5",
+      "h4g5",
+      "h6g5",
+      "e5f5",
+      "c7b7",
+      "f5g5",
+      "b7c6",
+      "g5f5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 722
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    }
+   ],
+   "bestSan": "b6"
+  },
+  {
+   "id": "e11",
+   "fen": "8/7p/8/8/8/8/P7/k5K1 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "a2a4",
+      "a1b2",
+      "a4a5",
+      "b2a3",
+      "a5a6",
+      "a3b4",
+      "a6a7",
+      "b4c5",
+      "g1f2",
+      "c5c6",
+      "a7a8q",
+      "c6c5",
+      "a8a7",
+      "c5c4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 824
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "a2a3",
+      "a1b2",
+      "a3a4",
+      "b2c3",
+      "a4a5",
+      "c3d4",
+      "a5a6",
+      "d4e4"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 804
+     },
+     "wdlWhite": {
+      "win": 1000,
+      "draw": 0,
+      "loss": 0
+     }
+    },
+    {
+     "pv": [
+      "g1h2",
+      "a1a2",
+      "h2h3",
+      "a2a3",
+      "h3g4",
+      "a3b2",
+      "g4g5",
+      "b2c2",
+      "g5f4",
+      "c2b1",
+      "f4g3",
+      "h7h5",
+      "g3f2",
+      "b1b2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 32
+     },
+     "wdlWhite": {
+      "win": 23,
+      "draw": 976,
+      "loss": 1
+     }
+    }
+   ],
+   "bestSan": "a4"
+  },
+  {
+   "id": "e12",
+   "fen": "8/5pk1/6p1/8/5P2/r5P1/5K2/1R6 w - - 0 1",
+   "lines": [
+    {
+     "pv": [
+      "b1b5",
+      "g7f6",
+      "b5b7",
+      "f6g7",
+      "b7b5"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 0
+     },
+     "wdlWhite": {
+      "win": 4,
+      "draw": 992,
+      "loss": 4
+     }
+    },
+    {
+     "pv": [
+      "b1b2",
+      "g7f6",
+      "g3g4",
+      "a3a7",
+      "b2b3",
+      "a7a4",
+      "f2g3",
+      "a4a2",
+      "g3f3",
+      "f6e7",
+      "f4f5",
+      "g6g5",
+      "b3e3",
+      "e7f6",
+      "e3b3"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 0
+     },
+     "wdlWhite": {
+      "win": 4,
+      "draw": 992,
+      "loss": 4
+     }
+    },
+    {
+     "pv": [
+      "f2g2",
+      "a3a2",
+      "g2f3",
+      "a2a3",
+      "f3f2",
+      "a3a6",
+      "b1b2",
+      "a6a3",
+      "f2g2",
+      "g7f6",
+      "b2b6",
+      "f6g7",
+      "g3g4",
+      "a3a4",
+      "g2f3",
+      "a4a3",
+      "f3f2",
+      "a3a2",
+      "f2g3",
+      "a2a3",
+      "g3f2"
+     ],
+     "depth": 18,
+     "scoreWhite": {
+      "kind": "cp",
+      "value": 0
+     },
+     "wdlWhite": {
+      "win": 4,
+      "draw": 992,
+      "loss": 4
+     }
+    }
+   ],
+   "bestSan": "Rb5"
+  }
+ ]
+}

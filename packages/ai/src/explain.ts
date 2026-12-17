@@ -49,7 +49,9 @@ export function builtinExplanation(req: ExplainRequest): Explanation {
     if (reply.length) add(reply, `The opponent's best reply, according to the engine: ${lineOf(reply[0]!)}.`);
   }
   const lines = pick(s, (f) => /^pv:\d+$/.test(f.id));
-  if (lines[0]) add([lines[0]], `The engine's first choice: ${lineOf(lines[0])}.`);
+  // A forced mate is the one verdict worth saying in words at every level.
+  const mate = lines[0]?.text.match(/(White|Black) can force mate in \d+/)?.[0];
+  if (lines[0]) add([lines[0]], `The engine's first choice: ${lineOf(lines[0])}.${mate ? ` ${mate}.` : ""}`);
   if (lines.length > 1 && req.audience !== "beginner") add(lines.slice(1), `Alternatives the engine considered: ${lines.slice(1).map(lineOf).join("; ")}.`);
   for (const f of pick(s, (f) => f.kind === "threat" || f.kind === "tactic").slice(0, 5)) add([f], f.text);
   const summary = req.focus === "move" ? (by("move:rank")[0]?.text ?? "") : (lines[0] ? `Engine's first choice: ${lineOf(lines[0])}.` : "The engine has not analysed this position yet.");
