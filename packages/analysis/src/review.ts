@@ -1,5 +1,5 @@
 import { gameStatus, mainline, pathTo, fenAtNode, pvToSan, ROOT_ID, setComment, toggleNag, type GameTree, type PlayedMove } from "@chessmind/core";
-import { expectedScoreWhite, type AnalysisLine, type EngineProvider, type EngineScore, type Wdl } from "@chessmind/engine";
+import { expectedScoreWhite, searchToDepth, type AnalysisLine, type EngineProvider, type EngineScore, type Wdl } from "@chessmind/engine";
 
 /**
  * Game review: every position of the main line is analysed at a fixed budget,
@@ -188,12 +188,11 @@ export async function reviewGame(engine: EngineProvider, tree: GameTree, o: Revi
       positions.push(cached);
       continue;
     }
-    const snap = await engine.analyze({
-      fen,
-      history: { startFen: tree.initialFen, moves: path.map((p) => tree.nodes[p]!.move!.uci) },
-      multiPv: 2,
-      limits: { depth: o.depth },
-    }).done;
+    const snap = await searchToDepth(
+      engine,
+      { fen, history: { startFen: tree.initialFen, moves: path.map((p) => tree.nodes[p]!.move!.uci) }, multiPv: 2, limits: { depth: o.depth } },
+      () => !!o.signal?.cancelled,
+    );
     if (o.signal?.cancelled) return null;
     const lines = snap.lines
       .filter((l) => !l.scoreWhite.bound)

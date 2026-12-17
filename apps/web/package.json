@@ -14,6 +14,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@chessmind/ai": "workspace:*",
     "@chessmind/analysis": "workspace:*",
     "@chessmind/core": "workspace:*",
     "@chessmind/engine": "workspace:*",

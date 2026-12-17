@@ -14,10 +14,11 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@chessmind/ai": "workspace:*",
+    "@chessmind/analysis": "workspace:*",
     "@chessmind/core": "workspace:*",
     "@chessmind/engine": "workspace:*",
-    "@chessmind/storage": "workspace:*",
-    "@chessmind/analysis": "workspace:*"
+    "@chessmind/storage": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0"

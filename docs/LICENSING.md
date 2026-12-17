@@ -12,6 +12,8 @@ commercial release.*
 | chess.js 1.4.0 | BSD-2-Clause | Move legality, PGN/FEN |
 | Piece set "cburnett" (Colin M.L. Burnett, via lichess-org/lila) | GPL-2.0-or-later | Board pieces (`packages/ui/src/pieces.ts`) |
 | Next.js, React | MIT | Web UI |
+| @anthropic-ai/sdk | MIT | Optional online AI provider |
+| @sqlite.org/sqlite-wasm | Public domain (SQLite) / Apache-2.0 (wrapper) | Local library |
 | Electron | MIT (bundles Chromium: BSD and others) | Desktop shell |
 | electron-builder, esbuild, Vitest, TypeScript | MIT / Apache-2.0 | Build and test tools (not shipped) |
 

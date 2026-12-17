@@ -27,13 +27,23 @@
   `Cross-Origin-Opener-Policy: same-origin` and
   `Cross-Origin-Embedder-Policy: require-corp`.
 
-## Planned local services (M4)
+## AI coach (M4)
 
-- Ollama must be reached at `127.0.0.1` only. Never expose it on `0.0.0.0`.
-  Check its origin settings (`OLLAMA_ORIGINS`) and document them for users.
-- Online AI providers are opt-in per provider. API keys go in the OS keychain
-  (desktop) and are never synced. The prompt preview shows exactly what leaves
-  the device.
+- Ollama is reached at `http://localhost:11434` by default; keep it bound to
+  `127.0.0.1` (its default). Never expose it on `0.0.0.0`.
+- The website can only call Ollama if the user allows the site's origin, e.g.
+  `OLLAMA_ORIGINS=https://<your-site>`; the Settings page shows the exact value.
+  The desktop app (`app://`) is allowed by Ollama's defaults.
+- Online providers (Anthropic, OpenAI-compatible) are opt-in. The request goes
+  straight from the user's device to the provider with the user's own key;
+  there is no ChessMind server. What is sent: the FEN, the engine's lines and
+  rule-derived facts, the optional question. Nothing from the library.
+- API keys are kept in the browser's/app's local storage only (not in the
+  SQLite library, not in exports). On the desktop, a future step is the OS
+  keychain via `safeStorage`.
+- Desktop CSP `connect-src` allows `localhost:11434`, `api.anthropic.com` and
+  `api.openai.com`. Other OpenAI-compatible hosts work on the website but are
+  blocked by the desktop CSP until added there.
 
 ## Privacy defaults
 

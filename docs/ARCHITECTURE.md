@@ -81,6 +81,14 @@ allowlisted UCI commands.
 | Training (puzzles, endgames, repertoire) | `packages/training` | M5 |
 
 
+## AI coach (`@chessmind/ai`)
+
+`buildFacts` → `buildPrompt` → `ModelProvider.complete` → `parseModelJson` →
+`verifyClaims`. The model never sees anything that is not a numbered fact, and
+nothing it says reaches the user unless it passes the verifier. The UI
+(`TutorPanel`) runs its own fixed-depth searches with `searchToDepth`, pausing
+live analysis while it does. See docs/SECURITY.md for providers and keys.
+
 ## Analysis (`@chessmind/analysis`)
 
 Engine-driven features built on `core` + `engine`, with no UI code:

@@ -15,6 +15,7 @@ import {
 } from "@chessmind/engine";
 import type { ChessMindDb } from "@chessmind/storage";
 import { DEFAULT_BOARD_PREFS, parseBoardPrefs, type BoardPrefs } from "./boardPrefs";
+import { DEFAULT_AI_PREFS, parseAiPrefs, type AiPrefs } from "./aiPrefs";
 
 /** An engine the user can pick. Platforms register the ones they can run. */
 export interface EngineChoice {
@@ -69,6 +70,8 @@ export interface Workbench {
   setReviewGame: (id: number | null) => void;
   board: BoardPrefs;
   setBoard: (p: BoardPrefs) => void;
+  ai: AiPrefs;
+  setAi: (p: AiPrefs) => void;
   view: ViewId;
   setView: (v: ViewId) => void;
   message: string;
@@ -104,6 +107,7 @@ export function saveLocal(key: string, value: unknown): void {
 const SETTINGS_KEY = "chessmind.engineSettings.v1";
 const ENGINE_KEY = "chessmind.engineId.v1";
 const BOARD_KEY = "chessmind.board.v1";
+const AI_KEY = "chessmind.ai.v1";
 
 export interface WorkbenchProviderProps {
   /** Opens the local database (platform-specific). */
@@ -141,6 +145,7 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
   const [evals, setEvals] = useState<EvalStore>({});
   const [game, setGame] = useState<GameState>(() => ({ tree: newTree(), nodeId: ROOT_ID, past: [] }));
   const [board, setBoardState] = useState<BoardPrefs>(() => loadLocal(BOARD_KEY, parseBoardPrefs, DEFAULT_BOARD_PREFS));
+  const [ai, setAiState] = useState<AiPrefs>(() => loadLocal(AI_KEY, parseAiPrefs, DEFAULT_AI_PREFS));
   const [view, setView] = useState<ViewId>("analyse");
   const [message, setMessage] = useState("");
   const hardwareThreads = typeof navigator !== "undefined" ? navigator.hardwareConcurrency || 1 : 1;
@@ -152,6 +157,10 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
   const setBoard = useCallback((p: BoardPrefs) => {
     setBoardState(p);
     saveLocal(BOARD_KEY, p);
+  }, []);
+  const setAi = useCallback((p: AiPrefs) => {
+    setAiState(p);
+    saveLocal(AI_KEY, p);
   }, []);
   useEffect(() => saveLocal(SETTINGS_KEY, settings), [settings]);
 
@@ -303,6 +312,8 @@ export function WorkbenchProvider({ engines, platformLabel, hashCapMb = 256, ope
     setReviewGame,
     board,
     setBoard,
+    ai,
+    setAi,
     view,
     setView,
     message,
