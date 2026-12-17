@@ -18,7 +18,8 @@
     "test:watch": "vitest",
     "typecheck": "pnpm -r --parallel typecheck",
     "lint": "pnpm typecheck",
-    "bench": "tsx scripts/bench.ts"
+    "bench": "tsx scripts/bench.ts",
+    "coach:bench": "tsx scripts/coach-bench.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

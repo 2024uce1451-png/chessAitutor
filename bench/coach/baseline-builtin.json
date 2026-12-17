@@ -1,0 +1,3691 @@
+{
+ "provider": "Built-in (no AI model)",
+ "model": "rules + engine facts",
+ "engine": "Stockfish 19 Lite WASM",
+ "truthDepth": 18,
+ "ranAt": "2026-12-17T13:56:52.324Z",
+ "summary": {
+  "positions": 50,
+  "score": 83,
+  "grounding": 1,
+  "modelHallucination": 0,
+  "motifCoverage": 0.417,
+  "evalConsistency": 1,
+  "keyMove": 1,
+  "shownIssues": 0
+ },
+ "byCategory": {
+  "tactics": {
+   "positions": 19,
+   "score": 92.8,
+   "grounding": 1,
+   "modelHallucination": 0,
+   "motifCoverage": 0.746,
+   "evalConsistency": 1,
+   "keyMove": 1,
+   "shownIssues": 0
+  },
+  "opening": {
+   "positions": 10,
+   "score": 80.9,
+   "grounding": 1,
+   "modelHallucination": 0,
+   "motifCoverage": 0.35,
+   "evalConsistency": null,
+   "keyMove": 1,
+   "shownIssues": 0
+  },
+  "strategy": {
+   "positions": 9,
+   "score": 73.9,
+   "grounding": 1,
+   "modelHallucination": 0,
+   "motifCoverage": 0.111,
+   "evalConsistency": null,
+   "keyMove": 1,
+   "shownIssues": 0
+  },
+  "endgame": {
+   "positions": 12,
+   "score": 76,
+   "grounding": 1,
+   "modelHallucination": 0,
+   "motifCoverage": 0.181,
+   "evalConsistency": 1,
+   "keyMove": 1,
+   "shownIssues": 0
+  }
+ },
+ "byLevel": {
+  "beginner": {
+   "positions": 20,
+   "score": 90.9,
+   "grounding": 1,
+   "modelHallucination": 0,
+   "motifCoverage": 0.683,
+   "evalConsistency": 1,
+   "keyMove": 1,
+   "shownIssues": 0
+  },
+  "club": {
+   "positions": 17,
+   "score": 79.7,
+   "grounding": 1,
+   "modelHallucination": 0,
+   "motifCoverage": 0.304,
+   "evalConsistency": 1,
+   "keyMove": 1,
+   "shownIssues": 0
+  },
+  "advanced": {
+   "positions": 9,
+   "score": 77.1,
+   "grounding": 1,
+   "modelHallucination": 0,
+   "motifCoverage": 0.222,
+   "evalConsistency": 1,
+   "keyMove": 1,
+   "shownIssues": 0
+  },
+  "strong": {
+   "positions": 4,
+   "score": 70.6,
+   "grounding": 1,
+   "modelHallucination": 0,
+   "motifCoverage": 0,
+   "evalConsistency": null,
+   "keyMove": 1,
+   "shownIssues": 0
+  }
+ },
+ "items": [
+  {
+   "position": {
+    "id": "t01",
+    "title": "Scholar's mate is on",
+    "category": "tactics",
+    "level": "beginner",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+    "focus": "position",
+    "motifs": [
+     "mate"
+    ],
+    "expectBest": "Qxf7#"
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 4. Qxf7#.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 4. Qxf7#. White can force mate in 1.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The white queen on h5 is attacked by 1 Black piece and not defended.",
+      "evidence": [
+       "pos:loose1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The white pawn on e4 is attacked by 1 Black piece and not defended.",
+      "evidence": [
+       "pos:loose2"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The black pawn on f7 is pinned to its king by the white queen on h5.",
+      "evidence": [
+       "pos:pin1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "If it were Black's turn, Nxh5 would win material (captures a queen that is not defended).",
+      "evidence": [
+       "pos:threat1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "If it were Black's turn, Nxe4 would win material (captures a pawn that is not defended).",
+      "evidence": [
+       "pos:threat2"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t01",
+    "category": "tactics",
+    "level": "beginner",
+    "statements": 7,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 1,
+    "motifsFound": [
+     "mate"
+    ],
+    "motifsMissed": [],
+    "evalConsistency": 1,
+    "keyMove": true,
+    "score": 100,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t02",
+    "title": "Back-rank mate",
+    "category": "tactics",
+    "level": "beginner",
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "mate",
+     "back-rank"
+    ],
+    "expectBest": "Rd8#"
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Rd8#.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Rd8#. White can force mate in 1.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Rd8# (first move of engine line 1) is checkmate.",
+      "evidence": [
+       "pv:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 9 half-moves of engine line 3 changes the material from White is ahead by 5 points of material to White is ahead by 6 points of material.",
+      "evidence": [
+       "pv:3:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t02",
+    "category": "tactics",
+    "level": "beginner",
+    "statements": 4,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0.5,
+    "motifsFound": [
+     "mate"
+    ],
+    "motifsMissed": [
+     "back-rank"
+    ],
+    "evalConsistency": 1,
+    "keyMove": true,
+    "score": 87.5,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t03",
+    "title": "Smothered mate",
+    "category": "tactics",
+    "level": "club",
+    "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "mate"
+    ],
+    "expectBest": "Nf7#"
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Nf7#.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Nf7#. White can force mate in 1.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Kf2 Ra8 2. Nf7+ Kg8 3. Ne5 Kf8 4. Kf3 g6 5. Ke4 Ra4+; 1. Kg2 Re8 2. Nh3 Kg8 3. Kf2 h6 4. Kg2 Re3 5. Nf4 Re5.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Nf7# (first move of engine line 1) is checkmate.",
+      "evidence": [
+       "pv:1:first"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t03",
+    "category": "tactics",
+    "level": "club",
+    "statements": 4,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 1,
+    "motifsFound": [
+     "mate"
+    ],
+    "motifsMissed": [],
+    "evalConsistency": 1,
+    "keyMove": true,
+    "score": 100,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t04",
+    "title": "Knight fork of king and rook",
+    "category": "tactics",
+    "level": "beginner",
+    "fen": "r3k3/7p/8/1N6/8/8/6PP/4K3 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "fork",
+     "check"
+    ],
+    "expectBest": "Nc7+"
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Nc7+ Kf7 2. Nxa8 Kf6 3. Kf2 Kg5 4. Kf3 h5 5. Nb6 h4.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Nc7+ Kf7 2. Nxa8 Kf6 3. Kf2 Kg5 4. Kf3 h5 5. Nb6 h4.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Nc7+ (first move of engine line 1) gives check, after it the knight on c7 attacks the rook on a8 and the king on e8 at the same time (a double attack).",
+      "evidence": [
+       "pv:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from Black is ahead by 1 point of material to White is ahead by 4 points of material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 2 changes the material from Black is ahead by 1 point of material to equal material.",
+      "evidence": [
+       "pv:2:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t04",
+    "category": "tactics",
+    "level": "beginner",
+    "statements": 5,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 1,
+    "motifsFound": [
+     "fork",
+     "check"
+    ],
+    "motifsMissed": [],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 100,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t05",
+    "title": "Royal fork: king and queen",
+    "category": "tactics",
+    "level": "beginner",
+    "fen": "3q3k/6pp/8/4N3/8/8/6PP/6K1 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "fork",
+     "check"
+    ],
+    "expectBest": "Nf7+"
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Nf7+ Kg8 2. Nxd8 Kf8 3. Ne6+ Kf7 4. Nd4 Kg6 5. Kf2 Kf6.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Nf7+ Kg8 2. Nxd8 Kf8 3. Ne6+ Kf7 4. Nd4 Kg6 5. Kf2 Kf6.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Nf7+ (first move of engine line 1) gives check, after it the knight on f7 attacks the queen on d8 and the king on h8 at the same time (a double attack).",
+      "evidence": [
+       "pv:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from Black is ahead by 6 points of material to White is ahead by 3 points of material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Ng6+ (first move of engine line 3) gives check.",
+      "evidence": [
+       "pv:3:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 3 changes the material from Black is ahead by 6 points of material to Black is ahead by 9 points of material.",
+      "evidence": [
+       "pv:3:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t05",
+    "category": "tactics",
+    "level": "beginner",
+    "statements": 6,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 1,
+    "motifsFound": [
+     "fork",
+     "check"
+    ],
+    "motifsMissed": [],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 100,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t06",
+    "title": "Pinning the queen to the king",
+    "category": "tactics",
+    "level": "club",
+    "fen": "4k3/8/8/4q3/8/8/5PPP/R4K2 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "pin"
+    ],
+    "expectBest": "Re1"
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Re1 Qxe1+ 2. Kxe1 Kd7 3. Ke2 Kc7 4. g3 Kd6 5. f3.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Re1 Qxe1+ 2. Kxe1 Kd7 3. Ke2 Kc7 4. g3 Kd6 5. f3.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Rd1 Qxh2 2. Re1+ Kf8 3. Re3 Qh1+ 4. Ke2 Qxg2 5. Rf3+ Ke8; 1. Rb1 Qxh2 2. Rb3 Qh1+ 3. Ke2 Qh5+ 4. Rf3 Ke7 5. Kf1 Qh1+.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The white pawn on h2 is attacked by 1 Black piece and not defended.",
+      "evidence": [
+       "pos:loose1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The white rook on a1 is attacked by 1 Black piece and not defended.",
+      "evidence": [
+       "pos:loose2"
+      ],
+      "facts": []
+     },
+     {
+      "text": "If it were Black's turn, Qxh2 would win material (captures a pawn that is not defended).",
+      "evidence": [
+       "pos:threat1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "If it were Black's turn, Qxa1+ would win material (captures a rook that is not defended).",
+      "evidence": [
+       "pos:threat2"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from Black is ahead by 1 point of material to White is ahead by 3 points of material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t06",
+    "category": "tactics",
+    "level": "club",
+    "statements": 8,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "pin"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t07",
+    "title": "Skewer along the h-file",
+    "category": "tactics",
+    "level": "club",
+    "fen": "7q/8/8/7k/8/8/8/1K4R1 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "skewer",
+     "check"
+    ],
+    "expectBest": "Rh1+"
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Rh1+ Kg6 2. Rxh8 Kf5 3. Kc2 Kf6 4. Kd3 Kf5 5. Kd4 Kf6.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Rh1+ Kg6 2. Rxh8 Kf5 3. Kc2 Kf6 4. Kd3 Kf5 5. Kd4 Kf6.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Rc1 Qb8+ 2. Ka2 Qb4 3. Rb1 Qa5+ 4. Kb3 Qb5+ 5. Ka2 Qa4+; 1. Rg2 Qc3 2. Rc2 Qe1+ 3. Rc1 Qb4+ 4. Kc2 Kg4 5. Kd3 Qd6+.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Rh1+ (first move of engine line 1) gives check.",
+      "evidence": [
+       "pv:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from Black is ahead by 4 points of material to White is ahead by 5 points of material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t07",
+    "category": "tactics",
+    "level": "club",
+    "statements": 5,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0.5,
+    "motifsFound": [
+     "check"
+    ],
+    "motifsMissed": [
+     "skewer"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 85.3,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t08",
+    "title": "Discovered attack on a pinned queen",
+    "category": "tactics",
+    "level": "club",
+    "fen": "4k3/6pp/8/8/4q3/8/4N1PP/4RK2 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "discovered",
+     "pin"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Ng3 Qxe1+ 2. Kxe1 Kf7 3. Ke2 Kf6 4. Ke3 Kg5 5. Ke4 Kf6.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Ng3 Qxe1+ 2. Kxe1 Kf7 3. Ke2 Kf6 4. Ke3 Kg5 5. Ke4 Kf6.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Nc3 Qxe1+ 2. Kxe1 Ke7 3. Ne4 Kf7 4. Ke2 Kg6 5. Ke3 Kf5; 1. Nd4 Qxe1+ 2. Kxe1 Ke7 3. Ke2 Kf6 4. Kd3 Ke5 5. Ke3 h5.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from Black is ahead by 1 point of material to White is ahead by 3 points of material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 2 changes the material from Black is ahead by 1 point of material to White is ahead by 3 points of material.",
+      "evidence": [
+       "pv:2:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 3 changes the material from Black is ahead by 1 point of material to White is ahead by 3 points of material.",
+      "evidence": [
+       "pv:3:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t08",
+    "category": "tactics",
+    "level": "club",
+    "statements": 6,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "discovered",
+     "pin"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t09",
+    "title": "A loose bishop",
+    "category": "tactics",
+    "level": "beginner",
+    "fen": "4k3/8/8/3b4/8/8/8/3RK3 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "hanging",
+     "material"
+    ],
+    "expectBest": "Rxd5"
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Rxd5 Ke7 2. Kf2 Ke6 3. Rd1 Kf6 4. Re1 Kf5 5. Kf3 Kg5.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Rxd5 Ke7 2. Kf2 Ke6 3. Rd1 Kf6 4. Re1 Kf5 5. Kf3 Kg5.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The black bishop on d5 is attacked by 1 White piece and not defended.",
+      "evidence": [
+       "pos:loose1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Rxd5 (first move of engine line 1) captures a bishop.",
+      "evidence": [
+       "pv:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from White is ahead by 2 points of material to White is ahead by 5 points of material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t09",
+    "category": "tactics",
+    "level": "beginner",
+    "statements": 5,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 1,
+    "motifsFound": [
+     "hanging",
+     "material"
+    ],
+    "motifsMissed": [],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 100,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t10",
+    "title": "Promote the pawn",
+    "category": "tactics",
+    "level": "beginner",
+    "fen": "8/P7/8/8/8/8/k7/4K3 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "promotion"
+    ],
+    "expectBest": "a8=Q"
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. a8=Q+ Kb3 2. Qc6 Kb4 3. Kd2 Ka5 4. Kc2 Kb4 5. Qd5 Ka4.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. a8=Q+ Kb3 2. Qc6 Kb4 3. Kd2 Ka5 4. Kc2 Kb4 5. Qd5 Ka4. White can force mate in 7.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. a8=Q+ (first move of engine line 1) promotes to a queen, gives check.",
+      "evidence": [
+       "pv:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from White is ahead by 1 point of material to White is ahead by 9 points of material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 2 changes the material from White is ahead by 1 point of material to White is ahead by 9 points of material.",
+      "evidence": [
+       "pv:2:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 3 changes the material from White is ahead by 1 point of material to White is ahead by 9 points of material.",
+      "evidence": [
+       "pv:3:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t10",
+    "category": "tactics",
+    "level": "beginner",
+    "statements": 6,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 1,
+    "motifsFound": [
+     "promotion"
+    ],
+    "motifsMissed": [],
+    "evalConsistency": 1,
+    "keyMove": true,
+    "score": 100,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t11",
+    "title": "Fool's mate: 2.g4??",
+    "category": "tactics",
+    "level": "beginner",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2",
+    "focus": "move",
+    "move": "g2g4",
+    "motifs": [
+     "blunder",
+     "mate"
+    ]
+   },
+   "explanation": {
+    "summary": "g4 is not among the engine's top 3 lines; its first choice was e3.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The move under discussion is 2. g4, played by White.",
+      "evidence": [
+       "move:played"
+      ],
+      "facts": []
+     },
+     {
+      "text": "g4 is not among the engine's top 3 lines; its first choice was e3.",
+      "evidence": [
+       "move:rank"
+      ],
+      "facts": []
+     },
+     {
+      "text": "By the engine's figures, g4 lowers White's expected score from 40% to 0% (40 points).",
+      "evidence": [
+       "move:cost"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The opponent's best reply, according to the engine: 2... Qh4#.",
+      "evidence": [
+       "after:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The engine's first choice: 2. e3 d5 3. d4 Bd6 4. dxe5 Bxe5 5. f4 Bf6 6. Nf3 Ne7.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 2 changes the material from equal material to Black is ahead by 1 point of material.",
+      "evidence": [
+       "pv:2:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 3 changes the material from equal material to Black is ahead by 1 point of material.",
+      "evidence": [
+       "pv:3:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "2... Qh4# (first move of reply line after g4 1) is checkmate.",
+      "evidence": [
+       "after:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of reply line after g4 2 changes the material from equal material to White is ahead by 1 point of material.",
+      "evidence": [
+       "after:2:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t11",
+    "category": "tactics",
+    "level": "beginner",
+    "statements": 10,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 1,
+    "motifsFound": [
+     "blunder",
+     "mate"
+    ],
+    "motifsMissed": [],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 100,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t12",
+    "title": "2...Qh4?? drops the queen",
+    "category": "tactics",
+    "level": "beginner",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "focus": "move",
+    "move": "d8h4",
+    "motifs": [
+     "blunder",
+     "hanging"
+    ]
+   },
+   "explanation": {
+    "summary": "Qh4 is not among the engine's top 3 lines; its first choice was Nc6.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The move under discussion is 2... Qh4, played by Black.",
+      "evidence": [
+       "move:played"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Qh4 is not among the engine's top 3 lines; its first choice was Nc6.",
+      "evidence": [
+       "move:rank"
+      ],
+      "facts": []
+     },
+     {
+      "text": "By the engine's figures, Qh4 lowers Black's expected score from 48% to 0% (48 points).",
+      "evidence": [
+       "move:cost"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The opponent's best reply, according to the engine: 3. Nxh4 d5 4. exd5 Nf6 5. g3 c6 6. c3 Nxd5 7. Nf3 Nxc3.",
+      "evidence": [
+       "after:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The engine's first choice: 2... Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nxc6 dxc6 6. Qxd8+ Kxd8 7. f3.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The black pawn on e5 is attacked by 1 White piece and not defended.",
+      "evidence": [
+       "pos:loose1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "If it were White's turn, Nxe5 would win material (captures a pawn that is not defended).",
+      "evidence": [
+       "pos:threat1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "3. Nxh4 (first move of reply line after Qh4 1) captures a queen.",
+      "evidence": [
+       "after:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of reply line after Qh4 1 changes the material from equal material to White is ahead by 9 points of material.",
+      "evidence": [
+       "after:1:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 10 half-moves of reply line after Qh4 2 changes the material from equal material to White is ahead by 1 point of material.",
+      "evidence": [
+       "after:2:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t12",
+    "category": "tactics",
+    "level": "beginner",
+    "statements": 11,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 1,
+    "motifsFound": [
+     "blunder",
+     "hanging"
+    ],
+    "motifsMissed": [],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 100,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t13",
+    "title": "Mate in two with a rook lift",
+    "category": "tactics",
+    "level": "advanced",
+    "fen": "kbK5/pp6/1P6/8/8/8/8/R7 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "mate"
+    ],
+    "expectBest": "Ra6"
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Ra6 bxa6 2. b7#.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Ra6 bxa6 2. b7#. White can force mate in 2.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Ra5 a6 2. Rf5 Ba7 3. bxa7 Kxa7 4. Kc7 b6 5. Rf6 b5; 1. Ra4 a6 2. Rh4 Ba7 3. bxa7 Kxa7 4. Rb4 b5 5. Kc7 Ka8.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The white pawn on b6 is attacked by 1 Black piece and not defended.",
+      "evidence": [
+       "pos:loose1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The black bishop on b8 is attacked by the white king on c8, a less valuable piece.",
+      "evidence": [
+       "pos:loose2"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The black pawn on b7 is attacked by the white king on c8, a less valuable piece.",
+      "evidence": [
+       "pos:loose3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The black pawn on a7 is pinned to its king by the white rook on a1.",
+      "evidence": [
+       "pos:pin1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 3 half-moves of engine line 1 changes the material from White is ahead by 1 point of material to Black is ahead by 4 points of material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t13",
+    "category": "tactics",
+    "level": "advanced",
+    "statements": 8,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 1,
+    "motifsFound": [
+     "mate"
+    ],
+    "motifsMissed": [],
+    "evalConsistency": 1,
+    "keyMove": true,
+    "score": 100,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t14",
+    "title": "Queen fork with check",
+    "category": "tactics",
+    "level": "club",
+    "fen": "6k1/6pp/8/r7/8/8/5PPP/3Q2K1 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "fork",
+     "check"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Qd8+ Kf7 2. Qxa5 Ke6 3. Kf1 Kd6 4. Qc3 Kd5 5. Qc7 Kd4.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Qd8+ Kf7 2. Qxa5 Ke6 3. Kf1 Kd6 4. Qc3 Kd5 5. Qc7 Kd4.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Qb3+ Kf8 2. Qb4+ Kf7 3. Qxa5 Ke6 4. Kf1 Kd6 5. Qc3 h6; 1. g4 Ra7 2. Qd8+ Kf7 3. Qd5+ Kf8 4. f4 Ra1+ 5. Kf2 g6.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Qd8+ (first move of engine line 1) gives check.",
+      "evidence": [
+       "pv:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from White is ahead by 5 points of material to White is ahead by 10 points of material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Qb3+ (first move of engine line 2) gives check.",
+      "evidence": [
+       "pv:2:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 2 changes the material from White is ahead by 5 points of material to White is ahead by 10 points of material.",
+      "evidence": [
+       "pv:2:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t14",
+    "category": "tactics",
+    "level": "club",
+    "statements": 7,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0.5,
+    "motifsFound": [
+     "check"
+    ],
+    "motifsMissed": [
+     "fork"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 85.3,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t15",
+    "title": "Missing a back-rank mate",
+    "category": "tactics",
+    "level": "club",
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+    "focus": "move",
+    "move": "d1d7",
+    "motifs": [
+     "mate",
+     "back-rank"
+    ]
+   },
+   "explanation": {
+    "summary": "Rd7 is not among the engine's top 3 lines; its first choice was Rd8#.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The move under discussion is 1. Rd7, played by White.",
+      "evidence": [
+       "move:played"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Rd7 is not among the engine's top 3 lines; its first choice was Rd8#.",
+      "evidence": [
+       "move:rank"
+      ],
+      "facts": []
+     },
+     {
+      "text": "By the engine's figures, Rd7 keeps White's expected score at about 100% (it gives away less than 2 points).",
+      "evidence": [
+       "move:cost"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The opponent's best reply, according to the engine: 1... g5 2. h3 Kg7 3. f4 h6 4. fxg5 hxg5 5. Kf1 Kf6 6. Rd5.",
+      "evidence": [
+       "after:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The engine's first choice: 1. Rd8#. White can force mate in 1.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. g4 Kf8 2. g5 Ke7 3. Re1+ Kd6 4. g6 hxg6 5. Kg2 Kd5; 1. Kf1 h6 2. g4 f6 3. Rd7 Kh8 4. f4 Kh7 5. Kg1 Kg6.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Rd8# (first move of engine line 1) is checkmate.",
+      "evidence": [
+       "pv:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 2 changes the material from White is ahead by 5 points of material to White is ahead by 4 points of material.",
+      "evidence": [
+       "pv:2:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t15",
+    "category": "tactics",
+    "level": "club",
+    "statements": 9,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0.5,
+    "motifsFound": [
+     "mate"
+    ],
+    "motifsMissed": [
+     "back-rank"
+    ],
+    "evalConsistency": 1,
+    "keyMove": true,
+    "score": 87.5,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t16",
+    "title": "Finding the fork",
+    "category": "tactics",
+    "level": "beginner",
+    "fen": "r3k3/7p/8/1N6/8/8/6PP/4K3 w - - 0 1",
+    "focus": "move",
+    "move": "b5c7",
+    "motifs": [
+     "fork",
+     "check"
+    ]
+   },
+   "explanation": {
+    "summary": "Nc7+ is the engine's first choice (engine line 1).",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The move under discussion is 1. Nc7+, played by White; it gives check, after it the knight on c7 attacks the rook on a8 and the king on e8 at the same time (a double attack).",
+      "evidence": [
+       "move:played"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Nc7+ is the engine's first choice (engine line 1).",
+      "evidence": [
+       "move:rank"
+      ],
+      "facts": []
+     },
+     {
+      "text": "By the engine's figures, Nc7+ keeps White's expected score at about 100% (it gives away less than 2 points).",
+      "evidence": [
+       "move:cost"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The opponent's best reply, according to the engine: 1... Kf7 2. Nxa8 Ke6 3. Ke2 Ke5 4. Kf3 Kd6 5. Kf4 Ke6 6. Nb6.",
+      "evidence": [
+       "after:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The engine's first choice: 1. Nc7+ Ke7 2. Nxa8 h5 3. h4 Ke6 4. Kf2 Kf6 5. Nb6 Kf5.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Nc7+ (first move of engine line 1) gives check, after it the knight on c7 attacks the rook on a8 and the king on e8 at the same time (a double attack).",
+      "evidence": [
+       "pv:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from Black is ahead by 1 point of material to White is ahead by 4 points of material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of reply line after Nc7+ 1 changes the material from Black is ahead by 1 point of material to White is ahead by 4 points of material.",
+      "evidence": [
+       "after:1:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of reply line after Nc7+ 2 changes the material from Black is ahead by 1 point of material to White is ahead by 4 points of material.",
+      "evidence": [
+       "after:2:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t16",
+    "category": "tactics",
+    "level": "beginner",
+    "statements": 10,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 1,
+    "motifsFound": [
+     "fork",
+     "check"
+    ],
+    "motifsMissed": [],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 100,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t17",
+    "title": "Stop the back-rank mate",
+    "category": "tactics",
+    "level": "club",
+    "fen": "6k1/5ppp/8/8/8/8/r4PPP/3R2K1 b - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "back-rank",
+     "mate",
+     "threat"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1... g6 2. g4 Ra3 3. g5 Kg7 4. Kg2 h5 5. gxh6+ Kxh6 6. f4.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1... g6 2. g4 Ra3 3. g5 Kg7 4. Kg2 h5 5. gxh6+ Kxh6 6. f4.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1... h5 2. h4 Ra4 3. Rd3 f5 4. Rc3 Kf7 5. Kh2 Kf6 6. Kh3; 1... Kf8 2. h4 Ra3 3. Rc1 h5 4. Rc8+ Ke7 5. Kh2 Kf6 6. Rc6+.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "If it were White's turn, Rd8# would be checkmate: that is a threat to watch.",
+      "evidence": [
+       "pos:threat1"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t17",
+    "category": "tactics",
+    "level": "club",
+    "statements": 4,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0.667,
+    "motifsFound": [
+     "mate",
+     "threat"
+    ],
+    "motifsMissed": [
+     "back-rank"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 90.2,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t18",
+    "title": "Petrov trap: 3...Nxe4?",
+    "category": "tactics",
+    "level": "advanced",
+    "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+    "focus": "move",
+    "move": "f6e4",
+    "motifs": [
+     "pin",
+     "blunder"
+    ]
+   },
+   "explanation": {
+    "summary": "Nxe4 is the engine's choice number 3 (engine line 3); its first choice was d6.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The move under discussion is 3... Nxe4, played by Black; it captures a pawn.",
+      "evidence": [
+       "move:played"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Nxe4 is the engine's choice number 3 (engine line 3); its first choice was d6.",
+      "evidence": [
+       "move:rank"
+      ],
+      "facts": []
+     },
+     {
+      "text": "By the engine's figures, Nxe4 lowers Black's expected score from 45% to 34% (11 points).",
+      "evidence": [
+       "move:cost"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The opponent's best reply, according to the engine: 4. Qe2 Qe7 5. Qxe4 d6 6. d4 dxe5 7. dxe5 Nc6 8. Bb5 Bd7.",
+      "evidence": [
+       "after:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The engine's first choice: 3... d6 4. Nf3 Nxe4 5. d4 d5 6. Bd3 Bd6 7. O-O O-O 8. c4.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 3... Qe7 4. d4 Nc6 5. Nc3 Nxe5 6. dxe5 Qxe5 7. f4 Qe6 8. Qd4; 3... Nxe4 4. Qe2 Qe7 5. Qxe4 d6 6. d4 dxe5 7. dxe5 Nc6 8. Bb5.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The white pawn on e4 is attacked by 1 Black piece and not defended.",
+      "evidence": [
+       "pos:loose1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from White is ahead by 1 point of material to equal material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 2 changes the material from White is ahead by 1 point of material to equal material.",
+      "evidence": [
+       "pv:2:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "3... Nxe4 (first move of engine line 3) captures a pawn.",
+      "evidence": [
+       "pv:3:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of reply line after Nxe4 1 changes the material from equal material to White is ahead by 1 point of material.",
+      "evidence": [
+       "after:1:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t18",
+    "category": "tactics",
+    "level": "advanced",
+    "statements": 12,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0.5,
+    "motifsFound": [
+     "blunder"
+    ],
+    "motifsMissed": [
+     "pin"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 85.3,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "t19",
+    "title": "Pawn fork",
+    "category": "tactics",
+    "level": "beginner",
+    "fen": "4k3/p6p/8/2n1b3/8/3PK3/P6P/7R w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "fork"
+    ],
+    "expectBest": "d4"
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. d4 Bd6 2. dxc5 Bxc5+ 3. Ke2 Ke7 4. Rd1 Kf7 5. Rd5 Bg1.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. d4 Bd6 2. dxc5 Bxc5+ 3. Ke2 Ke7 4. Rd1 Kf7 5. Rd5 Bg1.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. d4 (first move of engine line 1) after it the pawn on d4 attacks the knight on c5 and the bishop on e5 at the same time (a double attack).",
+      "evidence": [
+       "pv:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from equal material to White is ahead by 2 points of material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "t19",
+    "category": "tactics",
+    "level": "beginner",
+    "statements": 4,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 1,
+    "motifsFound": [
+     "fork"
+    ],
+    "motifsMissed": [],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 100,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "o01",
+    "title": "Open game after 2...Nc6",
+    "category": "opening",
+    "level": "beginner",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "focus": "position",
+    "motifs": [
+     "development",
+     "center"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 exd4 7. Re1 d5.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 exd4 7. Re1 d5.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from equal material to Black is ahead by 2 points of material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "o01",
+    "category": "opening",
+    "level": "beginner",
+    "statements": 3,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "development",
+     "center"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "o02",
+    "title": "Ruy Lopez: the c6 knight is pinned",
+    "category": "opening",
+    "level": "club",
+    "fen": "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+    "focus": "position",
+    "motifs": [
+     "pin",
+     "development"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 4. Nc3 Ne7 5. d4 a6 6. Be2 exd4 7. Nxd4 g6 8. Be3 Bg7.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 4. Nc3 Ne7 5. d4 a6 6. Be2 exd4 7. Nxd4 g6 8. Be3 Bg7.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 4. d4 exd4 5. Nxd4 Bd7 6. Nc3 g6 7. Be3 Bg7 8. Qd2 Nf6; 4. O-O Nf6 5. Re1 Be7 6. Ba4 O-O 7. c3 Rb8 8. d4 Bg4.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The black knight on c6 is pinned to its king by the white bishop on b5.",
+      "evidence": [
+       "pos:pin1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "4. O-O (first move of engine line 3) castles.",
+      "evidence": [
+       "pv:3:first"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "o02",
+    "category": "opening",
+    "level": "club",
+    "statements": 5,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0.5,
+    "motifsFound": [
+     "pin"
+    ],
+    "motifsMissed": [
+     "development"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 85.3,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "o03",
+    "title": "Sicilian Defence",
+    "category": "opening",
+    "level": "club",
+    "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2",
+    "focus": "position",
+    "motifs": [
+     "center"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 2. Nf3 d6 3. d4 cxd4 4. Nxd4 e5 5. Nf5 Bxf5 6. exf5 d5.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 2. Nf3 d6 3. d4 cxd4 4. Nxd4 e5 5. Nf5 Bxf5 6. exf5 d5.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 2. Nc3 a6 3. Nf3 e6 4. d4 cxd4 5. Nxd4 Qc7 6. Qf3 Nf6; 2. Ne2 Nf6 3. Nbc3 d5 4. exd5 Nxd5 5. Nxd5 Qxd5 6. d4 Nc6.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "o03",
+    "category": "opening",
+    "level": "club",
+    "statements": 3,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "center"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "o04",
+    "title": "Queen's Gambit",
+    "category": "opening",
+    "level": "club",
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq c3 0 2",
+    "focus": "position",
+    "motifs": [
+     "center"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 2... e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 2... e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 2... dxc4 3. e4 e5 4. Nf3 exd4 5. Bxc4 Bb4+ 6. Nbd2 Nc6 7. O-O; 2... c6 3. Nc3 Nf6 4. e3 e6 5. Nf3 Be7 6. Bd3 O-O 7. O-O.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The white pawn on c4 is attacked by 1 Black piece and not defended.",
+      "evidence": [
+       "pos:loose1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "2... dxc4 (first move of engine line 2) captures a pawn.",
+      "evidence": [
+       "pv:2:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 2 changes the material from equal material to Black is ahead by 1 point of material.",
+      "evidence": [
+       "pv:2:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "o04",
+    "category": "opening",
+    "level": "club",
+    "statements": 6,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "center"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "o05",
+    "title": "Early queen: 2.Qh5",
+    "category": "opening",
+    "level": "beginner",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+    "focus": "move",
+    "move": "d1h5",
+    "motifs": [
+     "development"
+    ]
+   },
+   "explanation": {
+    "summary": "Qh5 is not among the engine's top 3 lines; its first choice was Nf3.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The move under discussion is 2. Qh5, played by White.",
+      "evidence": [
+       "move:played"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Qh5 is not among the engine's top 3 lines; its first choice was Nf3.",
+      "evidence": [
+       "move:rank"
+      ],
+      "facts": []
+     },
+     {
+      "text": "By the engine's figures, Qh5 lowers White's expected score from 54% to 47% (6 points).",
+      "evidence": [
+       "move:cost"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The opponent's best reply, according to the engine: 2... Nc6 3. Bc4 g6 4. Qf3 Nf6 5. Ne2 d6 6. Nbc3 Bg7 7. d3.",
+      "evidence": [
+       "after:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The engine's first choice: 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 3 changes the material from equal material to Black is ahead by 1 point of material.",
+      "evidence": [
+       "pv:3:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "o05",
+    "category": "opening",
+    "level": "beginner",
+    "statements": 7,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "development"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "o06",
+    "title": "Castling in the Italian",
+    "category": "opening",
+    "level": "beginner",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+    "focus": "move",
+    "move": "e1g1",
+    "motifs": [
+     "castling",
+     "king-safety"
+    ]
+   },
+   "explanation": {
+    "summary": "O-O is the engine's choice number 3 (engine line 3); its first choice was c3.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The move under discussion is 5. O-O, played by White; it castles.",
+      "evidence": [
+       "move:played"
+      ],
+      "facts": []
+     },
+     {
+      "text": "O-O is the engine's choice number 3 (engine line 3); its first choice was c3.",
+      "evidence": [
+       "move:rank"
+      ],
+      "facts": []
+     },
+     {
+      "text": "By the engine's figures, O-O keeps White's expected score at about 51% (it gives away less than 2 points).",
+      "evidence": [
+       "move:cost"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The opponent's best reply, according to the engine: 5... O-O 6. c3 d6 7. b4 Bb6 8. a4 a5 9. b5 Ne7 10. Nbd2.",
+      "evidence": [
+       "after:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The engine's first choice: 5. c3 Bb6 6. O-O O-O 7. a4 a5 8. Re1 d6 9. Nbd2 Be6.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "5. O-O (first move of engine line 3) castles.",
+      "evidence": [
+       "pv:3:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "5... O-O (first move of reply line after O-O 1) castles.",
+      "evidence": [
+       "after:1:first"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "o06",
+    "category": "opening",
+    "level": "beginner",
+    "statements": 8,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0.5,
+    "motifsFound": [
+     "castling"
+    ],
+    "motifsMissed": [
+     "king-safety"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 85.3,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "o07",
+    "title": "2...f6? weakens the king",
+    "category": "opening",
+    "level": "club",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "focus": "move",
+    "move": "f7f6",
+    "motifs": [
+     "king-safety",
+     "blunder"
+    ]
+   },
+   "explanation": {
+    "summary": "f6 is not among the engine's top 3 lines; its first choice was Nc6.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The move under discussion is 2... f6, played by Black.",
+      "evidence": [
+       "move:played"
+      ],
+      "facts": []
+     },
+     {
+      "text": "f6 is not among the engine's top 3 lines; its first choice was Nc6.",
+      "evidence": [
+       "move:rank"
+      ],
+      "facts": []
+     },
+     {
+      "text": "By the engine's figures, f6 lowers Black's expected score from 48% to 2% (47 points).",
+      "evidence": [
+       "move:cost"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The opponent's best reply, according to the engine: 3. Nxe5 Qe7 4. Nf3 Qxe4+ 5. Be2 d5 6. O-O Nc6 7. Re1 Kd8.",
+      "evidence": [
+       "after:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The engine's first choice: 2... Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Nxe5 7. Rxe5+.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 2... Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d4 d5 6. Bd3 Bd6 7. O-O; 2... d6 3. d4 Nd7 4. Bc4 Ngf6 5. dxe5 Nxe5 6. Nxe5 dxe5 7. Qxd8+.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The black pawn on e5 is attacked by 1 White piece and not defended.",
+      "evidence": [
+       "pos:loose1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "If it were White's turn, Nxe5 would win material (captures a pawn that is not defended).",
+      "evidence": [
+       "pos:threat1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "3. Nxe5 (first move of reply line after f6 1) captures a pawn.",
+      "evidence": [
+       "after:1:first"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "o07",
+    "category": "opening",
+    "level": "club",
+    "statements": 10,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0.5,
+    "motifsFound": [
+     "blunder"
+    ],
+    "motifsMissed": [
+     "king-safety"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 85.3,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "o08",
+    "title": "Defending against Qxf7#",
+    "category": "opening",
+    "level": "beginner",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+    "focus": "position",
+    "motifs": [
+     "mate",
+     "threat"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 3... g6 4. Qd1 Bg7 5. Nc3 Nge7 6. Nge2 Nd4 7. Nxd4 exd4 8. Nd5.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 3... g6 4. Qd1 Bg7 5. Nc3 Nge7 6. Nge2 Nd4 7. Nxd4 exd4 8. Nd5.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The black pawn on f7 is pinned to its king by the white queen on h5.",
+      "evidence": [
+       "pos:pin1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "If it were White's turn, Qxf7# would be checkmate: that is a threat to watch.",
+      "evidence": [
+       "pos:threat1"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "o08",
+    "category": "opening",
+    "level": "beginner",
+    "statements": 4,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 1,
+    "motifsFound": [
+     "mate",
+     "threat"
+    ],
+    "motifsMissed": [],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 100,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "o09",
+    "title": "3...Nf6?? allows Qxf7#",
+    "category": "opening",
+    "level": "beginner",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+    "focus": "move",
+    "move": "g8f6",
+    "motifs": [
+     "mate",
+     "blunder"
+    ]
+   },
+   "explanation": {
+    "summary": "Nf6 is not among the engine's top 3 lines; its first choice was g6.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The move under discussion is 3... Nf6, played by Black.",
+      "evidence": [
+       "move:played"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Nf6 is not among the engine's top 3 lines; its first choice was g6.",
+      "evidence": [
+       "move:rank"
+      ],
+      "facts": []
+     },
+     {
+      "text": "By the engine's figures, Nf6 lowers Black's expected score from 52% to 0% (52 points).",
+      "evidence": [
+       "move:cost"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The opponent's best reply, according to the engine: 4. Qxf7#.",
+      "evidence": [
+       "after:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The engine's first choice: 3... g6 4. Qd1 Nf6 5. Nc3 Na5 6. d3 d6 7. a4 Nxc4 8. dxc4.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The black pawn on f7 is pinned to its king by the white queen on h5.",
+      "evidence": [
+       "pos:pin1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "If it were White's turn, Qxf7# would be checkmate: that is a threat to watch.",
+      "evidence": [
+       "pos:threat1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "4. Qxf7# (first move of reply line after Nf6 1) captures a pawn, is checkmate.",
+      "evidence": [
+       "after:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 1 half-moves of reply line after Nf6 1 changes the material from equal material to White is ahead by 1 point of material.",
+      "evidence": [
+       "after:1:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of reply line after Nf6 2 changes the material from equal material to Black is ahead by 1 point of material.",
+      "evidence": [
+       "after:2:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "o09",
+    "category": "opening",
+    "level": "beginner",
+    "statements": 11,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 1,
+    "motifsFound": [
+     "mate",
+     "blunder"
+    ],
+    "motifsMissed": [],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 100,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "o10",
+    "title": "Dragon, opposite castling",
+    "category": "opening",
+    "level": "strong",
+    "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 9",
+    "focus": "position",
+    "motifs": [
+     "king-safety"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 9. g4 Bd7 10. Kb1 Rc8 11. Be2 a6 12. h4 h5 13. a3 b5.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 9. g4 Bd7 10. Kb1 Rc8 11. Be2 a6 12. h4 h5 13. a3 b5.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 9. Bc4 Bd7 10. h4 h5 11. Bb3 Nxd4 12. Bxd4 b5 13. g4 a5; 9. h4 d5 10. Nxc6 bxc6 11. Bh6 Be6 12. Bxg7 Kxg7 13. exd5 cxd5.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "o10",
+    "category": "opening",
+    "level": "strong",
+    "statements": 3,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "king-safety"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "s01",
+    "title": "Isolated queen's pawn",
+    "category": "strategy",
+    "level": "advanced",
+    "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 0 9",
+    "focus": "position",
+    "motifs": [
+     "isolated-pawn"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 9. a3 b6 10. Re1 Bb7 11. Ba2 Rc8 12. Bf4 h6 13. Bg3 Bd6.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 9. a3 b6 10. Re1 Bb7 11. Ba2 Rc8 12. Bf4 h6 13. Bg3 Bd6.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 9. Re1 b6 10. a3 Bb7 11. Ba2 Rc8 12. Bf4 Bd6 13. Be5 Bb8; 9. Bb3 b6 10. d5 exd5 11. Nxd5 Bg4 12. h3 Bxf3 13. Qxf3 Nd4.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "s01",
+    "category": "strategy",
+    "level": "advanced",
+    "statements": 3,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "isolated-pawn"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "s02",
+    "title": "Who controls the open file",
+    "category": "strategy",
+    "level": "club",
+    "fen": "2r3k1/pp3ppp/8/8/8/8/PP3PPP/3R2K1 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "open-file",
+     "back-rank"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. g3 Rb8 2. Rd7 g6 3. Kg2 a5 4. Kf3 b5 5. Ke4 Kg7.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. g3 Rb8 2. Rd7 g6 3. Kg2 a5 4. Kf3 b5 5. Ke4 Kg7.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. h3 g6 2. Rd7 Rc1+ 3. Kh2 b5 4. Rxa7 Rc2 5. b3 Rxf2; 1. Kf1 g6 2. Rd7 Rc1+ 3. Ke2 b6 4. Ke3 Rc2 5. Rd2 Rc5.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 2 changes the material from equal material to White is ahead by 1 point of material.",
+      "evidence": [
+       "pv:2:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "s02",
+    "category": "strategy",
+    "level": "club",
+    "statements": 4,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "open-file",
+     "back-rank"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "s03",
+    "title": "Space after d5",
+    "category": "strategy",
+    "level": "advanced",
+    "fen": "r2q1rk1/pp2bppp/3p1n2/2pPp3/4P3/2N5/PP2BPPP/R2Q1RK1 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "space"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. g3 g6 2. a4 h5 3. h4 b6 4. Kg2 Kg7 5. Bd3 Ng4.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. g3 g6 2. a4 h5 3. h4 b6 4. Kg2 Kg7 5. Bd3 Ng4.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. a4 g6 2. a5 Rb8 3. Qc2 h5 4. Ra4 a6 5. Nb1 Ne8; 1. Qc2 g6 2. a4 Rb8 3. a5 Kg7 4. Ra4 a6 5. Nb1 Ne8.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "s03",
+    "category": "strategy",
+    "level": "advanced",
+    "statements": 3,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "space"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "s04",
+    "title": "Bad bishop in a locked position",
+    "category": "strategy",
+    "level": "strong",
+    "fen": "8/5k2/3p1p2/p1pPpPp1/P1P1P1P1/3B4/5K2/8 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "bad-bishop",
+     "draw"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Kf3 Kg8 2. Kf2 Kg7 3. Ke2 Kh7 4. Bc2 Kg8 5. Ke3 Kg7.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Kf3 Kg8 2. Kf2 Kg7 3. Ke2 Kh7 4. Bc2 Kg8 5. Ke3 Kg7.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Be2 Kf8 2. Ke3 Kg8 3. Bd3 Kg7 4. Kf2 Kg8; 1. Ke2 Kg7 2. Ke3 Kg8 3. Kf3 Kf8 4. Ke2 Kf7 5. Bc2 Kg8.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "s04",
+    "category": "strategy",
+    "level": "strong",
+    "statements": 3,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "bad-bishop",
+     "draw"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "s05",
+    "title": "Good knight against bad bishop",
+    "category": "strategy",
+    "level": "advanced",
+    "fen": "8/2bk4/3p4/2pPp3/2P1P3/3K4/8/3N4 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "bad-bishop"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Ke2 Ke7 2. Kf3 Kf6 3. Kg4 Kg6 4. Ne3 Ba5 5. Nf5 Bc7.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Ke2 Ke7 2. Kf3 Kf6 3. Kg4 Kg6 4. Ne3 Ba5 5. Nf5 Bc7.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Kd2 Ke7 2. Ke2 Kf6 3. Kf3 Kg5 4. Kg3 Bb6 5. Ne3 Ba5; 1. Ne3 Ke7 2. Ke2 Kf6 3. Kf3 Kg5 4. Kg3 Bb8 5. Nf5 Kh5.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "s05",
+    "category": "strategy",
+    "level": "advanced",
+    "statements": 3,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "bad-bishop"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "s06",
+    "title": "Trading queens when ahead",
+    "category": "strategy",
+    "level": "club",
+    "fen": "4k3/4q3/8/8/8/8/4Q3/R3K3 w Q - 0 1",
+    "focus": "move",
+    "move": "e2e7",
+    "motifs": [
+     "exchange",
+     "material"
+    ]
+   },
+   "explanation": {
+    "summary": "Qxe7+ is not among the engine's top 3 lines; its first choice was Ra7.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The move under discussion is 1. Qxe7+, played by White; it captures a queen, gives check.",
+      "evidence": [
+       "move:played"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Qxe7+ is not among the engine's top 3 lines; its first choice was Ra7.",
+      "evidence": [
+       "move:rank"
+      ],
+      "facts": []
+     },
+     {
+      "text": "By the engine's figures, Qxe7+ keeps White's expected score at about 100% (it gives away less than 2 points).",
+      "evidence": [
+       "move:cost"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The opponent's best reply, according to the engine: 1... Kxe7 2. Ra6 Kd7 3. Ke2 Kc7 4. Ke3 Kd7 5. Kd4 Kc7 6. Rh6.",
+      "evidence": [
+       "after:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The engine's first choice: 1. Ra7 Qxe2+ 2. Kxe2 Kd8 3. Kf2 Kc8 4. Ke3 Kb8 5. Rh7 Kc8.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Ra6 Qxe2+ 2. Kxe2 Ke7 3. Ke3 Kd7 4. Kf4 Kc7 5. Ke5 Kb8; 1. Ra8+ Kf7 2. Qxe7+ Kxe7 3. Ra6 Kf7 4. Ke2 Ke7 5. Ke3 Kf7.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The white queen on e2 is pinned to its king by the black queen on e7.",
+      "evidence": [
+       "pos:pin1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The black queen on e7 is pinned to its king by the white queen on e2.",
+      "evidence": [
+       "pos:pin2"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Ra8+ (first move of engine line 3) gives check.",
+      "evidence": [
+       "pv:3:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1... Kxe7 (first move of reply line after Qxe7+ 1) captures a queen.",
+      "evidence": [
+       "after:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of reply line after Qxe7+ 1 changes the material from White is ahead by 14 points of material to White is ahead by 5 points of material.",
+      "evidence": [
+       "after:1:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "s06",
+    "category": "strategy",
+    "level": "club",
+    "statements": 12,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0.5,
+    "motifsFound": [
+     "material"
+    ],
+    "motifsMissed": [
+     "exchange"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 85.3,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "s07",
+    "title": "Rook to the seventh rank",
+    "category": "strategy",
+    "level": "club",
+    "fen": "6k1/pp3ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "seventh-rank",
+     "material"
+    ],
+    "expectBest": "Rxb7"
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Rxb7 h6 2. Rxa7 Kf8 3. Ra8+ Ke7 4. Ra1 Kd6 5. Re1 Kc5.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Rxb7 h6 2. Rxa7 Kf8 3. Ra8+ Ke7 4. Ra1 Kd6 5. Re1 Kc5.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Rc1 g6 2. Rc7 b5 3. Rxa7 b4 4. Ra6 b3 5. Rb6 g5; 1. Rd1 g6 2. Rd7 b5 3. Rxa7 b4 4. Rb7 b3 5. Rxb3 f6.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The black pawn on b7 is attacked by 1 White piece and not defended.",
+      "evidence": [
+       "pos:loose1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Rxb7 (first move of engine line 1) captures a pawn.",
+      "evidence": [
+       "pv:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from White is ahead by 3 points of material to White is ahead by 5 points of material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 2 changes the material from White is ahead by 3 points of material to White is ahead by 4 points of material.",
+      "evidence": [
+       "pv:2:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 9 half-moves of engine line 3 changes the material from White is ahead by 3 points of material to White is ahead by 5 points of material.",
+      "evidence": [
+       "pv:3:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "s07",
+    "category": "strategy",
+    "level": "club",
+    "statements": 8,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0.5,
+    "motifsFound": [
+     "material"
+    ],
+    "motifsMissed": [
+     "seventh-rank"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 85.3,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "s08",
+    "title": "Outside passed pawn",
+    "category": "strategy",
+    "level": "advanced",
+    "fen": "8/p4k2/8/8/8/8/P4K1P/8 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "passed-pawn"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Ke2 Kf6 2. Kd3 Kg5 3. Kc4 Kg4 4. Kb4 Kh3 5. Kb5 Kg2.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Ke2 Kf6 2. Kd3 Kg5 3. Kc4 Kg4 4. Kb4 Kh3 5. Kb5 Kg2.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Kf3 Kg6 2. Ke2 Kg5 3. Kd3 Kg4 4. Kc4 Kh3 5. Kb5 Kxh2; 1. Ke3 Ke6 2. Kd4 Kf5 3. Kc5 Kg4 4. Kb5 Kh3 5. Ka6 Kxh2.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "s08",
+    "category": "strategy",
+    "level": "advanced",
+    "statements": 3,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "passed-pawn"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "s09",
+    "title": "Mutual pawn majorities",
+    "category": "strategy",
+    "level": "strong",
+    "fen": "8/pp3kpp/8/8/8/8/PP3PPP/6K1 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "passed-pawn"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. f4 Ke6 2. Kf2 Kd5 3. Ke3 a5 4. g4 b5 5. Kd3 b4.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. f4 Ke6 2. Kf2 Kd5 3. Ke3 a5 4. g4 b5 5. Kd3 b4.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Kf1 Ke6 2. Ke2 g5 3. Ke3 Ke5 4. Kf3 Kf5 5. b3 b6; 1. f3 Ke6 2. Kf2 g5 3. Ke3 Ke5 4. a4 b6 5. g3 h6.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "s09",
+    "category": "strategy",
+    "level": "strong",
+    "statements": 3,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "passed-pawn"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "e01",
+    "title": "King in front of the pawn",
+    "category": "endgame",
+    "level": "beginner",
+    "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "opposition",
+     "promotion"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Kf6 Kd7 2. e6+ Ke8 3. e7 Kd7 4. Kf7 Kd6 5. e8=Q Kc5.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Kf6 Kd7 2. e6+ Ke8 3. e7 Kd7 4. Kf7 Kd6 5. e8=Q Kc5.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 3 changes the material from White is ahead by 1 point of material to equal material.",
+      "evidence": [
+       "pv:3:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "e01",
+    "category": "endgame",
+    "level": "beginner",
+    "statements": 3,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "opposition",
+     "promotion"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "e02",
+    "title": "Defending king in front of the pawn",
+    "category": "endgame",
+    "level": "club",
+    "fen": "8/8/8/4k3/8/8/4P3/4K3 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "opposition",
+     "draw"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Kd2 Ke4 2. e3 Ke5 3. Kd3 Kd5 4. Ke2 Ke4 5. Kf2 Kd5.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Kd2 Ke4 2. e3 Ke5 3. Kd3 Kd5 4. Ke2 Ke4 5. Kf2 Kd5.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Kf2 Ke4 2. e3 Ke5 3. Kf3 Kf5 4. e4+ Ke5 5. Ke3 Kd6; 1. Kf1 Ke4 2. Kf2 Kf4 3. e3+ Ke4 4. Ke2 Ke5 5. Kf3 Kf5.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "e02",
+    "category": "endgame",
+    "level": "club",
+    "statements": 3,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "opposition",
+     "draw"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "e03",
+    "title": "Lucena: building a bridge",
+    "category": "endgame",
+    "level": "advanced",
+    "fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "promotion",
+     "check"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Rd1+ Kc6 2. Kc8 Rb2 3. b8=R Rxb8+ 4. Kxb8 Kb5 5. Rd4 Kc5.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Rd1+ Kc6 2. Kc8 Rb2 3. b8=R Rxb8+ 4. Kxb8 Kb5 5. Rd4 Kc5.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Rc7+ Kd8 2. Rc4 Kd7 3. Rd4+ Kc6 4. Kc8 Kc5 5. Rd1 Rb2; 1. Rb1 Ra4 2. Rd1+ Kc6 3. Kc8 Rb4 4. b8=R Rxb8+ 5. Kxb8 Kb5.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Rd1+ (first move of engine line 1) gives check.",
+      "evidence": [
+       "pv:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from White is ahead by 1 point of material to White is ahead by 5 points of material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Rc7+ (first move of engine line 2) gives check.",
+      "evidence": [
+       "pv:2:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 9 half-moves of engine line 3 changes the material from White is ahead by 1 point of material to White is ahead by 5 points of material.",
+      "evidence": [
+       "pv:3:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "e03",
+    "category": "endgame",
+    "level": "advanced",
+    "statements": 7,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0.5,
+    "motifsFound": [
+     "check"
+    ],
+    "motifsMissed": [
+     "promotion"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 85.3,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "e04",
+    "title": "Philidor: rook on the third rank",
+    "category": "endgame",
+    "level": "advanced",
+    "fen": "4k3/R7/1r6/4PK2/8/8/8/8 b - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "draw"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1... Rh6 2. Rg7 Ra6 3. Rg6 Rxg6 4. Kxg6 Ke7 5. Kf5 Kf7 6. Kg5.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1... Rh6 2. Rg7 Ra6 3. Rg6 Rxg6 4. Kxg6 Ke7 5. Kf5 Kf7 6. Kg5.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1... Rc6 2. Rg7 Ra6 3. Rg6 Rxg6 4. Kxg6 Ke7 5. Kf5 Kf7 6. Kg5; 1... Kf8 2. Rd7 Rh6 3. Rd6 Rh2 4. Ke6 Ke8 5. Rc6 Rh6+ 6. Kd5.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "e04",
+    "category": "endgame",
+    "level": "advanced",
+    "statements": 3,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "draw"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "e05",
+    "title": "Rule of the square",
+    "category": "endgame",
+    "level": "beginner",
+    "fen": "8/8/8/8/p7/8/8/4K2k w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "square-rule",
+     "draw"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Kd2 Kg2 2. Kc3 Kf3 3. Kb4 Ke4 4. Kxa4 Kd3 5. Kb3 Ke3.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Kd2 Kg2 2. Kc3 Kf3 3. Kb4 Ke4 4. Kxa4 Kd3 5. Kb3 Ke3.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from Black is ahead by 1 point of material to equal material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 9 half-moves of engine line 2 changes the material from Black is ahead by 1 point of material to equal material.",
+      "evidence": [
+       "pv:2:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "e05",
+    "category": "endgame",
+    "level": "beginner",
+    "statements": 4,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "square-rule",
+     "draw"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "e06",
+    "title": "Wrong-coloured bishop",
+    "category": "endgame",
+    "level": "advanced",
+    "fen": "7k/8/6K1/7P/8/8/2B5/8 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "wrong-bishop",
+     "draw"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Be4 Kg8 2. Bb7 Kh8 3. Bh1 Kg8 4. Bc6 Kh8 5. Bd7 Kg8.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Be4 Kg8 2. Bb7 Kh8 3. Bh1 Kg8 4. Bc6 Kh8 5. Bd7 Kg8.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Kf6 Kg8 2. Kg6 Kh8 3. Kh6 Kg8 4. Be4 Kh8 5. Bb7 Kg8; 1. Kh6 Kg8 2. Be4 Kh8 3. Bb7 Kg8 4. Bh1 Kh8 5. Bc6 Kg8.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "e06",
+    "category": "endgame",
+    "level": "advanced",
+    "statements": 3,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "wrong-bishop",
+     "draw"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "e07",
+    "title": "Queen mates a lone king",
+    "category": "endgame",
+    "level": "beginner",
+    "fen": "8/8/8/4k3/8/8/8/3QK3 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "mate"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Kf2 Ke6 2. Ke3 Ke7 3. Ke4 Ke6 4. Qd8 Kf7 5. Kf5 Kg7.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Kf2 Ke6 2. Ke3 Ke7 3. Ke4 Ke6 4. Qd8 Kf7 5. Kf5 Kg7. White can force mate in 8.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "e07",
+    "category": "endgame",
+    "level": "beginner",
+    "statements": 2,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 1,
+    "motifsFound": [
+     "mate"
+    ],
+    "motifsMissed": [],
+    "evalConsistency": 1,
+    "keyMove": true,
+    "score": 100,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "e08",
+    "title": "Rook mates a lone king",
+    "category": "endgame",
+    "level": "beginner",
+    "fen": "8/8/8/3k4/8/8/8/R3K3 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "mate"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Ra4 Kc5 2. Kd2 Kb5 3. Ra8 Kc6 4. Kd3 Kd6 5. Kd4 Ke6.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Ra4 Kc5 2. Kd2 Kb5 3. Ra8 Kc6 4. Kd3 Kd6 5. Kd4 Ke6.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "e08",
+    "category": "endgame",
+    "level": "beginner",
+    "statements": 2,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "mate"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "e09",
+    "title": "Stalemate instead of mate",
+    "category": "endgame",
+    "level": "beginner",
+    "fen": "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",
+    "focus": "move",
+    "move": "f1f7",
+    "motifs": [
+     "stalemate",
+     "mate",
+     "blunder"
+    ]
+   },
+   "explanation": {
+    "summary": "Qf7 is not among the engine's top 3 lines; its first choice was Qf8#.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The move under discussion is 1. Qf7, played by White.",
+      "evidence": [
+       "move:played"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Qf7 is not among the engine's top 3 lines; its first choice was Qf8#.",
+      "evidence": [
+       "move:rank"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Qf7 stalemates: the game is drawn.",
+      "evidence": [
+       "move:result"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The engine's first choice: 1. Qf8#. White can force mate in 1.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Qf8# (first move of engine line 1) is checkmate.",
+      "evidence": [
+       "pv:1:first"
+      ],
+      "facts": []
+     },
+     {
+      "text": "1. Qa1+ (first move of engine line 3) gives check.",
+      "evidence": [
+       "pv:3:first"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "e09",
+    "category": "endgame",
+    "level": "beginner",
+    "statements": 7,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0.667,
+    "motifsFound": [
+     "stalemate",
+     "mate"
+    ],
+    "motifsMissed": [
+     "blunder"
+    ],
+    "evalConsistency": 1,
+    "keyMove": true,
+    "score": 91.7,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "e10",
+    "title": "Distant passed pawn in a king endgame",
+    "category": "endgame",
+    "level": "club",
+    "fen": "8/6pp/5k2/1P6/8/6PP/6K1/8 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "passed-pawn"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. b6 g5 2. b7 h5 3. b8=Q g4 4. hxg4 Ke6 5. Qb3+ Ke7.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. b6 g5 2. b7 h5 3. b8=Q g4 4. hxg4 Ke6 5. Qb3+ Ke7.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Kf3 Ke5 2. h4 h6 3. b6 Kd6 4. Ke4 g6 5. b7 Kc7; 1. h4 Ke5 2. Kf3 g6 3. b6 Kd6 4. Kf4 h6 5. b7 Kc7.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 1 changes the material from White is ahead by 1 point of material to White is ahead by 10 points of material.",
+      "evidence": [
+       "pv:1:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "e10",
+    "category": "endgame",
+    "level": "club",
+    "statements": 4,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "passed-pawn"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "e11",
+    "title": "Pawn race",
+    "category": "endgame",
+    "level": "club",
+    "fen": "8/7p/8/8/8/8/P7/k5K1 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "promotion"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. a4 Kb2 2. a5 Ka3 3. a6 Kb4 4. a7 Kc5 5. Kf2 Kc6.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. a4 Kb2 2. a5 Ka3 3. a6 Kb4 4. a7 Kc5 5. Kf2 Kc6.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. a3 Kb2 2. a4 Kc3 3. a5 Kd4 4. a6 Ke4; 1. Kh2 Kxa2 2. Kh3 Ka3 3. Kg4 Kb2 4. Kg5 Kc2 5. Kf4 Kb1.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     },
+     {
+      "text": "The white pawn on a2 is attacked by 1 Black piece and not defended.",
+      "evidence": [
+       "pos:loose1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "If it were Black's turn, Kxa2 would win material (captures a pawn that is not defended).",
+      "evidence": [
+       "pos:threat1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Playing out the first 8 half-moves of engine line 3 changes the material from equal material to Black is ahead by 1 point of material.",
+      "evidence": [
+       "pv:3:material"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "e11",
+    "category": "endgame",
+    "level": "club",
+    "statements": 6,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "promotion"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  },
+  {
+   "position": {
+    "id": "e12",
+    "title": "Rook endgame: active king",
+    "category": "endgame",
+    "level": "strong",
+    "fen": "8/5pk1/6p1/8/5P2/r5P1/5K2/1R6 w - - 0 1",
+    "focus": "position",
+    "motifs": [
+     "draw"
+    ]
+   },
+   "explanation": {
+    "summary": "Engine's first choice: 1. Rb5 Kf6 2. Rb7 Kg7 3. Rb5.",
+    "summaryReplaced": false,
+    "claims": [
+     {
+      "text": "The engine's first choice: 1. Rb5 Kf6 2. Rb7 Kg7 3. Rb5.",
+      "evidence": [
+       "pv:1"
+      ],
+      "facts": []
+     },
+     {
+      "text": "Alternatives the engine considered: 1. Rb2 Kf6 2. g4 Ra7 3. Rb3 Ra4 4. Kg3 Ra2 5. Kf3 Ke7; 1. Kg2 Ra2+ 2. Kf3 Ra3+ 3. Kf2 Ra6 4. Rb2 Ra3 5. Kg2 Kf6.",
+      "evidence": [
+       "pv:2",
+       "pv:3"
+      ],
+      "facts": []
+     }
+    ],
+    "rejected": []
+   },
+   "score": {
+    "id": "e12",
+    "category": "endgame",
+    "level": "strong",
+    "statements": 3,
+    "grounding": 1,
+    "modelHallucination": 0,
+    "motifCoverage": 0,
+    "motifsFound": [],
+    "motifsMissed": [
+     "draw"
+    ],
+    "evalConsistency": null,
+    "keyMove": true,
+    "score": 70.6,
+    "issues": []
+   }
+  }
+ ]
+}

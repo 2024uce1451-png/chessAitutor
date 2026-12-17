@@ -68,6 +68,7 @@ docs/             architecture, engine API, roadmap, licensing, security
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Engine API](docs/ENGINE_API.md)
+- [Coach quality benchmark](docs/COACH_QUALITY.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Licensing](docs/LICENSING.md): read before distributing anything
 - [Security](docs/SECURITY.md)

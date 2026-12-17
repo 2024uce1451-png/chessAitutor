@@ -96,8 +96,12 @@ think about the position.*
       Failing claims are dropped and shown as "removed", never rewritten
 - [x] Levels beginner → master, 8 languages for model output, read aloud
       (Web Speech API), optional free-text question
-- [ ] Evaluation harness comparing models on a fixed position set (needs a
-      labelled set; the verifier's rejection rate is the first metric)
+- [x] Coach quality benchmark (`pnpm coach:bench`, docs/COACH_QUALITY.md):
+      50 labelled positions, Stockfish ground truth, automatic scores for
+      grounding, dropped claims, motif coverage, evaluation consistency and key
+      move, for the built-in explainer or any Ollama/OpenAI-compatible/Anthropic
+      model; rating sheets for strong players
+- [ ] Human ratings from strong players on the 50 positions (sheet ready)
 
 ## M5: Training (done)
 
@@ -136,7 +140,7 @@ think about the position.*
       everything is local today, export PGN to move data)
 - [ ] Desktop: API keys in the OS keychain (`safeStorage`), local TTS voices,
       signed Windows installer (needs a code-signing certificate)
-- [ ] Evaluation harness for AI explanation quality across models
+- [x] Evaluation harness for AI explanation quality across models (M4)
 ## Ongoing
 
 - Accessibility audits (screen readers, keyboard-only, contrast)
