@@ -1,5 +1,5 @@
 import { BridgeTransport, UciEngine, WorkerTransport, type EngineBridge } from "@chessmind/engine";
-import type { EngineChoice } from "@chessmind/ui";
+import { tk, type EngineChoice } from "@chessmind/ui";
 
 export interface StockfishProgress {
   phase: string;
@@ -36,7 +36,7 @@ export function isDesktop(): boolean {
 }
 
 export function platformLabel(): string {
-  return isDesktop() ? "Desktop" : "Web";
+  return isDesktop() ? tk("Desktop") : tk("Web");
 }
 
 /**
@@ -67,7 +67,7 @@ export function platformEngines(): EngineChoice[] {
       {
         id: "desktop",
         label: "Stockfish (desktop)",
-        notes: "Runs as a separate process. Install the official native build under Settings for full strength on all your cores.",
+        notes: tk("Runs as a separate process. Install the official native build under Settings for full strength on all your cores."),
         create: () => new UciEngine(new BridgeTransport(desktop.engine), { kind: "desktop-ipc", initialOptions: { Hash: 128 } }),
       },
     ];
@@ -77,14 +77,14 @@ export function platformEngines(): EngineChoice[] {
     out.push({
       id: "sf19-lite-mt",
       label: "Stockfish 19 Lite, multi-threaded (WASM)",
-      notes: "Uses several cores. Small neural network (about 1.6 MB), so weaker than full Stockfish on the desktop app.",
+      notes: tk("Uses several cores. Small neural network (about 1.6 MB), so weaker than full Stockfish on the desktop app."),
       create: () => new UciEngine(new WorkerTransport(new URL(LITE_THREADED, window.location.href)), { kind: "stockfish-wasm-mt", initialOptions: { Hash: 64 } }),
     });
   }
   out.push({
     id: "sf19-lite",
     label: "Stockfish 19 Lite, single thread (WASM)",
-    notes: "Works in every browser. Small neural network, one core.",
+    notes: tk("Works in every browser. Small neural network, one core."),
     create: () => new UciEngine(new WorkerTransport(new URL(LITE_SINGLE, window.location.href)), { kind: "stockfish-wasm", initialOptions: { Hash: 64 } }),
   });
   return out;

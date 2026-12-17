@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { weaknessReport } from "../../analysis/src";
 import { buildPlan } from "../src/views/CoachView";
-import { t } from "../src/i18n";
+import { translate } from "../src/i18n";
 
 describe("coaching plan", () => {
   it("starts with importing when there is nothing", () => {
@@ -16,7 +16,14 @@ describe("coaching plan", () => {
 
 describe("i18n", () => {
   it("translates menus and falls back to English", () => {
-    expect(t("es", "train")).toBe("Entrenar");
-    expect(t("xx", "train")).toBe("Train");
+    expect(translate("hi", "Train")).toBe("अभ्यास");
+    expect(translate("xx", "Train")).toBe("Train");
+  });
+});
+
+describe("languages not fully translated yet", () => {
+  it("keep their translated menu", () => {
+    expect(translate("es", "Train")).toBe("Entrenar");
+    expect(translate("zh", "Library")).toBe("棋谱库");
   });
 });

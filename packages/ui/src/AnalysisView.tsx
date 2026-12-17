@@ -24,7 +24,7 @@ import {
 } from "@chessmind/core";
 import {
   DEFAULT_ENGINE_SETTINGS,
-  describeLimit,
+
   evalFromSnapshot,
   hashChoices,
   limitsFor,
@@ -38,7 +38,8 @@ import {
   type StoredEval,
 } from "@chessmind/engine";
 import { EngineSettingsPanel } from "./EngineSettingsPanel";
-import { useWorkbench, type GameState } from "./workbench";
+import { useT, useWorkbench, type GameState } from "./workbench";
+import { describeLimitT } from "./EngineSettingsPanel";
 import { Board, type BoardArrow } from "./Board";
 import { EvalBar } from "./EvalBar";
 import { EngineLines } from "./EngineLines";
@@ -55,6 +56,7 @@ const ARROW_COLORS = ["#15781b", "#1d6bd6", "#8a4baf", "#b56a00", "#6b6b6b"];
 export function AnalysisView() {
   const wb = useWorkbench();
   const beginner = wb.level === "beginner";
+  const t = useT();
   const {
     engine,
     settings,
@@ -131,15 +133,20 @@ export function AnalysisView() {
     (mv: MoveInput | string) => {
       const r = addMove(tree, nodeId, mv);
       if (!r) {
-        setMessage("Illegal move.");
+        setMessage(t("Illegal move."));
         return false;
       }
       edit(r.tree, r.nodeId);
       const isVariation = !r.existing && tree.nodes[nodeId]!.children.length > 0;
-      setMessage(`${r.move.color === "w" ? "White" : "Black"} played ${r.move.san}${isVariation ? " (new variation)" : ""}.`);
+      const params = { move: r.move.san };
+      setMessage(
+        r.move.color === "w"
+          ? isVariation ? t("White played {move} (new variation).", params) : t("White played {move}.", params)
+          : isVariation ? t("Black played {move} (new variation).", params) : t("Black played {move}.", params),
+      );
       return true;
     },
-    [tree, nodeId, edit],
+    [tree, nodeId, edit, t],
   );
 
   const select = useCallback((id: string) => setState((cur: GameState) => (cur.tree.nodes[id] ? { ...cur, nodeId: id } : cur)), []);
@@ -161,8 +168,8 @@ export function AnalysisView() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!active) return;
-      const t = e.target as HTMLElement | null;
-      if (t && (t.closest(".cm-board") || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName))) return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.closest(".cm-board") || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName))) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") undo();
       else if (e.ctrlKey || e.metaKey || e.altKey) return;
       else if (e.key === "ArrowLeft") parentId && select(parentId);
@@ -191,31 +198,35 @@ export function AnalysisView() {
     if (looksLikeFen) {
       const r = importFen(text);
       if (!r.ok) {
-        setMessage(`Import failed: ${r.error}`);
+        setMessage(t("Import failed: {error}", { error: r.error }));
         return;
       }
       edit(newTree(r.game.initialFen), ROOT_ID, true);
-      setMessage("Position loaded from FEN.");
+      setMessage(t("Position loaded from FEN."));
       return;
     }
     const r = importPgnTree(text);
     if (!r.ok) {
-      setMessage(`Import failed: ${r.error}`);
+      setMessage(t("Import failed: {error}", { error: r.error }));
       return;
     }
     const main = mainline(r.tree);
     const variations = Object.keys(r.tree.nodes).length - 1 - main.length;
     edit(r.tree, main.at(-1) ?? ROOT_ID, true);
-    setMessage(`Game loaded: ${main.length} plies${variations ? `, ${variations} more in variations` : ""}.`);
+    setMessage(
+      variations
+        ? t("Game loaded: {plies} half-moves, {more} more in variations.", { plies: main.length, more: variations })
+        : t("Game loaded: {plies} half-moves.", { plies: main.length }),
+    );
   };
 
   const copy = async (text: string, what: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      setMessage(`${what} copied to clipboard.`);
+      setMessage(t("{what} copied to clipboard.", { what }));
     } catch {
       setImportText(text);
-      setMessage(`${what} placed in the text box (clipboard unavailable).`);
+      setMessage(t("{what} placed in the text box (clipboard unavailable).", { what }));
     }
   };
 
@@ -226,13 +237,13 @@ export function AnalysisView() {
     const id = wb.game.libraryId;
     if (id !== undefined && (await db.getGame(id))) {
       const r = await db.updateGamePgn(id, pgn);
-      setMessage("error" in r ? `Could not save: ${r.error}` : "Saved to the library (game updated).");
+      setMessage("error" in r ? t("Could not save: {error}", { error: r.error }) : t("Saved to the library (game updated)."));
     } else {
       const r = await db.addGame({ pgn, source: "manual" });
-      if ("error" in r) setMessage(`Could not save: ${r.error}`);
+      if ("error" in r) setMessage(t("Could not save: {error}", { error: r.error }));
       else {
         setState((cur: GameState) => ({ ...cur, libraryId: r.id }));
-        setMessage("Saved to the library.");
+        setMessage(t("Saved to the library."));
       }
     }
     wb.libraryChanged();
@@ -249,21 +260,23 @@ export function AnalysisView() {
   };
 
   const statusText = status.isCheckmate
-    ? `Checkmate. ${status.result === "1-0" ? "White" : "Black"} wins.`
+    ? status.result === "1-0" ? t("Checkmate. White wins.") : t("Checkmate. Black wins.")
     : status.isStalemate
-      ? "Stalemate. Draw."
+      ? t("Stalemate. Draw.")
       : status.isThreefoldRepetition
-        ? "Draw by threefold repetition."
+        ? t("Draw by threefold repetition.")
         : status.isInsufficientMaterial
-          ? "Draw by insufficient material."
+          ? t("Draw by insufficient material.")
           : status.isFiftyMoveRule
-            ? "Draw by the fifty-move rule."
-            : `${status.turn === "w" ? "White" : "Black"} to move${status.inCheck ? ", in check" : ""}.`;
+            ? t("Draw by the fifty-move rule.")
+            : status.turn === "w"
+              ? status.inCheck ? t("White to move, in check.") : t("White to move.")
+              : status.inCheck ? t("Black to move, in check.") : t("Black to move.");
 
   return (
     <div className="cm-view">
       <div className="cm-main">
-        <section className="cm-board-col" aria-label="Board">
+        <section className="cm-board-col" aria-label={t("Board")}>
           <div className="cm-board-row">
             <EvalBar line={snapshot?.fen === fen ? snapshot.lines[0] : undefined} orientation={orientation} simple={beginner} lang={wb.uiLang} />
             <Board
@@ -278,37 +291,37 @@ export function AnalysisView() {
               onMove={onMove}
             />
           </div>
-          <div className="cm-toolbar" role="toolbar" aria-label="Navigation">
-            <button type="button" onClick={() => select(ROOT_ID)} aria-label="First position" disabled={!parentId}>⏮</button>
-            <button type="button" onClick={() => parentId && select(parentId)} aria-label="Previous move" disabled={!parentId}>◀</button>
-            <button type="button" onClick={() => node.children[0] && select(node.children[0])} aria-label="Next move" disabled={!node.children.length}>▶</button>
-            <button type="button" onClick={() => select(lineEnd)} aria-label="End of this line" disabled={lineEnd === nodeId}>⏭</button>
-            <button type="button" onClick={() => setOrientation((o) => (o === "w" ? "b" : "w"))}>Flip</button>
+          <div className="cm-toolbar" role="toolbar" aria-label={t("Navigation")}>
+            <button type="button" onClick={() => select(ROOT_ID)} aria-label={t("First position")} disabled={!parentId}>⏮</button>
+            <button type="button" onClick={() => parentId && select(parentId)} aria-label={t("Previous move")} disabled={!parentId}>◀</button>
+            <button type="button" onClick={() => node.children[0] && select(node.children[0])} aria-label={t("Next move")} disabled={!node.children.length}>▶</button>
+            <button type="button" onClick={() => select(lineEnd)} aria-label={t("End of this line")} disabled={lineEnd === nodeId}>⏭</button>
+            <button type="button" onClick={() => setOrientation((o) => (o === "w" ? "b" : "w"))}>{t("Flip")}</button>
             <button
               type="button"
               onClick={() => {
                 edit(newTree(START_FEN), ROOT_ID, true);
-                setMessage("New game.");
+                setMessage(t("New game."));
               }}
             >
-              New game
+              {t("New game")}
             </button>
-            <button type="button" onClick={undo} disabled={!past.length} title="Undo (Ctrl+Z)">Undo</button>
+            <button type="button" onClick={undo} disabled={!past.length} title={t("Undo (Ctrl+Z)")}>{t("Undo")}</button>
           </div>
           <p className="cm-status" role="status" aria-live="polite">
             {statusText} {message}
           </p>
         </section>
 
-        <section className="cm-side" aria-label="Analysis">
+        <section className="cm-side" aria-label={t("Analysis")}>
           <div className="cm-panel">
             <div className="cm-panel-head">
-              <h2>Engine</h2>
+              <h2>{t("Engine")}</h2>
               <label>
-                <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} /> Analyse
+                <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} /> {t("Analyse")}
               </label>
               <label>
-                Lines{" "}
+                {t("Lines")}{" "}
                 <select value={settings.multiPv} onChange={(e) => setSettings((s: EngineSettings) => ({ ...s, multiPv: Number(e.target.value) }))}>
                   {[1, 2, 3, 4, 5].map((n) => (
                     <option key={n} value={n}>{n}</option>
@@ -316,16 +329,16 @@ export function AnalysisView() {
                 </select>
               </label>
               <label>
-                <input type="checkbox" checked={showArrows} onChange={(e) => setShowArrows(e.target.checked)} /> Arrows
+                <input type="checkbox" checked={showArrows} onChange={(e) => setShowArrows(e.target.checked)} /> {t("Arrows")}
               </label>
               <button type="button" aria-expanded={showSettings} onClick={() => setShowSettings((v) => !v)}>
-                {showSettings ? "Hide settings" : "Settings"}
+                {showSettings ? t("Hide settings") : t("Settings")}
               </button>
             </div>
             <p className="cm-muted cm-small cm-engine-summary">
-              Search: {describeLimit(settings.limit)}
-              {applied.threads !== undefined && ` · ${applied.threads} ${applied.threads === 1 ? "thread" : "threads"}`}
-              {applied.hashMb !== undefined && ` · ${applied.hashMb} MB hash`}
+              {t("Search: {limit}", { limit: describeLimitT(settings.limit, t) })}
+              {applied.threads !== undefined && ` · ${t.n(applied.threads, "{n} thread", "{n} threads")}`}
+              {applied.hashMb !== undefined && ` · ${t("{mb} MB hash", { mb: applied.hashMb })}`}
             </p>
             {showSettings && (
               <EngineSettingsPanel
@@ -342,16 +355,16 @@ export function AnalysisView() {
             )}
             {error && <p className="cm-warn">{error}</p>}
             {status.isGameOver ? (
-              <p className="cm-muted">Game over. Nothing to analyse.</p>
+              <p className="cm-muted">{t("Game over. Nothing to analyse.")}</p>
             ) : enabled ? (
               <EngineLines snapshot={snapshot?.fen === fen ? snapshot : null} onPlayMove={(uci) => onMove(uci)} simple={beginner} lang={wb.uiLang} />
             ) : (
-              <p className="cm-muted">Analysis paused.</p>
+              <p className="cm-muted">{t("Analysis paused.")}</p>
             )}
           </div>
 
           <div className="cm-panel">
-            <h2>Coach</h2>
+            <h2>{t("Coach")}</h2>
             <TutorPanel
               engine={engine}
               fen={fen}
@@ -364,20 +377,20 @@ export function AnalysisView() {
 
           <div className="cm-panel">
             <div className="cm-panel-head">
-              <h2>Evaluation graph</h2>
+              <h2>{t("Evaluation graph")}</h2>
               {pass.progress ? (
                 <>
                   <span className="cm-muted">
-                    Analysing {pass.progress.done}/{pass.progress.total} at depth {pass.progress.depth}…
+                    {t("Analysing {done}/{total} at depth {depth}…", { done: pass.progress.done, total: pass.progress.total, depth: pass.progress.depth })}
                   </span>
-                  <button type="button" onClick={pass.cancel}>Stop</button>
+                  <button type="button" onClick={pass.cancel}>{t("Stop")}</button>
                 </>
               ) : (
                 <>
                   <label>
-                    <select value={passDepth} onChange={(e) => setPassDepth(Number(e.target.value))} aria-label="Depth for analysing the line">
+                    <select value={passDepth} onChange={(e) => setPassDepth(Number(e.target.value))} aria-label={t("Depth for analysing the line")}>
                       {[12, 16, 20, 24].map((d) => (
-                        <option key={d} value={d}>Depth {d}</option>
+                        <option key={d} value={d}>{t("Depth {depth}", { depth: d })}</option>
                       ))}
                     </select>
                   </label>
@@ -385,9 +398,9 @@ export function AnalysisView() {
                     type="button"
                     disabled={!engine}
                     onClick={() => void pass.start(tree, graphLine(tree, nodeId), passDepth, evals)}
-                    title="Run the engine on every position of this line that has no result at this depth yet"
+                    title={t("Run the engine on every position of this line that has no result at this depth yet")}
                   >
-                    Analyse line
+                    {t("Analyse line")}
                   </button>
                 </>
               )}
@@ -397,15 +410,15 @@ export function AnalysisView() {
           </div>
 
           <div className="cm-panel">
-            <h2>Moves</h2>
+            <h2>{t("Moves")}</h2>
             <MoveTree tree={tree} currentId={nodeId} onSelect={select} />
             <p className="cm-muted cm-small">
-              Playing a different move adds a variation; nothing is overwritten. ← → move along the line, ↑ ↓ switch variation.
+              {t("Playing a different move adds a variation; nothing is overwritten. ← → move along the line, ↑ ↓ switch variation.")}
             </p>
           </div>
 
           <div className="cm-panel">
-            <h2>Annotate</h2>
+            <h2>{t("Annotate")}</h2>
             <AnnotationPanel
               tree={tree}
               nodeId={nodeId}
@@ -422,38 +435,37 @@ export function AnalysisView() {
               onDelete={() => {
                 const r = deleteFrom(tree, nodeId);
                 edit(r.tree, r.nodeId);
-                setMessage("Deleted. Press Undo to restore.");
+                setMessage(t("Deleted. Press Undo to restore."));
               }}
             />
           </div>
 
           <div className="cm-panel">
             <h2>PGN / FEN</h2>
-            <label className="cm-sr-only" htmlFor="cm-import">Paste PGN or FEN</label>
+            <label className="cm-sr-only" htmlFor="cm-import">{t("Paste PGN or FEN")}</label>
             <textarea
               id="cm-import"
               rows={4}
-              placeholder="Paste a PGN or FEN, then Load"
+              placeholder={t("Paste a PGN or FEN, then Load")}
               value={importText}
               onChange={(e) => setImportText(e.target.value)}
               spellCheck={false}
             />
             <div className="cm-toolbar">
-              <button type="button" onClick={doImport}>Load</button>
-              <button type="button" onClick={() => copy(fen, "FEN")}>Copy FEN</button>
-              <button type="button" onClick={() => copy(exportPgnTree(tree), "PGN")}>Copy PGN</button>
-              <button type="button" onClick={download}>Download PGN</button>
+              <button type="button" onClick={doImport}>{t("Load")}</button>
+              <button type="button" onClick={() => copy(fen, "FEN")}>{t("Copy FEN")}</button>
+              <button type="button" onClick={() => copy(exportPgnTree(tree), "PGN")}>{t("Copy PGN")}</button>
+              <button type="button" onClick={download}>{t("Download PGN")}</button>
               {wb.db && (
                 <button type="button" onClick={() => void saveToLibrary()}>
-                  {wb.game.libraryId !== undefined ? "Save changes to library" : "Save to library"}
+                  {wb.game.libraryId !== undefined ? t("Save changes to library") : t("Save to library")}
                 </button>
               )}
             </div>
-            <code className="cm-fen" aria-label="Current FEN">{fen}</code>
+            <code className="cm-fen" aria-label={t("Current FEN")}>{fen}</code>
           </div>
           <p className="cm-muted cm-small">
-            Evaluations, lines and win/draw/loss figures come straight from the engine at the depth shown. ChessMind does not
-            invent or adjust them.
+            {t("Evaluations, lines and win/draw/loss figures come straight from the engine at the depth shown. ChessMind does not invent or adjust them.")}
           </p>
         </section>
       </div>

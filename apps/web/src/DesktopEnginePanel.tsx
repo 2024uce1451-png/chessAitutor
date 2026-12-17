@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { useWorkbench } from "@chessmind/ui";
+import { useT, useWorkbench } from "@chessmind/ui";
 import type { DesktopStockfishApi, StockfishProgress } from "./engine";
 
 type Status = Awaited<ReturnType<DesktopStockfishApi["status"]>>;
@@ -9,6 +9,7 @@ type Status = Awaited<ReturnType<DesktopStockfishApi["status"]>>;
 /** Desktop only: install the official native Stockfish release, checksum-verified. */
 export function DesktopEnginePanel({ api }: { api: DesktopStockfishApi }) {
   const wb = useWorkbench();
+  const t = useT();
   const [status, setStatus] = useState<Status>(null);
   const [latest, setLatest] = useState<string>("");
   const [progress, setProgress] = useState<StockfishProgress | null>(null);
@@ -17,8 +18,8 @@ export function DesktopEnginePanel({ api }: { api: DesktopStockfishApi }) {
   const refresh = useCallback(async () => {
     setStatus(await api.status());
     const l = await api.latest();
-    setLatest("error" in l ? `Could not check GitHub: ${l.error}` : `Latest official release: ${l.tag} (${l.asset}, ${(l.size / 1e6).toFixed(0)} MB)`);
-  }, [api]);
+    setLatest("error" in l ? t("Could not check GitHub: {error}", { error: l.error }) : t("Latest official release: {tag} ({asset}, {mb} MB)", { tag: l.tag, asset: l.asset, mb: (l.size / 1e6).toFixed(0) }));
+  }, [api, t]);
 
   useEffect(() => {
     void refresh();
@@ -37,18 +38,16 @@ export function DesktopEnginePanel({ api }: { api: DesktopStockfishApi }) {
   const inst = status?.installed;
   return (
     <section className="cm-panel">
-      <h2>Native Stockfish</h2>
+      <h2>{t("Native Stockfish")}</h2>
       <p className="cm-small">
         {inst
-          ? `Installed: ${inst.tag} (${inst.asset}). SHA-256 verified: ${inst.sha256.slice(0, 16)}…`
-          : "Not installed. The app is using the bundled or fallback engine."}
-        {status?.configured && ` A path set in CHESSMIND_STOCKFISH_PATH takes priority: ${status.configured}.`}
+          ? t("Installed: {tag} ({asset}). SHA-256 verified: {sha}…", { tag: inst.tag, asset: inst.asset, sha: inst.sha256.slice(0, 16) })
+          : t("Not installed. The app is using the bundled or fallback engine.")}
+        {status?.configured && ` ${t("A path set in CHESSMIND_STOCKFISH_PATH takes priority: {path}.", { path: status.configured })}`}
       </p>
       <p className="cm-muted cm-small">{latest}</p>
       <p className="cm-muted cm-small">
-        Downloads the official build for {status ? `${status.platform}/${status.arch}` : "this computer"} from
-        github.com/official-stockfish, checks its SHA-256 against the published checksum before anything runs, and keeps it
-        in your user data folder. The build detects your CPU&apos;s features (AVX2, AVX-512, …) itself.
+        {t("Downloads the official build for {system} from github.com/official-stockfish, checks its SHA-256 against the published checksum before anything runs, and keeps it in your user data folder. The build detects your CPU's features (AVX2, AVX-512, …) itself.", { system: status ? `${status.platform}/${status.arch}` : t("this computer") })}
       </p>
       {progress && (
         <p className="cm-small" role="status">
@@ -59,7 +58,7 @@ export function DesktopEnginePanel({ api }: { api: DesktopStockfishApi }) {
       {error && <p className="cm-warn">{error}</p>}
       <div className="cm-toolbar">
         <button type="button" onClick={() => void install()} disabled={!!progress || status?.installing}>
-          {inst ? "Reinstall / update" : "Download and install"}
+          {inst ? t("Reinstall / update") : t("Download and install")}
         </button>
         {inst && (
           <button
@@ -70,7 +69,7 @@ export function DesktopEnginePanel({ api }: { api: DesktopStockfishApi }) {
               await refresh();
             }}
           >
-            Remove
+            {t("Remove")}
           </button>
         )}
       </div>

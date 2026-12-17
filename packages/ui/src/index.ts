@@ -14,3 +14,5 @@ export { ChessMindApp, type ChessMindAppProps } from "./ChessMindApp";
 export { WorkbenchProvider, useWorkbench, loadLocal, saveLocal, type EngineChoice, type ViewId, type Workbench } from "./workbench";
 export { DEFAULT_BOARD_PREFS, parseBoardPrefs, BOARD_THEMES, type BoardPrefs } from "./boardPrefs";
 export { LibraryView } from "./views/LibraryView";
+export { UI_LANGS, makeT, tk, translate, type TFunc } from "./i18n";
+export { useT } from "./workbench";

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ROOT_ID, fenAtNode, lineFrom, moveNumberLabel, pathTo, statusAtNode, type GameTree } from "@chessmind/core";
 import { expectedScoreWhite, formatScore, lookupEval, type EvalStore, type StoredEval } from "@chessmind/engine";
+import { useT } from "./workbench";
 
 export interface EvalGraphProps {
   tree: GameTree;
@@ -37,6 +38,7 @@ export function EvalGraph({ tree, nodeId, store, onSelect }: EvalGraphProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(600);
   const [hover, setHover] = useState<number | null>(null);
+  const t = useT();
 
   useEffect(() => {
     const el = wrap.current;
@@ -51,7 +53,7 @@ export function EvalGraph({ tree, nodeId, store, onSelect }: EvalGraphProps) {
   const points: Point[] = useMemo(() => {
     const pts = ids.map((id): Point => {
       const node = tree.nodes[id]!;
-      const label = node.move ? `${moveNumberLabel(node.move.fenBefore, true)} ${node.move.san}` : "Start";
+      const label = node.move ? `${moveNumberLabel(node.move.fenBefore, true)} ${node.move.san}` : t("Start");
       const ev = lookupEval(store, fenAtNode(tree, id));
       return ev ? { id, label, value: expectedScoreWhite(ev.scoreWhite, ev.wdlWhite).value, ev } : { id, label, value: null };
     });
@@ -60,11 +62,11 @@ export function EvalGraph({ tree, nodeId, store, onSelect }: EvalGraphProps) {
     const status = statusAtNode(tree, last.id);
     if (status.isGameOver) {
       last.value = status.result === "1-0" ? 1 : status.result === "0-1" ? 0 : 0.5;
-      last.result = status.isCheckmate ? `Checkmate, ${status.result}` : `Draw, ${status.result}`;
+      last.result = status.isCheckmate ? t("Checkmate, {result}", { result: status.result ?? "" }) : t("Draw, {result}", { result: status.result ?? "" });
       delete last.ev;
     }
     return pts;
-  }, [ids, tree, store]);
+  }, [ids, tree, store, t]);
 
   const n = points.length;
   const innerW = width - PAD_X * 2;
@@ -104,7 +106,7 @@ export function EvalGraph({ tree, nodeId, store, onSelect }: EvalGraphProps) {
         onMouseLeave={() => setHover(null)}
         onClick={(e) => onSelect(points[indexAt(e.clientX)]!.id)}
         role="img"
-        aria-label={`Evaluation graph: ${known} of ${evaluable} positions on this line have an engine evaluation.`}
+        aria-label={t("Evaluation graph: {known} of {total} positions on this line have an engine evaluation.", { known, total: evaluable })}
       >
         <svg width={width} height={HEIGHT} aria-hidden="true">
           <line x1={PAD_X} x2={width - PAD_X} y1={mid} y2={mid} className="cm-graph-mid" />
@@ -132,41 +134,42 @@ export function EvalGraph({ tree, nodeId, store, onSelect }: EvalGraphProps) {
             <strong>{hp.label}</strong>
             <br />
             {hp.result ? (
-              <>{hp.result} (from the rules)</>
+              <>{t("{result} (from the rules)", { result: hp.result })}</>
             ) : hp.ev ? (
               <>
                 {formatScore(hp.ev.scoreWhite)}
                 {hp.ev.wdlWhite &&
                   ` · W/D/L ${(hp.ev.wdlWhite.win / 10).toFixed(0)}/${(hp.ev.wdlWhite.draw / 10).toFixed(0)}/${(hp.ev.wdlWhite.loss / 10).toFixed(0)}%`}
                 <br />
-                depth {hp.ev.depth} · {hp.ev.engineName}
+                {t("depth {depth}", { depth: hp.ev.depth })} · {hp.ev.engineName}
               </>
             ) : (
-              <>Not analysed yet</>
+              <>{t("Not analysed yet")}</>
             )}
           </div>
         )}
       </div>
       <p className="cm-muted cm-small">
-        {known} of {evaluable} positions analysed{points[n - 1]!.result ? `; the last point is the game result (${points[n - 1]!.result})` : ""}. Top is White winning, bottom Black winning. Gaps are positions the engine has
-        not analysed; nothing is filled in.{" "}
-        {anyWdl && "Height is White's expected score from the engine's win/draw/loss figures. "}
-        {anyCp && "Where the engine gave no win/draw/loss figures, centipawns are drawn on a fixed display curve."}
+        {t("{known} of {total} positions analysed.", { known, total: evaluable })}{" "}
+        {points[n - 1]!.result ? `${t("The last point is the game result ({result}).", { result: points[n - 1]!.result! })} ` : ""}
+        {t("Top is White winning, bottom Black winning. Gaps are positions the engine has not analysed; nothing is filled in.")}{" "}
+        {anyWdl && `${t("Height is White's expected score from the engine's win/draw/loss figures.")} `}
+        {anyCp && t("Where the engine gave no win/draw/loss figures, centipawns are drawn on a fixed display curve.")}
       </p>
       <table className="cm-sr-only">
-        <caption>Engine evaluations on this line</caption>
+        <caption>{t("Engine evaluations on this line")}</caption>
         <thead>
           <tr>
-            <th>Move</th>
-            <th>Evaluation (White)</th>
-            <th>Depth</th>
+            <th>{t("Move")}</th>
+            <th>{t("Evaluation (White)")}</th>
+            <th>{t("Depth")}</th>
           </tr>
         </thead>
         <tbody>
           {points.map((p) => (
             <tr key={p.id}>
               <td>{p.label}</td>
-              <td>{p.result ?? (p.ev ? formatScore(p.ev.scoreWhite) : "not analysed")}</td>
+              <td>{p.result ?? (p.ev ? formatScore(p.ev.scoreWhite) : t("not analysed"))}</td>
               <td>{p.ev?.depth ?? ""}</td>
             </tr>
           ))}

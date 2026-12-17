@@ -1,6 +1,8 @@
 import type { GameRecord } from "@chessmind/core";
+import { useT } from "./workbench";
 
 export function MoveList({ game, ply, onSelectPly }: { game: GameRecord; ply: number; onSelectPly: (ply: number) => void }) {
+  const t = useT();
   const parts = game.initialFen.split(/\s+/);
   let moveNo = Number(parts[5] ?? 1) || 1;
   const blackFirst = parts[1] === "b";
@@ -22,9 +24,9 @@ export function MoveList({ game, ply, onSelectPly }: { game: GameRecord; ply: nu
     ) : (
       <span className="cm-move cm-empty" />
     );
-  if (rows.length === 0) return <p className="cm-muted">No moves yet. Drag, click or use the keyboard to move.</p>;
+  if (rows.length === 0) return <p className="cm-muted">{t("No moves yet. Drag, click or use the keyboard to move.")}</p>;
   return (
-    <ol className="cm-movelist" aria-label="Moves">
+    <ol className="cm-movelist" aria-label={t("Moves")}>
       {rows.map((r) => (
         <li key={r.no}>
           <span className="cm-moveno">{r.no}.</span>

@@ -16,7 +16,20 @@ import {
   type ClockState,
 } from "@chessmind/analysis";
 import { Board } from "../Board";
-import { loadLocal, saveLocal, useWorkbench } from "../workbench";
+import { tk } from "../i18n";
+import { loadLocal, saveLocal, useT, useWorkbench } from "../workbench";
+
+/** Labels from @chessmind/analysis (play.ts), listed so they get translated. */
+const TC_LABEL: Record<string, string> = {
+  none: tk("No clock"), "1+0": tk("1 min (bullet)"), "3+2": tk("3 + 2 (blitz)"), "5+0": tk("5 min (blitz)"),
+  "10+5": tk("10 + 5 (rapid)"), "15+10": tk("15 + 10 (rapid)"), "30+0": tk("30 min (classical)"),
+};
+const STRENGTH_LABEL: Record<string, string> = { "1320": tk("1320 (weakest Stockfish allows)"), full: tk("Full strength") };
+const REASON: Record<string, string> = {
+  checkmate: tk("checkmate"), stalemate: tk("stalemate"), "threefold repetition": tk("threefold repetition"),
+  "insufficient material": tk("insufficient material"), "fifty-move rule": tk("fifty-move rule"), time: tk("time"),
+  "time, but the opponent cannot mate": tk("time, but the opponent cannot mate"), resignation: tk("resignation"), agreement: tk("agreement"),
+};
 
 interface PlayPrefs {
   color: "w" | "b" | "random";
@@ -47,6 +60,7 @@ interface Game {
 /** Play a game against the engine at a chosen strength, with a chess clock. */
 export function PlayView() {
   const wb = useWorkbench();
+  const t = useT();
   const [prefs, setPrefsState] = useState<PlayPrefs>(() => loadLocal(PREFS_KEY, parsePrefs, parsePrefs(null)));
   const setPrefs = (p: PlayPrefs) => {
     setPrefsState(p);
@@ -69,7 +83,7 @@ export function PlayView() {
     if (!choice) return;
     engine?.dispose();
     const e = choice.create();
-    setMsg("Starting the engine…");
+    setMsg(t("Starting the engine…"));
     await e.init();
     const st = STRENGTHS.find((s) => s.id === prefs.strength)!;
     if (e.options.has("UCI_LimitStrength")) await e.setOption("UCI_LimitStrength", st.elo !== null);
@@ -77,7 +91,7 @@ export function PlayView() {
     setEngine(e);
     setMsg("");
     const user = prefs.color === "random" ? (Math.random() < 0.5 ? "w" : "b") : prefs.color;
-    const tc = TIME_CONTROLS.find((t) => t.id === prefs.tc)!;
+    const tc = TIME_CONTROLS.find((x) => x.id === prefs.tc)!;
     const tree = newTree();
     const d = new Date();
     tree.headers = {
@@ -149,7 +163,7 @@ export function PlayView() {
   // Clock ticks and flag fall.
   useEffect(() => {
     if (!game?.clock?.running || game.result || !active) return;
-    const t = setInterval(() => {
+    const timer = setInterval(() => {
       tick((n) => n + 1);
       setGame((g) => {
         if (!g?.clock || g.result) return g;
@@ -161,7 +175,7 @@ export function PlayView() {
         return finish(g, canMate(fen, winner) ? (winner === "w" ? "1-0" : "0-1") : "1/2-1/2", canMate(fen, winner) ? "time" : "time, but the opponent cannot mate");
       });
     }, 100);
-    return () => clearInterval(t);
+    return () => clearInterval(timer);
   }, [game?.clock?.running, game?.result, active, finish]);
 
   const onMove = (m: { from: Square; to: Square; promotion?: string }) => {
@@ -190,7 +204,7 @@ export function PlayView() {
       setMsg("");
       setGame(finish(game, "1/2-1/2", "agreement"));
     }
-    else setMsg(ply < 40 ? "The engine declines draws before move 20." : "The engine declines: by its evaluation the position is not level.");
+    else setMsg(ply < 40 ? t("The engine declines draws before move 20.") : t("The engine declines: by its evaluation the position is not level."));
   };
 
   const saveAndReview = async () => {
@@ -207,8 +221,8 @@ export function PlayView() {
   const last = game ? game.tree.nodes[game.nodeId]?.move : undefined;
   const clockFor = (side: "w" | "b") =>
     game?.clock ? (
-      <div className={`cm-clock${game.clock.running === side ? " cm-clock-on" : ""}${timeLeft(game.clock, side, now) < 20_000 ? " cm-clock-low" : ""}`} aria-label={`${side === "w" ? "White" : "Black"} clock`}>
-        {side === game.user ? "You" : "Engine"} · {formatClock(timeLeft(game.clock, side, now))}
+      <div className={`cm-clock${game.clock.running === side ? " cm-clock-on" : ""}${timeLeft(game.clock, side, now) < 20_000 ? " cm-clock-low" : ""}`} aria-label={side === "w" ? t("White clock") : t("Black clock")}>
+        {side === game.user ? t("You") : t("Engine")} · {formatClock(timeLeft(game.clock, side, now))}
       </div>
     ) : null;
   const top = game ? (game.user === "w" ? "b" : "w") : "b";
@@ -216,7 +230,7 @@ export function PlayView() {
   return (
     <div className="cm-view">
       <div className="cm-main">
-        <section className="cm-board-col" aria-label="Game board">
+        <section className="cm-board-col" aria-label={t("Game board")}>
           {clockFor(top)}
           <Board
             fen={fen}
@@ -228,62 +242,69 @@ export function PlayView() {
             showCoordinates={wb.board.coordinates}
             showLegalHints={wb.board.legalHints}
             animate={wb.board.animate}
-            label="Game board"
+            label={t("Game board")}
           />
           {clockFor(top === "w" ? "b" : "w")}
           <p className="cm-status" role="status" aria-live="polite">
-            {!game ? "Choose your settings and start a game." : game.result ? `Game over: ${game.result} (${game.reason}).` : thinking ? "Engine is thinking…" : "Your move."} {msg}
+            {!game
+              ? t("Choose your settings and start a game.")
+              : game.result
+                ? t("Game over: {result} ({reason}).", { result: game.result, reason: t(REASON[game.reason] ?? game.reason) })
+                : thinking
+                  ? t("Engine is thinking…")
+                  : t("Your move.")}{" "}
+            {msg}
           </p>
           {game && !game.result && (
             <div className="cm-toolbar">
-              <button type="button" onClick={offerDraw}>Offer draw</button>
-              <button type="button" onClick={resign}>Resign</button>
+              <button type="button" onClick={offerDraw}>{t("Offer draw")}</button>
+              <button type="button" onClick={resign}>{t("Resign")}</button>
             </div>
           )}
           {game?.result && (
             <div className="cm-toolbar">
-              <button type="button" onClick={() => void saveAndReview()} disabled={!wb.db}>Save and review</button>
-              <button type="button" onClick={() => wb.openInAnalysis(game.tree, game.nodeId)}>Open in analysis</button>
-              <button type="button" onClick={() => void start()}>Play again</button>
+              <button type="button" onClick={() => void saveAndReview()} disabled={!wb.db}>{t("Save and review")}</button>
+              <button type="button" onClick={() => wb.openInAnalysis(game.tree, game.nodeId)}>{t("Open in analysis")}</button>
+              <button type="button" onClick={() => void start()}>{t("Play again")}</button>
             </div>
           )}
         </section>
         <section className="cm-side">
           <div className="cm-panel">
-            <h2>Play the engine</h2>
+            <h2>{t("Play the engine")}</h2>
             <div className="cm-settings">
               <label className="cm-setting">
-                <span className="cm-setting-label">You play</span>
+                <span className="cm-setting-label">{t("You play")}</span>
                 <select value={prefs.color} onChange={(e) => setPrefs({ ...prefs, color: e.target.value as PlayPrefs["color"] })}>
-                  <option value="w">White</option>
-                  <option value="b">Black</option>
-                  <option value="random">Random</option>
+                  <option value="w">{t("White")}</option>
+                  <option value="b">{t("Black")}</option>
+                  <option value="random">{t("Random")}</option>
                 </select>
               </label>
               <label className="cm-setting">
-                <span className="cm-setting-label">Engine strength (Stockfish Elo)</span>
+                <span className="cm-setting-label">{t("Engine strength (Stockfish Elo)")}</span>
                 <select value={prefs.strength} onChange={(e) => setPrefs({ ...prefs, strength: e.target.value })}>
-                  {STRENGTHS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+                  {STRENGTHS.map((s) => <option key={s.id} value={s.id}>{STRENGTH_LABEL[s.id] ? t(STRENGTH_LABEL[s.id]!) : s.label}</option>)}
                 </select>
               </label>
               <label className="cm-setting">
-                <span className="cm-setting-label">Time control</span>
+                <span className="cm-setting-label">{t("Time control")}</span>
                 <select value={prefs.tc} onChange={(e) => setPrefs({ ...prefs, tc: e.target.value })}>
-                  {TIME_CONTROLS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+                  {TIME_CONTROLS.map((x) => <option key={x.id} value={x.id}>{TC_LABEL[x.id] ? t(TC_LABEL[x.id]!) : x.label}</option>)}
                 </select>
               </label>
               <div className="cm-toolbar">
-                <button type="button" onClick={() => void start()} disabled={thinking}>{game && !game.result ? "Restart" : "Start game"}</button>
+                <button type="button" onClick={() => void start()} disabled={thinking}>{game && !game.result ? t("Restart") : t("Start game")}</button>
               </div>
               <p className="cm-muted cm-small">
-                Strength uses Stockfish's UCI_Elo setting, which Stockfish calibrates against engines at its own time controls; it is not a FIDE or online rating. The clock starts after both sides have moved. The engine plays on its own engine instance, so your analysis settings are untouched.
+                {t("Strength uses Stockfish's UCI_Elo setting, which Stockfish calibrates against engines at its own time controls; it is not a FIDE or online rating. The clock starts after both sides have moved. The engine plays on its own engine instance, so your analysis settings are untouched.")}
               </p>
             </div>
           </div>
           {game && (
             <div className="cm-panel">
-              <h2>Moves</h2>
-              <p className="cm-small cm-pgn">{exportPgnTree(game.tree).split("\n\n").slice(1).join(" ") || "No moves yet."}</p>
+              <h2>{t("Moves")}</h2>
+              <p className="cm-small cm-pgn">{exportPgnTree(game.tree).split("\n\n").slice(1).join(" ") || t("No moves yet.")}</p>
             </div>
           )}
         </section>

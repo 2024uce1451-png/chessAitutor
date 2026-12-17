@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { t, type UiKey } from "./i18n";
+import { tKey as t, type UiKey } from "./i18n";
 import { SKILL_LEVELS } from "./level";
 import { useWorkbench, type ViewId } from "./workbench";
 

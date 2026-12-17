@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { applyMove, gameStatus, sideToMove, type Square } from "@chessmind/core";
 import { searchToDepth } from "@chessmind/engine";
-import { ENDGAMES, describeTb, probeTablebase, type EndgameExercise, type TbResult } from "@chessmind/analysis";
+import { ENDGAMES, probeTablebase, type EndgameExercise, type TbResult } from "@chessmind/analysis";
 import { Board } from "../Board";
-import { useWorkbench } from "../workbench";
+import { describeTbT, endgameHint, endgameTitle } from "../labels";
+import { useT, useWorkbench } from "../workbench";
+
 
 /**
  * Endgame practice against the engine. After every move the Lichess
@@ -13,6 +15,7 @@ import { useWorkbench } from "../workbench";
  */
 export function EndgameTrainer() {
   const wb = useWorkbench();
+  const t = useT();
   const [ex, setEx] = useState<EndgameExercise>(ENDGAMES[0]!);
   const [fens, setFens] = useState<string[]>([ENDGAMES[0]!.fen]);
   const [tb, setTb] = useState<TbResult | null>(null);
@@ -82,11 +85,11 @@ export function EndgameTrainer() {
     const after = before?.moves.find((x) => x.uci === played.uci);
     if (after) {
       // `after.category` is from the opponent's point of view.
-      if (ex.goal === "win" && before?.category === "win" && after.category !== "loss") setNote(`${played.san} lets the win slip (tablebase: ${after.category === "draw" ? "draw" : after.category}). Take it back and try again.`);
-      else if (ex.goal === "draw" && (before?.category === "draw" || before?.category === "blessed-loss") && after.category === "win") setNote(`${played.san} loses (tablebase). Take it back and find the drawing move.`);
+      if (ex.goal === "win" && before?.category === "win" && after.category !== "loss") setNote(t("{move} lets the win slip (tablebase). Take it back and try again.", { move: played.san }));
+      else if (ex.goal === "draw" && (before?.category === "draw" || before?.category === "blessed-loss") && after.category === "win") setNote(t("{move} loses (tablebase). Take it back and find the drawing move.", { move: played.san }));
       else if (ex.goal === "win" && before?.category === "win" && before.dtm !== null && after.dtm !== null) {
         const best = before.moves[0]!;
-        setNote(best.uci === played.uci ? `${played.san}: the fastest win.` : `${played.san} still wins. Fastest was ${best.san}.`);
+        setNote(best.uci === played.uci ? t("{move}: the fastest win.", { move: played.san }) : t("{move} still wins. Fastest was {best}.", { move: played.san, best: best.san }));
       } else setNote("");
     } else setNote("");
     setFens([...fens, played.fenAfter]);
@@ -107,38 +110,38 @@ export function EndgameTrainer() {
   };
 
   const result = status.isCheckmate
-    ? turn === ex.user ? "You were checkmated." : "Checkmate. Well done!"
+    ? turn === ex.user ? t("You were checkmated.") : t("Checkmate. Well done!")
     : status.isDraw
-      ? ex.goal === "draw" ? "Draw: you held it." : "Draw. The win slipped away; try again."
+      ? ex.goal === "draw" ? t("Draw: you held it.") : t("Draw. The win slipped away; try again.")
       : null;
 
   return (
     <div className="cm-main">
-      <section className="cm-board-col" aria-label="Endgame board">
-        <Board fen={fen} orientation={ex.user} movable={userTurn && !result ? ex.user : "none"} onMove={onMove} theme={wb.board.theme} showCoordinates={wb.board.coordinates} showLegalHints={wb.board.legalHints} animate={wb.board.animate} label="Endgame board" />
+      <section className="cm-board-col" aria-label={t("Endgame board")}>
+        <Board fen={fen} orientation={ex.user} movable={userTurn && !result ? ex.user : "none"} onMove={onMove} theme={wb.board.theme} showCoordinates={wb.board.coordinates} showLegalHints={wb.board.legalHints} animate={wb.board.animate} label={t("Endgame board")} />
         <div className="cm-toolbar">
-          <button type="button" onClick={undo} disabled={fens.length < 2}>Take back</button>
-          <button type="button" onClick={() => reset(ex)}>Restart</button>
+          <button type="button" onClick={undo} disabled={fens.length < 2}>{t("Take back")}</button>
+          <button type="button" onClick={() => reset(ex)}>{t("Restart")}</button>
         </div>
         <p className="cm-status" role="status" aria-live="polite">
-          {result ?? (thinking ? "Trainer is thinking…" : userTurn ? "Your move." : "")} {note}
+          {result ?? (thinking ? t("Trainer is thinking…") : userTurn ? t("Your move.") : "")} {note}
         </p>
       </section>
       <section className="cm-side">
         <div className="cm-panel">
-          <h2>Endgame practice</h2>
+          <h2>{t("Endgame practice")}</h2>
           <label className="cm-setting">
-            <span className="cm-setting-label">Exercise</span>
+            <span className="cm-setting-label">{t("Exercise")}</span>
             <select value={ex.id} onChange={(e) => reset(ENDGAMES.find((x) => x.id === e.target.value)!)}>
-              {ENDGAMES.map((e) => <option key={e.id} value={e.id}>{e.title} ({e.goal === "win" ? "win it" : "hold the draw"})</option>)}
+              {ENDGAMES.map((e) => <option key={e.id} value={e.id}>{endgameTitle(e, t)} ({e.goal === "win" ? t("win it") : t("hold the draw")})</option>)}
             </select>
           </label>
-          <p className="cm-small">{ex.hint}</p>
+          <p className="cm-small">{endgameHint(ex, t)}</p>
         </div>
         <div className="cm-panel">
-          <h2>Tablebase</h2>
-          {tb ? <p className="cm-small">{describeTb(tb, turn === "w" ? "White" : "Black")}</p> : tbError ? <p className="cm-warn cm-small">Tablebase unavailable ({tbError}). The trainer uses the engine instead, and moves are not judged.</p> : <p className="cm-muted cm-small">Asking the tablebase…</p>}
-          <p className="cm-muted cm-small">Exact results from the Lichess tablebase (Syzygy, up to 7 pieces), fetched online for each position. Only the position is sent.</p>
+          <h2>{t("Tablebase")}</h2>
+          {tb ? <p className="cm-small">{describeTbT(tb, turn, t)}</p> : tbError ? <p className="cm-warn cm-small">{t("Tablebase unavailable ({error}). The trainer uses the engine instead, and moves are not judged.", { error: tbError })}</p> : <p className="cm-muted cm-small">{t("Asking the tablebase…")}</p>}
+          <p className="cm-muted cm-small">{t("Exact results from the Lichess tablebase (Syzygy, up to 7 pieces), fetched online for each position. Only the position is sent.")}</p>
         </div>
       </section>
     </div>
