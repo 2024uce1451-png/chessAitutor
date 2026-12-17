@@ -31,7 +31,8 @@ export function AiSettingsPanel() {
       setModels(m);
       const hidden = all.length > m.length ? ` ${t("Cloud models are hidden: they run on ollama.com and need an account (they can answer 402).")}` : "";
       setStatus((m.length ? t.n(m.length, "Ollama is running with {n} model.", "Ollama is running with {n} models.") : t("Ollama is running but has no models. Pull one, e.g. ollama pull qwen3:8b")) + hidden);
-      if ((!ai.ollamaModel || isOllamaCloudModel(ai.ollamaModel)) && m[0]) set({ ollamaModel: m[0] });
+      // Pick an installed model when the chosen one is missing (e.g. qwen3:8b chosen but qwen2.5:7b pulled).
+      if (!m.includes(ai.ollamaModel) && m[0]) set({ ollamaModel: m[0] });
     } catch (e) {
       setStatus(e instanceof ProviderError && e.kind !== "unreachable" ? e.message : t("Could not reach Ollama at {url}. Start it with OLLAMA_ORIGINS set (see below).", { url: ai.ollamaUrl }));
     }

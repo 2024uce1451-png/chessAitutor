@@ -83,14 +83,15 @@ function pageOrigin(): string {
 
 /** Plain-words reason for an Ollama failure. */
 export function ollamaError(status: number | "network", body: string, model: string, baseUrl: string): ProviderError {
+  const origin = pageOrigin();
   if (status === "network") {
-    const origin = pageOrigin();
     return new ProviderError(
       "unreachable",
       `Could not reach Ollama at ${baseUrl}. Check that Ollama is running (its icon is in the taskbar).` +
         (origin
-          ? ` Because ChessMind is a website, Ollama must also allow it: set OLLAMA_ORIGINS=${origin} and restart Ollama, and if the browser asks to "access other devices on your local network", choose Allow. Steps are in Settings → AI coach.`
+          ? ` If it is running, it is not allowing this website yet: run setx OLLAMA_ORIGINS "${origin}" in Command Prompt or PowerShell, then fully quit Ollama (right-click its taskbar icon → Quit) and start it again, because setx only takes effect after a restart. Also allow "local network access" for this site if the browser asks (lock icon next to the address).`
           : ""),
+      "not-running",
     );
   }
   const b = body.toLowerCase();
